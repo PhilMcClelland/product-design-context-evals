@@ -1,0 +1,1 @@
+Mara (owner) writes and sends invoices; Theo (bookkeeper) records payments from the bank statement and chases late clients every Friday; Priya (viewer) looks up an invoice or a client's position to answer a client, and can't change anything.

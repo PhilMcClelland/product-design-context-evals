@@ -1,0 +1,67 @@
+{
+ "states": {
+  "01-manager-initial": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 3,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "errors": []
+  },
+  "02-search-tea-towel": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "errors": []
+  },
+  "03-counting-3-rows": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 3,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "errors": []
+  },
+  "04-typo-after-save": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 3,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "errors": []
+  },
+  "05-reorder-view": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 3,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "errors": []
+  },
+  "06-viewer-initial": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 3,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "errors": []
+  }
+ }
+}

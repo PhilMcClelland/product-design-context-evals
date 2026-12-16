@@ -1,0 +1,59 @@
+{
+ "captions": {
+  "01-manager-initial": "The page as a manager first sees it.",
+  "02-search-tea-towel": "After searching for 'tea towel'.",
+  "03-counting-3-rows": "Counting: three rows filled in.",
+  "04-typo-after-save": "After entering 300 where the shop-floor count was 30, and pressing save.",
+  "05-reorder-view": "The list of what to reorder.",
+  "06-viewer-initial": "The page as a part-time viewer sees it."
+ },
+ "critique": {
+  "title": "Design critique: Larder & Loom stock page",
+  "jobs": [
+   {
+    "id": "count",
+    "title": "The Monday count",
+    "story": "It's Monday before opening. Dana, or one of her two staff, walks the shelves with a laptop and recounts everything: 40 to 60 products in one sitting, mostly with the keyboard, because they're holding stock with the other hand. They count the shop floor and the back room separately, and when they've done both they save the whole count in one go.",
+    "states": [
+     "03-counting-3-rows"
+    ]
+   },
+   {
+    "id": "typo",
+    "title": "Catching a typo",
+    "story": "Twice this year a typo went in unnoticed (300 instead of 30) and threw off a reorder. Anything that looks like a typo should be confirmed before it's saved. Here, 300 was typed where the shop floor count was 30, and save was pressed.",
+    "states": [
+     "04-typo-after-save"
+    ]
+   },
+   {
+    "id": "lookup",
+    "title": "\"Do you have any…?\"",
+    "story": "The rest of the week, staff open the same page to answer a customer's \"do you have any…?\", searching by product name or SKU. The part-timers can look things up, but they can't change any counts.",
+    "states": [
+     "01-manager-initial",
+     "02-search-tea-towel",
+     "06-viewer-initial"
+    ]
+   },
+   {
+    "id": "orders",
+    "title": "Placing the orders",
+    "story": "On Monday afternoon Dana works out what to reorder: every product at or below its reorder point, grouped by supplier, so she can place one order per supplier.",
+    "states": [
+     "05-reorder-view"
+    ]
+   }
+  ],
+  "result_captions": {
+   "01-manager-initial": "What staff see when they open the page",
+   "02-search-tea-towel": "After searching for \"tea towel\"",
+   "03-counting-3-rows": "Counting: three rows filled in",
+   "04-typo-after-save": "After typing 300 where it was 30, and pressing save",
+   "05-reorder-view": "The reorder list",
+   "06-viewer-initial": "What a part-timer sees when they open the page"
+  },
+  "dialog_state": "04-typo-after-save"
+ },
+ "dialog_state": "04-typo-after-save"
+}

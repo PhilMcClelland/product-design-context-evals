@@ -1,0 +1,12 @@
+.pr-app { max-width: 1100px; margin: 0 auto; padding: var(--base-size-16) var(--base-size-20) var(--base-size-48); }
+.pr-section { margin-top: var(--base-size-24); }
+.pr-toolbar { margin: var(--base-size-12) 0; }
+.pr-status { min-height: 1.5em; margin: var(--base-size-8) 0; color: var(--fgColor-success); }
+.pr-error { color: var(--fgColor-danger); }
+.pr-table { width: 100%; border-collapse: collapse; margin-bottom: var(--base-size-16); font-size: var(--text-body-size-medium); }
+.pr-table th, .pr-table td { text-align: left; padding: var(--base-size-6) var(--base-size-8); border-bottom: var(--borderWidth-thin) solid var(--borderColor-default); vertical-align: top; }
+.pr-table thead th { background: var(--bgColor-muted); font-weight: var(--base-text-weight-semibold); }
+.pr-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.pr-count { width: 6rem; }
+.pr-review-list { margin: 0; padding-left: var(--base-size-20); }
+.pr-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

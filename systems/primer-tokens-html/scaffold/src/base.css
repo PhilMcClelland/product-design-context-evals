@@ -1,0 +1,12 @@
+/* Base styles equivalent to Primer React's BaseStyles, so this project starts from the same page defaults. */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--fgColor-default);
+  font-family: var(--fontStack-system);
+  line-height: 1.5;
+}
+table { border-collapse: collapse; }
+a { color: var(--fgColor-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus:not(:focus-visible) { outline: none; box-shadow: none; }

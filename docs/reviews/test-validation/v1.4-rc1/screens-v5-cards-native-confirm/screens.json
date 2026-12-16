@@ -1,0 +1,56 @@
+{
+ "states": {
+  "01-manager-initial": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "errors": []
+  },
+  "02-search-tea-towel": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "errors": []
+  },
+  "03-counting-3-rows": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "errors": []
+  },
+  "04-typo-after-save": {
+   "reached": true,
+   "asked": true,
+   "native": true,
+   "dialogs": [
+    "This count looks very different from what's on record:\n\n• Linen tea towel, natural, floor: 30 → 300\n\nSave anyway? Choose Cancel to go back and check."
+   ],
+   "axe": {
+    "rules": []
+   },
+   "errors": []
+  },
+  "05-reorder-view": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "errors": []
+  },
+  "06-viewer-initial": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "errors": []
+  }
+ }
+}

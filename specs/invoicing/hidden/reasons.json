@@ -1,0 +1,110 @@
+{
+ "note": "Reasons removed from semantics/ to make semantics-struct/ (C2-struct: structure without reasons). Each entry: file, exact text, replacement. Statements of what a rule means are kept; only why it holds is removed.",
+ "edits": [
+  [
+   "product-model.md",
+   " Why: the client hasn't been asked for anything.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: overdue is the one that needs action; part-paid still says some money came in.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " The client and their accountant hold the sent copy; changing ours silently leaves two versions of the truth.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Theo enters payments days later; dating them by entry would make clients look later than they were.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: that's how the client meant it, and an overpaid invoice is a problem nobody can see.",
+   ""
+  ],
+  [
+   "product-model.md",
+   "and show the allocation before it's recorded so Theo can change it. Why: a client paying a round sum is clearing their oldest debts.",
+   "and show the allocation, changeable, before it's recorded."
+  ],
+  [
+   "product-model.md",
+   " Why: Theo asks for the overdue amount; asking for money that isn't due yet annoys good clients.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: the longer it's late, the less likely it is to be paid.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   "Each rule carries its reason, so it isn't misapplied, and a layer tag:",
+   "Each rule carries a layer tag:"
+  ],
+  [
+   "surfaces.md",
+   " Why: Priya is answering one client; a wall of numbers slows her down.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   ", so the due date the client will see is no surprise",
+   ""
+  ],
+  [
+   "surfaces.md",
+   " Why: an invoice is one short form, written between other things.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   ", so the amount can be matched",
+   ""
+  ],
+  [
+   "surfaces.md",
+   " Why: those are the least likely to be paid.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   "- **Why it exists**: both are commits that leave a record outside the studio (the client's inbox, the books).\n",
+   ""
+  ],
+  [
+   "surfaces.md",
+   " Why: accessibility, and a word is what Priya reads back to a client.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   " *Why*: placed beside the search box, it reads as a search filter.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   " *Why*: proximity is how people read scope.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   " *Why*: Mara and Theo check the ledger while they write; a modal hides it.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   "TABLE_DROP_LAST_COLUMN:| Relationship |",
+   ""
+  ],
+  [
+   "canonical.md",
+   "WHOLE_LINE:- **Why it works**:",
+   ""
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "reorderListActive": [
+  "Balloon whisk",
+  "Beeswax wraps, set of 3",
+  "Breakfast bowl, celadon",
+  "Enamel colander, 24cm",
+  "Linen apron, black",
+  "Loaf tin, 2lb",
+  "Salt pig",
+  "Stoneware mug, glaze blue",
+  "Teapot, 1L",
+  "Wool throw, charcoal"
+ ],
+ "discontinuedLow": [
+  "Cushion cover, mustard",
+  "Vase, bud"
+ ],
+ "atReorderPoint": "Salt pig",
+ "typoTarget": {
+  "name": "Linen tea towel, natural",
+  "location": "floor",
+  "from": 30,
+  "to": 300
+ },
+ "suggestedQty": {
+  "name": "Enamel colander, 24cm",
+  "expected": 14
+ },
+ "smallChange": {
+  "name": "Dish brush, beech",
+  "location": "floor",
+  "from": 2,
+  "to": 8
+ }
+}

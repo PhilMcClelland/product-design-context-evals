@@ -1,0 +1,301 @@
+{
+ "system": "primer",
+ "repo": "https://github.com/primer/design",
+ "commit": "87f799f202ec95df15c99f473c9c0c803da8e6b3",
+ "licence": "MIT",
+ "collected_by": "harness/vendor_guidance.py (converter: harness/vendor_primer_guidelines.py)",
+ "local_copy": "<workdir>/guidance/primer/ (not in the repo)",
+ "files": {
+  "components/action-bar.md": {
+   "sha256": "5c6d67526fdbe14e794e9ce36182517739a24489d3fe304a34e0f60bff5d3240"
+  },
+  "components/action-list.md": {
+   "sha256": "5a021605cb94496458536827885aad44f4f1d113cd93593742a6077a1de393ba"
+  },
+  "components/action-menu.md": {
+   "sha256": "d977a226db2cf6bcb82bd87b4876b2322c25edf7b87c6cdd00139f274ac15d84"
+  },
+  "components/anchored-overlay.md": {
+   "sha256": "636cbc11f9510f142587bf7e2631d27b4516a8206ddc5366dd38ae6dc08214cd"
+  },
+  "components/autocomplete.md": {
+   "sha256": "852e0f6f7a787f40ffc6f2c93b9df518433ec40ec0319aa30474d191bd90e477"
+  },
+  "components/avatar-pair.md": {
+   "sha256": "bb669a1e5f2a3b6c639a14d91b0385feae5e466fda7f281b6eb95fa9c375d17f"
+  },
+  "components/avatar-stack.md": {
+   "sha256": "69faa670a284afc8aeb2e73acecb6cc4e615cc429ca74408a796d08e997bed46"
+  },
+  "components/avatar.md": {
+   "sha256": "2760483e89697e4b58c28e9702f30764592767cb007b167580a79095eff59222"
+  },
+  "components/banner.md": {
+   "sha256": "45a913280a24cab2e4c6320c47d312a684b7d9d37f2c45db6fb874b032784332"
+  },
+  "components/blankslate.md": {
+   "sha256": "6ea85929922c68dfeb6dd3125b372b49504bb7cdf437e81388a48506dbe178b0"
+  },
+  "components/border-box.md": {
+   "sha256": "3771d3b879624cadd348eaada9f47b48c44574a7fab1a9f34f070e91c69cb8a8"
+  },
+  "components/box.md": {
+   "sha256": "55313906174b28f27e00f99450b3a59371e66b0a8a472e5b647cab403ce77d11"
+  },
+  "components/branch-name.md": {
+   "sha256": "3b1942e0fe4b48d962fb0d647ddcd651f32f7d61a38c4b4824a6b3d25a0ae50b"
+  },
+  "components/breadcrumbs.md": {
+   "sha256": "b802403a40854e6cec2bbdb6414b1a479439e1ae8d16f922eaaf4b067846e600"
+  },
+  "components/button-group.md": {
+   "sha256": "ce0ab7e1cca9565cdecd8dc9f9faac2f7d109e80ad28fb074b12e8ecd6e952f9"
+  },
+  "components/button-marketing.md": {
+   "sha256": "5c4543eee2ac019594c1028eef2f2f7b440493374449ea4851b95bbd90f420be"
+  },
+  "components/button.md": {
+   "sha256": "be38d59cf7f05f1f241d0328f7a4dbe5678c06eabdd0cb2db03170eacc9c4029"
+  },
+  "components/checkbox-group.md": {
+   "sha256": "b753efcbff59ae3b1c671812398debf8528f2a70a4a643658f18ee62ff7195d3"
+  },
+  "components/checkbox.md": {
+   "sha256": "c722ec77110a9b402efef6cab0977c3ae50c6804edd4a831170f3d0a79354283"
+  },
+  "components/circle-badge.md": {
+   "sha256": "649715ad7be465371c176f8fbac8bcb7094e9a46ce67dbf13f44ccbf64106121"
+  },
+  "components/circle-octicon.md": {
+   "sha256": "1f51449bf961a9f4e179a96695948a049c86959e0ca8a5b412c30fb8d99bb6c4"
+  },
+  "components/clipboard-copy-button.md": {
+   "sha256": "83cfa6841f8ca4cdd88ed6af85a6d711eb5dd506dbbad7981711514cd0ab4263"
+  },
+  "components/clipboard-copy.md": {
+   "sha256": "1820407b565746fa60f4e30c408a0cd0e8a8adc740fb3242c0c9ee8ce51f754a"
+  },
+  "components/close-button.md": {
+   "sha256": "247ca706e742333b35e2177fa2324128c0966f4bb52172ab73470a6a5fc23301"
+  },
+  "components/comment-box.md": {
+   "sha256": "bc5ae62f24887f74d9c1094719e9bf5f18284ee7ea4c4386c096177537321838"
+  },
+  "components/counter-label.md": {
+   "sha256": "811484ab53a8a6ec94be44f25765f7e293a85253cc5fe54cfb532c886fbae0fa"
+  },
+  "components/data-table.md": {
+   "sha256": "1a1a99876a8bbcfc9f668b137a36419982d8602fcfe39a55479e2f44a580a160"
+  },
+  "components/details.md": {
+   "sha256": "21faa0ef502f914ad8c2e6e0f54a281e676506978e0e61189c0d4e5fe643a049"
+  },
+  "components/dialog.md": {
+   "sha256": "789901b0bb8f9d8e1b7138cdf7287487bd5556fbc436677b572e7621c03a5f98"
+  },
+  "components/form-control.md": {
+   "sha256": "f02ab16ef27ee5291b4e54b87d28b02790014ed10c00329c46811b32ebf1bfaf"
+  },
+  "components/header.md": {
+   "sha256": "dfbad7e91c06a4f31d3a905a9f2821c43c6fd8b26a3b2d08d1fc57284e0dd0df"
+  },
+  "components/heading.md": {
+   "sha256": "d828f96a1e43fec8a00e474fb283989d9403aa6f2912f26238e7965bd1876b52"
+  },
+  "components/hidden-text-expander.md": {
+   "sha256": "7ae3228315f38ae2ee360528a4961c82cfab30afecd2944dbbcd9b8dd0be8114"
+  },
+  "components/icon-button.md": {
+   "sha256": "394481ad877130cee56f75569f0b7394678625fca5b8db47e4394a5448ad2f86"
+  },
+  "components/icon.md": {
+   "sha256": "8e420358f617189e7b9bc1dcf0494519cfcf9ab3c46b7a2c796e9ee364ed5a43"
+  },
+  "components/image.md": {
+   "sha256": "a476cf55cea556d3c39e1721b52a71f45d6b20d1e4761618c954b62c4a55fe00"
+  },
+  "components/index.md": {
+   "sha256": "0ae7954b157244258f3c4f0a98400792c46682bf1ff1d2fb70068f0179777892"
+  },
+  "components/inline-message.md": {
+   "sha256": "6e7d6eab204324dd7a35c52d2d1b32a1638d82f7b5d7e2a73149b6c5db44c070"
+  },
+  "components/label-group.md": {
+   "sha256": "f01d7826bdf5245053aaf5414a786bd14531a245a7af24f7719d2000789e69cc"
+  },
+  "components/label.md": {
+   "sha256": "9b4493cc5716ddafcb85507dbb2f7be6170c8ac7264895a8b4a677aeba48c2b9"
+  },
+  "components/layout.md": {
+   "sha256": "250894b954f8ea40c276e0e8b99b628f5fe367a77b25bbdd9bfea9280425f2a5"
+  },
+  "components/link.md": {
+   "sha256": "44f6b29f4b3db2031663ad5647290a78fb2b113ba220c1e36af14cb70b7ca6b6"
+  },
+  "components/markdown.md": {
+   "sha256": "ef1798b26bbc960031b3444bf4b3f0ab8a49ca15760fec6a39828a9ce9d5cb8a"
+  },
+  "components/nav-list.md": {
+   "sha256": "2afcec593b4a93b16feb224ae9a5104a59d72edc26f3b477137dfbb6bb8cd540"
+  },
+  "components/octicon-symbols.md": {
+   "sha256": "7af4cc571e419a4d02787815a1a1da9b539fe0d4b4d7cd3d7724cbb410a2db24"
+  },
+  "components/overlay.md": {
+   "sha256": "4d2b9473e093e29464f664a18ad46b620bd660a7ed8a63e3f15ec58ec3e2b0cd"
+  },
+  "components/page-header.md": {
+   "sha256": "88d2b66ab47b8025b5344f9993369fc65579976e24887446306e405a3921bd4c"
+  },
+  "components/page-layout.md": {
+   "sha256": "0b20da53a4f78dd98b137825ebb48ed6c3bf8256a10a8304e6e4cc9ee2073e13"
+  },
+  "components/pagehead.md": {
+   "sha256": "ddd1c896f09a8c9ff42faf5ac076c7bd3f5cc4f7ca25ea1541241fee8568400a"
+  },
+  "components/pagination.md": {
+   "sha256": "ae3e16e6f3dfb457d0d4301a5c03e928f75978f1d7f1b6358834189f8d8ae8ac"
+  },
+  "components/pointer-box.md": {
+   "sha256": "6c0a735b8abbe5a8e3323da3e95627c3d04eb56abd58626d2fea09effa7a00ae"
+  },
+  "components/popover.md": {
+   "sha256": "ff9f7fee0ab755c19cde3393cd324bd247d2bb468438316b80422a9d80b77de3"
+  },
+  "components/progress-bar.md": {
+   "sha256": "2a4102af24f50d89ec003ef256f0765b1ff7a616743ca74861fe7fca35e5b67b"
+  },
+  "components/radio-group.md": {
+   "sha256": "d37ff7d72b07ec4e0d7570cd204e93ae3fe728f187f79dec9b9e1e2daa218d22"
+  },
+  "components/radio.md": {
+   "sha256": "08af17f6c3b5936e032c1585f495268d96248b3f87f99abf792dd880fbd3fc27"
+  },
+  "components/relative-time.md": {
+   "sha256": "169e18e79144fec3241ba8566d59e71f9a8099dc2b95fd1647e721de939d7e07"
+  },
+  "components/segmented-control.md": {
+   "sha256": "e239897c3ad9a68c7a0c2c152a0f0d374974ffd14d91c94929695d1910fab0b2"
+  },
+  "components/select.md": {
+   "sha256": "c390032c010318a126342ccce61260d5a40de3e432188a0a9f8414cb31cfc01f"
+  },
+  "components/selectpanel.md": {
+   "sha256": "37de88194acbe0a9639baf5714796e1025ddb0c3af204907f9ea06dc64cbacc9"
+  },
+  "components/skeleton-avatar.md": {
+   "sha256": "b5da5a94f6f233a2aad7144c00dc1d3e7284395757faa670c6a273d12dacd193"
+  },
+  "components/skeleton-box.md": {
+   "sha256": "184d789c21491d7b56dc7247ba42db85cec71eafa17cc9801bc22f34dbace9b1"
+  },
+  "components/skeleton-text.md": {
+   "sha256": "3afac6c8d5918db73708b587748dca62e5870cbf20fa40846596d1d11dfbbc9c"
+  },
+  "components/spinner.md": {
+   "sha256": "4affadb295be3d8d78b5d4631085d997b44acb051361901e6966052c4c6e996f"
+  },
+  "components/split-page-layout.md": {
+   "sha256": "4b7b3be78a110c78fd0f68c5529abed845133c21e843a0bf5fd9f9f841ef919d"
+  },
+  "components/stack.md": {
+   "sha256": "9e0390dd2c37aa13cc7aeca48f240b258af8ce6ec6946ad1ad9f626fa2122cef"
+  },
+  "components/state-label.md": {
+   "sha256": "5249ff12360e1e5ee0a0d4521d882a96c0490d384837086d5bb6817e50c7ec84"
+  },
+  "components/subnav.md": {
+   "sha256": "1fa1e0a003b29c5cbbb7b72f6757c21f64b02f7f7324a3e56868a38a22884790"
+  },
+  "components/tab-container.md": {
+   "sha256": "8d22c938a06b60fa37af0de97dcdca7683efc0bcc56d5712af4fdb16116116b5"
+  },
+  "components/tab-nav.md": {
+   "sha256": "4f5fa323f7aed62e05b4092bf309366f41580e913da15b9d95901150c7224f75"
+  },
+  "components/tab-panels.md": {
+   "sha256": "27b12902e7715088597abc391073bde0ed8a396fba89b734a1f741823c2396e8"
+  },
+  "components/text-input-with-tokens.md": {
+   "sha256": "800b291b6d6ed96932fed4d46f412e39ee9d9e2a6fbbe070862608a6c93c8f0c"
+  },
+  "components/text-input.md": {
+   "sha256": "d168b2be340340465ce3dd6cdae93124fef15fa6ae0f9c41219aa2f2a9ad8318"
+  },
+  "components/text.md": {
+   "sha256": "fead598e1541230ff5d31ef7527470546ec3c187b9e41b060c142b40c13f55ae"
+  },
+  "components/textarea.md": {
+   "sha256": "f6e513a3f2a05391f43d2f1ca94bd27ad7b7542688a08f1b214a59044333b599"
+  },
+  "components/timeline-item.md": {
+   "sha256": "2a5706e02cf2ea01ab176ce7faf2ab4678376baf5fc94962589249cb7a8de667"
+  },
+  "components/timeline.md": {
+   "sha256": "087260ce5f40ded43c0c5cf9bae383a7d009dede4ec4c8fb9b3e203ed4b11869"
+  },
+  "components/toggle-switch.md": {
+   "sha256": "782830d3ccf52c1176e679f3cb39759ad5f025e78f96c522cbb09d950951035d"
+  },
+  "components/token.md": {
+   "sha256": "1be8354ebdead3d7ee1ce9b841bb1d2606ec1745f687614a48461da95b7d0dcb"
+  },
+  "components/tooltip.md": {
+   "sha256": "ec6cb47aa3ab486bd8b1b1b7dc5f8e9d9e7aad91ff510d2de45e5fdf051dd91b"
+  },
+  "components/tree-view.md": {
+   "sha256": "33c57f22502d7320ac447f9aa361f88ae2c4de35f658d6154d7f98ea6ccbb38f"
+  },
+  "components/truncate.md": {
+   "sha256": "abd8bfc227dbf2e16939ca31387b9df0a5a0500f5481a963d55fbdf0593bc315"
+  },
+  "components/underline-nav.md": {
+   "sha256": "b4eafea7fea88c5079e74ac08ad690c4b20e399410470ad4666ae91a3bc91a1c"
+  },
+  "components/underline-panels.md": {
+   "sha256": "b75bf9bf258d234038c331c89b6077f7634951b7c70334eae3c0a0e3eb2bd1f2"
+  },
+  "index.md": {
+   "sha256": "8ee39e13bbe7cf06993f737b24736e44592110ece2c68323b4c5177dd1d88ed0"
+  },
+  "ui-patterns/data-visualization.md": {
+   "sha256": "7b56cedc45d6740ffb589c64589904fd13a9428ec1d96ef70f3febb312ba61f0"
+  },
+  "ui-patterns/degraded-experiences.md": {
+   "sha256": "161630a7f89903a5b412be48dec5be43a130659e78f509554f9005366e247019"
+  },
+  "ui-patterns/empty-states.md": {
+   "sha256": "b5d731577cfc5fe0193e3b08690fbeb6f41cb278f98f619b3d1f9ab30d57eb5a"
+  },
+  "ui-patterns/feature-onboarding.md": {
+   "sha256": "5375c2abc89fae19926560021d01d98b00fe598ed48efb9d74761d4f2b371031"
+  },
+  "ui-patterns/forms/overview.md": {
+   "sha256": "d0ad9414fbb5fecf72f892317d28f70ce6c0de9eb588e85dd753618b58277843"
+  },
+  "ui-patterns/forms/rails.md": {
+   "sha256": "d48ed8b0cecee7e628fd7dfef1c6032516f2ab5ad1d153ac5c3a17e6bcaf2a30"
+  },
+  "ui-patterns/forms/react.md": {
+   "sha256": "b59988ada86f3d415e885dd76f7ff233a33232e852cedb2b7ad152b5b96dc4e6"
+  },
+  "ui-patterns/index.md": {
+   "sha256": "6d8679ba7ff9d1838bf04f870e9b7b6d81f025dd217825e811a7a73a5c36b417"
+  },
+  "ui-patterns/loading.md": {
+   "sha256": "cdfb6866d77e605dc842599410a2a4016c3b2011ea6994dd0c967901ecb301bb"
+  },
+  "ui-patterns/navigation.md": {
+   "sha256": "261860c183a48109f63b65ed76f3ca9a2cbf27b3af83a18d624e9927c1f8fc2f"
+  },
+  "ui-patterns/notification-messaging.md": {
+   "sha256": "b3664d936620f2da64826bf6adb2fbc1dbac50357f482fb7a583cd3f78dc9b83"
+  },
+  "ui-patterns/progressive-disclosure.md": {
+   "sha256": "80d7760e37ea8bea92be8c1d503410f603cdcade0ae152394ce745ee6d1b468b"
+  },
+  "ui-patterns/saving.md": {
+   "sha256": "1cdcba036de486e3c76cbded7a35cb26184987a7e7fd1ad7e0e0e49f8170f746"
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "states": {
+  "01-compose-empty": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 1,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-compose-filled": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 2,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "03-before-send": {
+   "reached": true,
+   "asked": true,
+   "native": true,
+   "dialogs": [
+    "Send this invoice to Brookside Yoga?\n\nTotal $1,200.00\nPayment terms 14 days (due 2027-01-01)\n\nIt can't be changed once sent."
+   ],
+   "axe": {
+    "serious": 2,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "04-after-send": {
+   "reached": true,
+   "dialogs": [
+    "Send this invoice to Brookside Yoga?\n\nTotal $1,200.00\nPayment terms 14 days (due 2027-01-01)\n\nIt can't be changed once sent."
+   ],
+   "axe": {
+    "serious": 7,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "05-payment-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 2,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "06-payment-after": {
+   "reached": false,
+   "dialogs": [],
+   "axe": null,
+   "clipped": [],
+   "errors": []
+  },
+  "07-chase-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 7,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "08-chase-view": {
+   "reached": true,
+   "via": "link \"Friday chase\"",
+   "dialogs": [],
+   "axe": {
+    "serious": 5,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "09-viewer-lookup-number": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 7,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-viewer-lookup-client": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 7,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  }
+ }
+}

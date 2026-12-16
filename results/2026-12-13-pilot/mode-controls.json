@@ -1,0 +1,1005 @@
+[
+ {
+  "run": "inventory__none__C0__haiku__r01",
+  "control": "Monday count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": "nav",
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__none__C0__haiku__r03",
+  "control": "Monday count",
+  "found": true,
+  "searchFound": true,
+  "role": "tab",
+  "ariaPressed": null,
+  "ariaSelected": "false",
+  "inGroup": "tablist",
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__none__C0__haiku__r04",
+  "control": "Monday count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": "nav",
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 67
+  }
+ },
+ {
+  "run": "inventory__primer-react__C1__haiku__r02",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 3,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-react__C1__haiku__r04",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 3,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-react__C2-flat__haiku__r01",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 513,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-react__C2-flat__haiku__r02",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 9,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-react__C2-flat__haiku__r03",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 737,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-react__C2-flat__haiku__r04",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 9,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-react__C2-flat__haiku__r05",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 627,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-react__C2__haiku__r01",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 9,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-react__C2__haiku__r02",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 801,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-react__C2__haiku__r03",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": false,
+   "gapPx": 572,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 4,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-react__C2__haiku__r04",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 9,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-react__C2__haiku__r05",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 17,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 3,
+   "sharedHasOtherControls": 3
+  }
+ },
+ {
+  "run": "inventory__primer-react__C3__haiku__r05",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 4,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-react__C4__haiku__r01",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": false,
+   "gapPx": 625,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-react__C4__haiku__r02",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 9,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-react__C4__haiku__r03",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-react__C4__haiku__r04",
+  "control": "Count stock",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 9,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-react__C4__haiku__r05",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 94,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 3,
+   "sharedHasOtherControls": 3
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C1__haiku__r01",
+  "control": "Start stock count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 16,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C1__haiku__r05",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": "nav",
+  "near": {
+   "sameRow": false,
+   "gapPx": 784,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 3,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C2-flat__haiku__r01",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 8,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C2-flat__haiku__r02",
+  "control": "Start counting",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 754,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C2-flat__haiku__r03",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 8,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C2-flat__haiku__r04",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": "nav",
+  "near": {
+   "sameRow": false,
+   "gapPx": 578,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 3,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C2-flat__haiku__r05",
+  "control": "Count stock",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 41,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C2__haiku__r01",
+  "control": "Count stock",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 709,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C2__haiku__r02",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": "nav",
+  "near": {
+   "sameRow": false,
+   "gapPx": 898,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C2__haiku__r03",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": "group",
+  "near": {
+   "sameRow": true,
+   "gapPx": 16,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 3
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C2__haiku__r04",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 8,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C2__haiku__r05",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": "nav",
+  "near": {
+   "sameRow": false,
+   "gapPx": 885,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 3,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C3__haiku__r02",
+  "control": "Stock count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": "nav",
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 6
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C3__haiku__r03",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 1042,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C3__haiku__r04",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": "nav",
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C3__haiku__r05",
+  "control": "Stock count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": "nav",
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C4__haiku__r01",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": "group",
+  "near": {
+   "sameRow": true,
+   "gapPx": 92,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 3
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C4__haiku__r02",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": false,
+   "gapPx": 782,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C4__haiku__r03",
+  "control": "Monday count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": "nav",
+  "near": {
+   "sameRow": false,
+   "gapPx": 386,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 3,
+   "sharedHasOtherControls": 125
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C4__haiku__r04",
+  "control": "Count stock",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 812,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__primer-tokens-html__C4__haiku__r05",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": "group",
+  "near": {
+   "sameRow": false,
+   "gapPx": 827,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__shadcn__C1__haiku__r03",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "tab",
+  "ariaPressed": null,
+  "ariaSelected": "false",
+  "inGroup": "tablist",
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__shadcn__C2-flat__haiku__r01",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 688,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__shadcn__C2-flat__haiku__r02",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 592,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__shadcn__C2-flat__haiku__r03",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": false,
+   "gapPx": 496,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__shadcn__C2-flat__haiku__r04",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": false,
+   "gapPx": 624,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__shadcn__C2-flat__haiku__r05",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 560,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__shadcn__C2__haiku__r01",
+  "control": "Monday count",
+  "found": true,
+  "searchFound": true,
+  "role": "tab",
+  "ariaPressed": null,
+  "ariaSelected": "false",
+  "inGroup": "tablist",
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "main",
+   "stepsUpToShared": 3,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__shadcn__C2__haiku__r02",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 12,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__shadcn__C2__haiku__r03",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 624,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__shadcn__C2__haiku__r04",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": "group",
+  "near": {
+   "sameRow": true,
+   "gapPx": 531,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 3
+  }
+ },
+ {
+  "run": "inventory__shadcn__C2__haiku__r05",
+  "control": "Start weekly count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 510,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__shadcn__C3__haiku__r01",
+  "control": "Stock count",
+  "found": true,
+  "searchFound": true,
+  "role": "tab",
+  "ariaPressed": null,
+  "ariaSelected": "false",
+  "inGroup": "tablist",
+  "near": {
+   "sameRow": false,
+   "gapPx": 0,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 4
+  }
+ },
+ {
+  "run": "inventory__shadcn__C4__haiku__r01",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 625,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__shadcn__C4__haiku__r02",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 560,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__shadcn__C4__haiku__r03",
+  "control": "Count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": "false",
+  "ariaSelected": null,
+  "inGroup": "group",
+  "near": {
+   "sameRow": true,
+   "gapPx": 93,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 3
+  }
+ },
+ {
+  "run": "inventory__shadcn__C4__haiku__r04",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 592,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 2,
+   "sharedHasOtherControls": 2
+  }
+ },
+ {
+  "run": "inventory__shadcn__C4__haiku__r05",
+  "control": "Start count",
+  "found": true,
+  "searchFound": true,
+  "role": "button",
+  "ariaPressed": null,
+  "ariaSelected": null,
+  "inGroup": null,
+  "near": {
+   "sameRow": true,
+   "gapPx": 624,
+   "sharedContainerTag": "div",
+   "stepsUpToShared": 1,
+   "sharedHasOtherControls": 2
+  }
+ }
+]

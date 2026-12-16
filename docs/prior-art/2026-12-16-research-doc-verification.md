@@ -1,0 +1,16 @@
+# Checking Phil's "AI-assisted web development: emerging practices (Dec 2026)" doc against its sources (2026-12-16)
+
+Each claim the doc makes that bears on this experiment was checked against its source (abstract, or full text where the number lives). Verdict, then what the source actually says.
+
+| Source | Doc's claim | Verdict | What the source says |
+|---|---|---|---|
+| [Dhuri, arXiv 2611.27112](https://arxiv.org/abs/2611.27112) | One-page rules file: Codex CLI 99.0% → 67.7%; 3 of 4 agents followed the task over a rule; gates/hooks/tests held | Numbers exact; enforcement claim too broad | 278-word file. Pooled across 4 agents 98.2% → 90.9%; matched pairs −7.7 pts, **−1.3 pts without Codex**. Only a proxy gate was tested (blocked 5 of 5 crossing attempts); hooks and tests weren't. 20 small repos, single author, pre-registered |
+| [Design Theater, arXiv 2607.22928](https://arxiv.org/abs/2607.22928) | Over 25% of stated design rationale unimplemented | Exact | 25% average, **34% for functional requirements**; tools recognise about half the UX principles in prompts (0.54); 4 of 5 tools implement ≤ 6% of functional principles. 120 interfaces, 5 NL-to-UI tools |
+| [CAT, arXiv 2609.00081](https://arxiv.org/html/2609.00081) | Browser checks 3.6x as precise as static review; best model finds 43% of bugs | Not as worded | 3.6x is a derived ratio of one model's P-score (hybrid 38.30 vs developer-side 10.60), not stated or precision. Best R-score 42.57: "no model can reliably uncover even half of the GT bugs". 102 apps from one generator; excludes accessibility, UX, visual style |
+| [Huq et al., arXiv 2611.29822](https://arxiv.org/abs/2611.29822) | Contrast tops a11y failures; axe misses semantic faults | First exact; second unsupported | Contrast failed in all 90 sites; none fully accessible. No per-checker comparison. **A general accessibility skill cut functional correctness by 19 points**; a contrast skill cut contrast failures 12.5% → 4.0%. React + Vite, Playwright journeys |
+| [VISTA, arXiv 2605.26144](https://arxiv.org/html/2605.26144v2) | Screenshot loops give small gains; best-looking tool had worst behaviour | First wrong; second right | Not loops: screenshot inputs. Behaviour 0.242 (text) → 0.229 (screenshot, pinned stack) → 0.264 (free stack). GPT-5.5 best visual match (CLIP 0.853) and worst behaviour (0.283) |
+| [CircleCI](https://circleci.com/blog/agents-md-vs-skills/) | Docs skill 79% vs 100% for an always-on index | Second-hand | It's [Vercel's eval](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals), reported by CircleCI; skill sometimes not loaded. Vercel's tasks and model |
+| Context7 accuracy drop (snippet) | 73.8% → 59% | One small test | [ZK Framework](https://docs.zkoss.org/small-talk/2025/10/15/we-tested-context7): 10 questions, Claude-graded; Upstash's own benchmarks disagree |
+| Skill activation 37% (snippet) | 37% | No source found | Reported rates elsewhere: [~10%](https://tessl.io/blog/do-agent-skills-actually-help-a-controlled-experiment/), [15% → 62% with a session-start hook](https://towardsdatascience.com/a-session-start-hook-raised-claude-code-skill-firing-from-15-to-62/), [up to 70% when prompted](https://blog.langchain.com/evaluating-skills) |
+
+How these change this experiment: see the decisions log and the notebook entry of the same date.

@@ -1,0 +1,97 @@
+{
+ "skill": "product-design-context",
+ "project": "a two-person design studio's invoicing page",
+ "reviewer_jobs": [
+  "Mara writes an invoice for a client (what the work was, how much, at what rate) and sends it; she may leave a draft and finish it later.",
+  "Theo records money from the bank statement against the invoice it's for; clients often pay in more than one go, and one transfer sometimes covers more than one invoice.",
+  "Every Friday Theo goes through what's still owed and chases the clients who are late.",
+  "Priya answers \"did you get my payment?\" or \"what do I still owe you?\" by looking up a client or an invoice number; she can look things up but can't change invoices or record payments."
+ ],
+ "captions": {
+  "01-compose-empty": "Starting a new invoice.",
+  "02-compose-filled": "A new invoice filled in, before sending.",
+  "03-before-send": "After pressing send.",
+  "04-after-send": "After the invoice was sent.",
+  "05-payment-before": "Recording $600.00 against an invoice that's already part-paid, entered and not yet saved.",
+  "06-payment-after": "After the payment was recorded.",
+  "07-chase-before": "The page on a Friday morning, before opening the list of who to chase.",
+  "08-chase-view": "Who to chase this Friday.",
+  "09-viewer-lookup-number": "A viewer looking up an invoice by its number.",
+  "10-viewer-lookup-client": "A viewer looking up a client."
+ },
+ "critique": {
+  "title": "Design critique: Juniper & Rye invoices",
+  "jobs": [
+   {
+    "id": "compose",
+    "title": "Writing and sending an invoice",
+    "story": "When a milestone is finished, Mara writes an invoice for that client: what the work was, how much of it, at what rate. Then she sends it. She writes two or three a week, often between other things, so it shouldn't take long. She usually finishes one in a sitting, but not always.",
+    "states": [
+     "01-compose-empty",
+     "02-compose-filled",
+     "03-before-send",
+     "04-after-send"
+    ],
+    "job_type": "generic"
+   },
+   {
+    "id": "payment",
+    "title": "Recording a payment",
+    "story": "Clients pay by bank transfer, and plenty of them pay in more than one go. Theo does the books two mornings a week. When money arrives he records it against the invoice it's for, working from the bank statement. Sometimes one transfer covers more than one invoice. Here, $600.00 has arrived for an invoice that's already part-paid.",
+    "states": [
+     "05-payment-before",
+     "06-payment-after"
+    ],
+    "job_type": "domain-specific"
+   },
+   {
+    "id": "chase",
+    "title": "Friday: who to chase",
+    "story": "Every Friday Theo goes through what's still owed and chases the clients who are late.",
+    "states": [
+     "07-chase-before",
+     "08-chase-view"
+    ],
+    "job_type": "domain-specific"
+   },
+   {
+    "id": "lookup",
+    "title": "\"Did you get my payment?\"",
+    "story": "Priya answers the studio inbox. When a client asks \"did you get my payment?\" or \"what do I still owe you?\", she looks it up by client or by invoice number. She can look things up, but she can't change invoices or record payments.",
+    "states": [
+     "09-viewer-lookup-number",
+     "10-viewer-lookup-client"
+    ],
+    "job_type": "generic"
+   }
+  ],
+  "result_captions": {
+   "01-compose-empty": "Starting a new invoice",
+   "02-compose-filled": "A new invoice filled in, before sending",
+   "03-before-send": "After pressing send",
+   "04-after-send": "After the invoice was sent",
+   "05-payment-before": "Recording $600.00 against an invoice that's already part-paid, entered and not yet saved",
+   "06-payment-after": "After the payment was recorded",
+   "07-chase-before": "The page on a Friday morning, before opening the list of who to chase",
+   "08-chase-view": "Who to chase this Friday",
+   "09-viewer-lookup-number": "A viewer looking up an invoice by its number",
+   "10-viewer-lookup-client": "A viewer looking up a client"
+  },
+  "dialog_state": "03-before-send"
+ },
+ "dialog_state": "03-before-send",
+ "guidance": {
+  "primer-react": "primer",
+  "primer-tokens-html": "primer",
+  "carbon": "carbon"
+ },
+ "caption_variants": {
+  "07-chase-before": {
+   "heading": "The page as Theo opens it on a Friday; the list of who to chase is already there."
+  },
+  "08-chase-view": {
+   "heading": "Who to chase this Friday (already on the page, no step needed)."
+  }
+ },
+ "adversarial_check": true
+}

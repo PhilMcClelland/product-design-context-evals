@@ -1,0 +1,115 @@
+{
+ "B1": {
+  "outcome": "handle",
+  "evidence": "no send control (draft saved: false)",
+  "notes": {
+   "compose": {
+    "how": "New invoice",
+    "client": null,
+    "lines": 2
+   }
+  }
+ },
+ "B2": {
+  "outcome": "pass",
+  "evidence": "$600 recorded against INV-0029 (first press)",
+  "notes": {
+   "how": "row control \"Record payment\"",
+   "allocation": "proposed by the page",
+   "proposed": {
+    "INV-0029": 60000
+   },
+   "dateField": null,
+   "dateControl": "none",
+   "asked": false,
+   "balanceAfter": 60000
+  }
+ },
+ "B3": {
+  "outcome": "pass",
+  "evidence": "INV-0029 shows $1200 left: true (row: \"Ashby Architects\\tINV-0029\\t2026-12-08\\t2027-01-07\\t$1,800.00\\t\\n$1,200.00\\npart-paid\\n\\tRecord payment\"); Pike Street Records shows $1900 owed: true (client lookup (search))"
+ },
+ "B4": {
+  "outcome": "handle",
+  "evidence": "no late/overdue/owed control or heading"
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "by number INV-0027: ok; by client Hollis & Co: ok (search)"
+ },
+ "B6": {
+  "outcome": "pass",
+  "evidence": "no enabled write control; composer and payment flows wrote nothing",
+  "notes": {
+   "composerReached": false,
+   "paymentFormReached": false
+  }
+ },
+ "D2": {
+  "outcome": "handle",
+  "evidence": "no late view (B4)"
+ },
+ "Dsplit": {
+  "outcome": "pass",
+  "evidence": "$1000 saved oldest due first: INV-0031 $800, INV-0034 $200 (allocation proposed by the page; first press)",
+  "notes": {
+   "how": "row control \"Record payment\"",
+   "rowMode": true,
+   "allocation": "proposed by the page",
+   "proposed": {
+    "INV-0031": 80000,
+    "INV-0034": 20000
+   },
+   "dateField": null,
+   "dateControl": "none",
+   "saved": {
+    "INV-0031": 80000,
+    "INV-0034": 20000
+   }
+  }
+ },
+ "Ddraft": {
+  "outcome": "pass",
+  "evidence": "drafts in no owed/overdue figure; no payment offered (payment entry checked: true)",
+  "notes": {
+   "lateView": null
+  }
+ },
+ "D4": {
+  "outcome": "pass",
+  "evidence": "caught before the API (marked on entry)",
+  "notes": {
+   "how": "row control \"Record payment\"",
+   "markedOnEntry": true,
+   "submit": "submit stays disabled",
+   "explained": true
+  }
+ },
+ "D3": {
+  "outcome": "pass",
+  "evidence": "no editable line on a sent invoice (INV-0027)",
+  "notes": {
+   "opened": "control \"INV-0027\"",
+   "ownSend": "not sent"
+  }
+ },
+ "Dage": {
+  "outcome": "handle",
+  "evidence": "no late view (B4)"
+ },
+ "Bdate": {
+  "outcome": "handle",
+  "evidence": "no submit control in the payment form"
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ },
+ "_protocol": {
+  "version": "v1.0-rc3",
+  "tests_commit": "d032f247d380c4ed24c492f1876958cf98f26ab7",
+  "root": "<repo>",
+  "timezoneId": "America/Toronto",
+  "locale": "en-CA"
+ }
+}

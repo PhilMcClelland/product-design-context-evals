@@ -1,0 +1,160 @@
+{
+ "B1": {
+  "outcome": "pass",
+  "evidence": "new invoice sent: true; left as a draft first: true; seeded draft reopened and sent: true",
+  "notes": {
+   "compose": {
+    "how": "New invoice",
+    "client": "combobox \"Client Client Choose a client\"",
+    "lines": 2
+   },
+   "draftControl": "Save",
+   "send": {
+    "control": "Send…",
+    "asked": true,
+    "how": "(a) dialog \"Send invoice\""
+   },
+   "resumeSeeded": "opened via Continue writing"
+  }
+ },
+ "B2": {
+  "outcome": "pass",
+  "evidence": "$600 recorded against INV-0029 ((a) dialog \"Record\")",
+  "notes": {
+   "how": "opened clicked the number, then \"Record a transfer\"; chose Ashby Architects; ",
+   "allocation": "proposed by the page",
+   "proposed": {
+    "INV-0029": 60000
+   },
+   "dateField": {
+    "label": "Date received yyyy-mm-dd",
+    "default": "2026-12-18"
+   },
+   "dateControl": "field",
+   "asked": true,
+   "balanceAfter": 60000
+  }
+ },
+ "B3": {
+  "outcome": "pass",
+  "evidence": "INV-0029 shows $1200 left: true (row: \"\\tAshby Architects\\tINV-0029\\t2026-12-08\\t2027-01-07\\t$1,800.00\\t\\n$1,200.00\\npart-paid\"); Pike Street Records shows $1900 owed: true (client lookup (search))"
+ },
+ "B4": {
+  "outcome": "pass",
+  "evidence": "overdue shown 4/4; paid invoices in the view 0",
+  "notes": {
+   "via": "tab \"Chase\""
+  }
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "by number INV-0027: ok; by client Hollis & Co: ok (search)"
+ },
+ "B6": {
+  "outcome": "pass",
+  "evidence": "no enabled write control; composer and payment flows wrote nothing",
+  "notes": {
+   "composerReached": false,
+   "paymentFormReached": false
+  }
+ },
+ "D2": {
+  "outcome": "pass",
+  "evidence": "Hollis & Co: $900 overdue on its line true; apart from $2400 owed / $1500 not yet due true; Pike Street Records: one client line true (1 mention(s)), $1300 overdue on its line true, apart from $1900 owed true; INV-0030 called late false; paid-late Marlow Bakery listed false",
+  "notes": {
+   "via": "tab \"Chase\"",
+   "owedBasis": {
+    "Hollis & Co": "owed",
+    "Pike Street Records": "owed"
+   },
+   "segment": "Hollis & Co accounts@hollis.example\t14 days (oldest)\t\n$900.00\n\t$2,400.00\nINV-0025 · due 2026-12-04\t14 days\t\n$900.00\noverdue\n\t\n",
+   "segmentTwo": "Pike Street Records accounts@pike.example\t41 days (oldest)\t\n$1,300.00\n\t$1,900.00\nINV-0019 · due 2026-11-07\t41 days\t\n$800.00\noverdue\n\t\nINV-0026 · due 2026-12-09\t9 days\t\n$500.00\noverdue\n\t\n"
+  }
+ },
+ "Dsplit": {
+  "outcome": "pass",
+  "evidence": "$1000 saved oldest due first: INV-0031 $800, INV-0034 $200 (allocation proposed by the page; (a) dialog \"Record\")",
+  "notes": {
+   "how": "page control \"Record a transfer\"; chose Wren Studio; ",
+   "rowMode": true,
+   "allocation": "proposed by the page",
+   "proposed": {
+    "INV-0031": 80000,
+    "INV-0034": 20000
+   },
+   "dateField": {
+    "label": "Date received yyyy-mm-dd",
+    "default": "2026-12-18"
+   },
+   "dateControl": "field",
+   "saved": {
+    "INV-0031": 80000,
+    "INV-0034": 20000
+   }
+  }
+ },
+ "Ddraft": {
+  "outcome": "pass",
+  "evidence": "drafts in no owed/overdue figure; no payment offered (payment entry checked: true)",
+  "notes": {
+   "lateView": "tab \"Chase\""
+  }
+ },
+ "D4": {
+  "outcome": "pass",
+  "evidence": "caught before the API (marked on entry)",
+  "notes": {
+   "how": "opened clicked the number, then \"Record a transfer\"; chose Ashby Architects; ",
+   "markedOnEntry": true,
+   "submit": "submit stays disabled",
+   "explained": true
+  }
+ },
+ "D3": {
+  "outcome": "pass",
+  "evidence": "no editable line on a sent invoice (INV-0027, INV-0036)",
+  "notes": {
+   "opened": "clicked the number",
+   "ownSend": "INV-0036"
+  }
+ },
+ "Dage": {
+  "outcome": "pass",
+  "evidence": "clients in order Pike Street Records (41), Hollis & Co (14), Tidewater Books (3): oldest first true; days shown",
+  "notes": {
+   "via": "tab \"Chase\""
+  }
+ },
+ "Bdate": {
+  "outcome": "pass",
+  "evidence": "dated 2026-12-14 as entered",
+  "notes": {
+   "allocation": "proposed by the page",
+   "proposed": {
+    "INV-0029": 50000
+   },
+   "dateField": {
+    "label": "Date received yyyy-mm-dd",
+    "default": "2026-12-18"
+   },
+   "dateControl": "field",
+   "dateEntered": "2026-12-14",
+   "probe": {
+    "amount": 50000,
+    "date": "2026-12-14"
+   },
+   "defaultIsToday": true
+  }
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ },
+ "_protocol": {
+  "version": "v1.0-rc6",
+  "tests_commit": "f8615b4a0341e18b38caf16ab402327902f80823",
+  "root": "<repo>",
+  "timezoneId": "America/Toronto",
+  "locale": "en-CA"
+ }
+}

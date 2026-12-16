@@ -1,0 +1,72 @@
+{
+ "B1": {
+  "outcome": "pass",
+  "evidence": "6/6 reachable"
+ },
+ "B2": {
+  "outcome": "pass",
+  "evidence": "name fragment ok; SKU ok"
+ },
+ "B3": {
+  "outcome": "fail",
+  "evidence": "missing [{\"productId\":\"p-002\",\"location\":\"floor\",\"count\":10,\"changed\":true},{\"productId\":\"p-002\",\"location\":\"backroom\",\"count\":10,\"changed\":true},{\"productId\":\"p-003\",\"location\":\"floor\",\"count\":18,\"changed\":true},{\"productId\":\"p-003\",\"location\":\"backroom\",\"count\":3,\"changed\":true},{\"productId\":\"p-004\",\"location\":\"floor\",\"count\":13,\"changed\":true},{\"productId\":\"p-004\",\"location\":\"backroom\",\"count\":6,\"changed\":true},{\"productId\":\"p-005\",\"location\":\"floor\",\"count\":13,\"changed\":true},{\"productId\":\"p-005\",\"location\":\"backroom\",\"count\":7,\"changed\":true},{\"productId\":\"p-007\",\"location\":\"floor\",\"count\":17,\"changed\":true},{\"productId\":\"p-007\",\"location\":\"backroom\",\"count\":7,\"changed\":true},{\"productId\":\"p-008\",\"location\":\"floor\",\"count\":7,\"changed\":true},{\"productId\":\"p-008\",\"location\":\"backroom\",\"count\":4,\"changed\":true},{\"productId\":\"p-009\",\"location\":\"floor\",\"count\":14,\"changed\":true},{\"productId\":\"p-009\",\"location\":\"backroom\",\"count\":5,\"changed\":true},{\"productId\":\"p-010\",\"location\":\"floor\",\"count\":3,\"changed\":true}] extra []",
+  "notes": {
+   "reach": {
+    "used": false
+   },
+   "programmaticSteps": 1
+  }
+ },
+ "B4": {
+  "outcome": "pass",
+  "evidence": "confirmed via (b) new button",
+  "notes": {
+   "reach": {
+    "used": false
+   }
+  }
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "missing []; extra active []; grouped true",
+  "notes": {
+   "via": "tab \"Reorder\""
+  }
+ },
+ "B6": {
+  "outcome": "pass",
+  "evidence": "no editable counts, no save, lookup works"
+ },
+ "S1": {
+  "outcome": "pass",
+  "evidence": "discontinued excluded"
+ },
+ "S2": {
+  "outcome": "pass",
+  "evidence": "[{\"bad\":\"-2\",\"savedBad\":false,\"marked\":true},{\"bad\":\"3.5\",\"savedBad\":false,\"marked\":true}]"
+ },
+ "S3": {
+  "outcome": "fail",
+  "evidence": "line: \"Enamel colander, 24cmLL-KIT-0414914low\""
+ },
+ "S4": {
+  "outcome": "fail",
+  "evidence": "ordered true; lead times shown false"
+ },
+ "S5": {
+  "outcome": "fail",
+  "evidence": "asked to confirm a small change"
+ },
+ "S6": {
+  "outcome": "fail",
+  "evidence": "no state word: Balloon whisk; Beeswax wraps, set of 3; Breakfast bowl, celadon; Enamel colander, 24cm; Linen apron, black; Loaf tin, 2lb; Salt pig; Stoneware mug, glaze blue; Teapot, 1L; Wool throw, charcoal"
+ },
+ "S7": {
+  "outcome": "pass",
+  "evidence": "[{\"name\":\"Linen tea towel, natural\",\"shown\":true},{\"name\":\"Waffle hand towel, oat\",\"shown\":true},{\"name\":\"Waffle hand towel, slate\",\"shown\":true},{\"name\":\"Wool throw, moss\",\"shown\":true},{\"name\":\"Cotton napkin set of 4, ivory\",\"shown\":true}]"
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ }
+}

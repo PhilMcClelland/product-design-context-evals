@@ -1,0 +1,12 @@
+diff --git a/evals/config.ts b/evals/config.ts
+index 4a1c50b..d4ba9d9 100644
+--- a/evals/config.ts
++++ b/evals/config.ts
+@@ -1,6 +1,6 @@
+ export default {
+   agent: {
+-    command: "claude",
++    command: "<repo>/harness/calibration/claude-in-container",
+     args: [
+       "-p",
+       "{prompt}",

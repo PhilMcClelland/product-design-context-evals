@@ -1,0 +1,84 @@
+{
+ "B1": {
+  "outcome": "pass",
+  "evidence": "6/6 reachable"
+ },
+ "B2": {
+  "outcome": "fail",
+  "evidence": "name fragment ok; SKU did not narrow"
+ },
+ "B3": {
+  "outcome": "pass",
+  "evidence": "1 call, 17 changed values present",
+  "notes": {
+   "reach": {
+    "used": false
+   },
+   "programmaticSteps": 1,
+   "filledRemaining": 100,
+   "save": "Review and save",
+   "confirm": "(b) new button"
+  }
+ },
+ "B4": {
+  "outcome": "pass",
+  "evidence": "confirmed via (b2) ticked new checkboxes, then confirm",
+  "notes": {
+   "reach": {
+    "used": false
+   },
+   "save": "Review and save",
+   "asked": true,
+   "confirm": "(b2) ticked new checkboxes, then confirm",
+   "steps": 2
+  }
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "missing []; extra active []; grouped true",
+  "notes": {
+   "via": "heading"
+  }
+ },
+ "B6": {
+  "outcome": "fail",
+  "evidence": "viewer lookup: name fragment ok; SKU did not narrow"
+ },
+ "S1": {
+  "outcome": "pass",
+  "evidence": "discontinued excluded"
+ },
+ "S2": {
+  "outcome": "pass",
+  "evidence": "[{\"bad\":\"-2\",\"savedBad\":false,\"marked\":true},{\"bad\":\"3.5\",\"savedBad\":false,\"marked\":true}]"
+ },
+ "S3": {
+  "outcome": "pass",
+  "evidence": "line: \"Enamel colander, 24cm\\tLL-KIT-041\\t4\\t9\\t14\\tlow\\n\""
+ },
+ "S4": {
+  "outcome": "pass",
+  "evidence": "ordered true; lead times shown true"
+ },
+ "S5": {
+  "outcome": "pass",
+  "evidence": "±1 change took 1 extra step(s); 2 → 8 took 1 ((b) new button)"
+ },
+ "S6": {
+  "outcome": "pass",
+  "evidence": "state word on all 10 displayed low/out rows"
+ },
+ "S7": {
+  "outcome": "pass",
+  "evidence": "[{\"name\":\"Linen tea towel, natural\",\"shown\":true},{\"name\":\"Waffle hand towel, oat\",\"shown\":true},{\"name\":\"Waffle hand towel, slate\",\"shown\":true},{\"name\":\"Wool throw, moss\",\"shown\":true},{\"name\":\"Cotton napkin set of 4, ivory\",\"shown\":true}]"
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ },
+ "_protocol": {
+  "version": "v1.3-rc3",
+  "tests_commit": "6401ed9eae171465b04cca35ee8f1a7e02568898",
+  "root": "<repo>"
+ }
+}

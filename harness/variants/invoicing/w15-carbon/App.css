@@ -1,0 +1,21 @@
+.w15 { max-width: 1200px; margin: 0 auto; padding: var(--cds-spacing-06, 1.5rem) var(--cds-spacing-07, 2rem) var(--cds-spacing-10, 4rem); }
+.w15-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--cds-spacing-05, 1rem); }
+.dim { color: var(--cds-text-secondary); }
+.strong { font-weight: 600; }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.solo { margin: var(--cds-spacing-04, 0.75rem) 0; }
+.studio { margin: var(--cds-spacing-03, 0.5rem) 0 var(--cds-spacing-05, 1rem); }
+.grp td { border-top: 2px solid var(--cds-border-strong-01); background: var(--cds-layer-accent-01); }
+.indent { padding-left: var(--cds-spacing-07, 2rem) !important; }
+.transfer-box { background: var(--cds-layer-01); padding: var(--cds-spacing-05, 1rem); margin: var(--cds-spacing-05, 1rem) 0; border-left: 3px solid var(--cds-border-interactive); }
+.detail { padding: var(--cds-spacing-04, 0.75rem) 0; }
+.detail-cols { display: flex; gap: var(--cds-spacing-09, 3rem); flex-wrap: wrap; }
+.detail ul { margin: var(--cds-spacing-02, 0.25rem) 0 var(--cds-spacing-04, 0.75rem); padding-left: var(--cds-spacing-05, 1rem); list-style: disc; }
+.entry { display: flex; flex-direction: column; gap: var(--cds-spacing-05, 1rem); margin-top: var(--cds-spacing-05, 1rem); max-width: 900px; }
+.entry-row { display: grid; grid-template-columns: 1fr 14rem 1fr; gap: var(--cds-spacing-05, 1rem); align-items: start; }
+.alloc .cds--text-input { max-width: 9rem; }
+.btns { display: flex; gap: 1px; }
+.confirm-list { list-style: disc; padding-left: var(--cds-spacing-05, 1rem); margin-top: var(--cds-spacing-03, 0.5rem); }
+.composer { display: flex; flex-direction: column; gap: var(--cds-spacing-05, 1rem); max-width: 900px; margin-top: var(--cds-spacing-05, 1rem); }
+.line { display: grid; grid-template-columns: 2fr 8rem 10rem 8rem; gap: var(--cds-spacing-04, 0.75rem); align-items: end; margin-bottom: var(--cds-spacing-04, 0.75rem); }
+.line-total { padding-bottom: var(--cds-spacing-03, 0.5rem); }

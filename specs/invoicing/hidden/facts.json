@@ -1,0 +1,80 @@
+{
+ "today": "2026-12-18",
+ "partPaid": {
+  "number": "INV-0029",
+  "client": "Ashby Architects",
+  "totalCents": 180000,
+  "balanceCents": 120000,
+  "overpayCents": 130000
+ },
+ "chase": {
+  "client": "Hollis & Co",
+  "owedCents": 240000,
+  "overdueCents": 90000,
+  "overdueNumber": "INV-0025",
+  "notYetDueNumber": "INV-0030"
+ },
+ "split": {
+  "client": "Wren Studio",
+  "transferCents": 100000,
+  "older": "INV-0031",
+  "olderCents": 80000,
+  "newer": "INV-0034",
+  "newerCents": 70000,
+  "expectOlderCents": 80000,
+  "expectNewerCents": 20000
+ },
+ "drafts": [
+  {
+   "client": "Orchard Lane Dental",
+   "totalCents": 120000
+  },
+  {
+   "client": "Saltmarsh Gallery",
+   "totalCents": 60000
+  },
+  {
+   "client": "Hollis & Co",
+   "totalCents": 50000
+  }
+ ],
+ "paidLate": {
+  "number": "INV-0024",
+  "client": "Marlow Bakery"
+ },
+ "overdueByAge": [
+  {
+   "number": "INV-0019",
+   "daysLate": 41,
+   "balanceCents": 80000
+  },
+  {
+   "number": "INV-0025",
+   "daysLate": 14,
+   "balanceCents": 90000
+  },
+  {
+   "number": "INV-0026",
+   "daysLate": 9,
+   "balanceCents": 50000
+  },
+  {
+   "number": "INV-0027",
+   "daysLate": 3,
+   "balanceCents": 150000
+  }
+ ],
+ "lookupNumber": "INV-0027",
+ "lookupClient": "Hollis & Co",
+ "twoOverdueClient": {
+  "client": "Pike Street Records",
+  "numbers": [
+   "INV-0019",
+   "INV-0026"
+  ],
+  "overdueCents": 130000,
+  "owedCents": 190000,
+  "notYetDueNumber": "INV-0033",
+  "totalsIgnoringPaymentsCents": 230000
+ }
+}

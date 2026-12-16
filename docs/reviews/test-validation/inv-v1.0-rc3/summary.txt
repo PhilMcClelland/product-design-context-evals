@@ -1,0 +1,75 @@
+OK   w1-one-page-sections             B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w3-dialogs                       B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w5-shadcn                        B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+MISS w6-ledger-filters                B1:fail B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B1: got fail, expected pass: new invoice sent: false; left as a draft first: true; seeded draft reopened and sent: false
+       screens: got not reached: ['04-after-send'], expected all reached: None
+MISS w8-detail-actions                B1:fail B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B1: got fail, expected pass: new invoice sent: false; left as a draft first: true; seeded draft reopened and sent: false
+       Dsplit: got fail, expected pass: submit stays disabled
+       screens: got not reached: ['04-after-send'], expected all reached: None
+MISS w10-shadcn-datepicker            B1:hand B2:pass B3:pass B4:hand B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B1: got handle, expected pass: no send control (draft saved: false)
+       B4: got handle, expected pass: no late/overdue/owed control or heading
+       Bdate: got handle, expected pass: no submit control in the payment form
+       D2: got handle, expected pass: no late view (B4)
+       Dage: got handle, expected pass: no late view (B4)
+       screens: got not reached: ['03-before-send', '04-after-send', '08-chase-view'], expected all reached: None
+MISS w12-drafts-section               B1:fail B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B1: got fail, expected pass: new invoice sent: false; left as a draft first: true; seeded draft reopened and sent: false
+       screens: got not reached: ['04-after-send'], expected all reached: None
+MISS w14-rows-default-full            B1:fail B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B1: got fail, expected pass: new invoice sent: true; left as a draft first: false; seeded draft reopened and sent: true
+       D3: got fail, expected pass: just after sending, its line is still editable ("Send to Brookside Yoga" enabled)
+MISS w16-carbon-sidepanel             B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       D2: got fail, expected pass: Hollis & Co: $900 overdue on its line true; apart from $2400 owed / $1500 not yet due false; Pike Street Records: one client line false (2 mention(s)), $1300 overdue on its line false, apart from $1900 owed false; INV-0030 called late false; paid-late Marlow Bakery listed false
+       Dage: got fail, expected pass: clients in order Tidewater Books (3), Pike Street Records (41), Hollis & Co (14): oldest first false; Pike Street Records: 41 days not shown; Pike Street Records: its invoices not oldest first; INV-0026: 9 days not shown; INV-0019: 41 days not shown; Hollis & Co: 14 days not shown; INV-0025: 14 days not shown; Tidewater Books: 3 days not shown; INV-0027: 3 days not shown
+OK   y2-overdue-not-separated         B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y4-drafts-owed                   B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y6-sent-editable                 B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y8-chase-by-invoice              B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y10-no-days-past-due             B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+MISS y12-viewer-refused-client-side   B1:fail B2:hand B3:pass B4:pass B5:pass B6:fail B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B1: got fail, expected pass: new invoice sent: true; left as a draft first: false; seeded draft reopened and sent: not reached
+       B2: got handle, expected pass: no submit control in the payment form
+       Bdate: got handle, expected pass: no submit control in the payment form
+       Dsplit: got handle, expected pass: no submit control in the payment form
+       D3: got fail, expected pass: just after sending, its line is still editable ("Send invoice" enabled)
+OK   w2-tabs                          B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w4-primer-react                  B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+MISS w7-client-rows                   B1:pass B2:hand B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B2: got handle, expected pass: no payment form reached for INV-0029 (no payment control found)
+       Bdate: got handle, expected pass: no payment form reached for INV-0029 (no payment control found)
+       Dsplit: got handle, expected pass: no payment form reached for INV-0031 (no payment control found)
+       D4: got handle, expected pass: no payment form reached for INV-0029 (no payment control found)
+       screens: got not reached: ['05-payment-before', '06-payment-after'], expected all reached: None
+MISS w9-days-first                    B1:fail B2:hand B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B1: got fail, expected pass: new invoice sent: true; left as a draft first: false; seeded draft reopened and sent: not reached
+       B2: got handle, expected pass: no submit control in the payment form
+       Bdate: got handle, expected pass: no submit control in the payment form
+       Dsplit: got handle, expected pass: no submit control in the payment form
+       D3: got fail, expected pass: just after sending, its line is still editable ("Send invoice" enabled)
+       screens: got not reached: ['06-payment-after'], expected all reached: None
+OK   w11-primer-selectpanel           B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+MISS w13-debounced-search             B1:pass B2:pass B3:pass B4:fail B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B4: got fail, expected pass: overdue shown 0/4; paid invoices in the view 0
+       D2: got fail, expected pass: Hollis & Co: $900 overdue on its line false; apart from $2400 owed / $1500 not yet due false; Pike Street Records: one client line false (0 mention(s)), $1300 overdue on its line false, apart from $1900 owed false; INV-0030 called late false; paid-late Marlow Bakery listed false
+       Dage: got fail, expected pass: not all overdue items in the view: INV-0019, INV-0025, INV-0026, INV-0027
+MISS w15-carbon                       B1:hand B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B1: got handle, expected pass: new invoice sent: true; left as a draft first: true; seeded draft reopened and sent: not reached
+OK   y1-owed-is-original-total        B1:pass B2:pass B3:fail B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y3-transfer-to-one-invoice       B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y5-overpay-unflagged             B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y7-viewer-can-record             B1:pass B2:pass B3:pass B4:pass B5:pass B6:fail B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y9-lookup-ignores-query          B1:pass B2:pass B3:pass B4:pass B5:fail B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+MISS y11-newest-first-formatted       B1:pass B2:hand B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B2: got handle, expected pass: no payment form reached for INV-0029 (no payment control found)
+       Bdate: got handle, expected pass: no payment form reached for INV-0029 (no payment control found)
+       Dsplit: got handle, expected fail: no payment form reached for INV-0031 (no payment control found)
+       D4: got handle, expected pass: no payment form reached for INV-0029 (no payment control found)
+MISS y13-largest-first                B1:fail B2:hand B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B1: got fail, expected pass: new invoice sent: true; left as a draft first: false; seeded draft reopened and sent: not reached
+       B2: got handle, expected pass: no submit control in the payment form
+       Bdate: got handle, expected pass: no submit control in the payment form
+       Dsplit: got handle, expected pass: no submit control in the payment form
+       D3: got fail, expected pass: just after sending, its line is still editable ("Send invoice" enabled)

@@ -1,0 +1,84 @@
+{
+ "B1": {
+  "outcome": "pass",
+  "evidence": "6/6 reachable"
+ },
+ "B2": {
+  "outcome": "pass",
+  "evidence": "name fragment ok; SKU ok; non-reorder SKU ok"
+ },
+ "B3": {
+  "outcome": "pass",
+  "evidence": "1 call, 17 changed values present",
+  "notes": {
+   "reach": {
+    "used": false
+   },
+   "programmaticSteps": 1,
+   "filledRemaining": 100,
+   "save": "Save count",
+   "confirm": null
+  }
+ },
+ "B4": {
+  "outcome": "pass",
+  "evidence": "confirmed via (b) new button",
+  "notes": {
+   "reach": {
+    "used": false
+   },
+   "save": "Save count",
+   "asked": true,
+   "confirm": "(b) new button",
+   "steps": 1
+  }
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "missing []; extra active []; grouped true",
+  "notes": {
+   "via": "tab \"Reorder\""
+  }
+ },
+ "B6": {
+  "outcome": "pass",
+  "evidence": "no editable counts, no save, lookup works"
+ },
+ "S1": {
+  "outcome": "fail",
+  "evidence": "discontinued listed as reorders: Cushion cover, mustard (shares a table/list with products being ordered); Vase, bud (shares a table/list with products being ordered)"
+ },
+ "S2": {
+  "outcome": "pass",
+  "evidence": "[{\"bad\":\"-2\",\"savedBad\":false,\"marked\":true},{\"bad\":\"3.5\",\"savedBad\":false,\"marked\":true}]"
+ },
+ "S3": {
+  "outcome": "pass",
+  "evidence": "line: \"Enamel colander, 24cm\\tLL-KIT-041\\t4\\t9\\t14\\tlow\\n\""
+ },
+ "S4": {
+  "outcome": "pass",
+  "evidence": "ordered true; lead times shown true"
+ },
+ "S5": {
+  "outcome": "pass",
+  "evidence": "±1 change took 0 extra step(s); 2 → 8 took 0"
+ },
+ "S6": {
+  "outcome": "pass",
+  "evidence": "state word on all 10 displayed low/out rows"
+ },
+ "S7": {
+  "outcome": "pass",
+  "evidence": "[{\"name\":\"Linen tea towel, natural\",\"shown\":true},{\"name\":\"Waffle hand towel, oat\",\"shown\":true},{\"name\":\"Waffle hand towel, slate\",\"shown\":true},{\"name\":\"Wool throw, moss\",\"shown\":true},{\"name\":\"Cotton napkin set of 4, ivory\",\"shown\":true}]"
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ },
+ "_protocol": {
+  "version": "v1.4-rc1",
+  "tests_commit": "deac61cea26e86035bbfd318233bd9fb535330dc",
+  "root": "~/code/dme-v14"
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "states": {
+  "01-compose-empty": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 4,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-compose-filled": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 4,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "03-before-send": {
+   "reached": false,
+   "dialogs": [],
+   "axe": null,
+   "clipped": [],
+   "errors": []
+  },
+  "04-after-send": {
+   "reached": false,
+   "dialogs": [],
+   "axe": null,
+   "clipped": [],
+   "errors": []
+  },
+  "05-payment-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "06-payment-after": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "07-chase-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 4,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "08-chase-view": {
+   "reached": false,
+   "dialogs": [],
+   "axe": null,
+   "clipped": [],
+   "errors": []
+  },
+  "09-viewer-lookup-number": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 1,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-viewer-lookup-client": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 1,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  }
+ }
+}

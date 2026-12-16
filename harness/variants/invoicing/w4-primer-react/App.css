@@ -1,0 +1,25 @@
+.pr-app { max-width: 1180px; margin: 0 auto; padding: var(--base-size-16) var(--base-size-20) var(--base-size-48); }
+.pr-muted { color: var(--fgColor-muted); }
+.pr-section-title { margin: var(--base-size-16) 0 var(--base-size-8); }
+.pr-toolbar { margin: var(--base-size-12) 0; }
+.pr-search { margin: var(--base-size-12) 0 var(--base-size-8); }
+.pr-summary { margin: var(--base-size-8) 0; }
+.pr-ack { color: var(--fgColor-success); font-weight: var(--base-text-weight-semibold); margin: var(--base-size-8) 0; }
+.pr-field-error { color: var(--fgColor-danger); font-size: var(--text-body-size-small); margin-top: var(--base-size-4); }
+.pr-table { width: 100%; border-collapse: collapse; font-size: var(--text-body-size-medium); }
+.pr-table th, .pr-table td { text-align: left; padding: var(--base-size-6) var(--base-size-8); border-bottom: var(--borderWidth-thin) solid var(--borderColor-default); vertical-align: top; }
+.pr-table thead th { font-weight: var(--base-text-weight-semibold); }
+.pr-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.pr-client { font-weight: var(--base-text-weight-semibold); }
+.pr-detail { padding: var(--base-size-8) var(--base-size-12); background: var(--bgColor-muted); }
+.pr-detail .pr-table { width: auto; min-width: 28rem; }
+.pr-list { margin: 0; padding-left: var(--base-size-20); }
+.pr-inline-panel { border-left: var(--borderWidth-thicker) solid var(--borderColor-accent-emphasis); padding: var(--base-size-12) var(--base-size-16); margin: var(--base-size-8) 0; background: var(--bgColor-default); }
+.pr-allocation { margin: var(--base-size-12) 0; }
+.pr-allocation caption { text-align: left; font-weight: var(--base-text-weight-semibold); padding-bottom: var(--base-size-4); }
+.pr-actions { margin-top: var(--base-size-12); }
+.pr-confirm { border: var(--borderWidth-thin) solid var(--borderColor-accent-emphasis); background: var(--bgColor-accent-muted); padding: var(--base-size-12) var(--base-size-16); margin-top: var(--base-size-12); border-radius: var(--borderRadius-medium); }
+.pr-composer-lines { margin: var(--base-size-12) 0; }
+.pr-client-line th, .pr-client-line td { padding-top: var(--base-size-16); border-bottom: none; }
+.pr-indent { padding-left: var(--base-size-24) !important; }
+.pr-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

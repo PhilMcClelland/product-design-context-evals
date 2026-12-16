@@ -1,0 +1,921 @@
+{
+ "suppliers": [
+  {
+   "id": "sup-nordvik",
+   "name": "Nordvik Textiles",
+   "leadTimeDays": 21
+  },
+  {
+   "id": "sup-hearth",
+   "name": "Hearth & Field Ceramics",
+   "leadTimeDays": 10
+  },
+  {
+   "id": "sup-tinsmith",
+   "name": "Tinsmith Supply Co.",
+   "leadTimeDays": 4
+  }
+ ],
+ "items": [
+  {
+   "id": "p-001",
+   "sku": "LL-TEX-001",
+   "name": "Linen tea towel, natural",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 12,
+   "onHand": {
+    "floor": 30,
+    "backroom": 24
+   },
+   "status": "active",
+   "unitCost": 7.02,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-002",
+   "sku": "LL-TEX-002",
+   "name": "Linen tea towel, rust",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 5,
+   "onHand": {
+    "floor": 9,
+    "backroom": 9
+   },
+   "status": "active",
+   "unitCost": 31.56,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-003",
+   "sku": "LL-TEX-003",
+   "name": "Waffle hand towel, oat",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 10,
+   "onHand": {
+    "floor": 17,
+    "backroom": 2
+   },
+   "status": "active",
+   "unitCost": 6.29,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-004",
+   "sku": "LL-TEX-004",
+   "name": "Waffle hand towel, slate",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 12,
+    "backroom": 5
+   },
+   "status": "active",
+   "unitCost": 36.22,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-005",
+   "sku": "LL-TEX-005",
+   "name": "Wool throw, moss",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 8,
+   "onHand": {
+    "floor": 12,
+    "backroom": 6
+   },
+   "status": "active",
+   "unitCost": 29.04,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-006",
+   "sku": "LL-TEX-006",
+   "name": "Wool throw, charcoal",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 4,
+   "onHand": {
+    "floor": 0,
+    "backroom": 0
+   },
+   "status": "active",
+   "unitCost": 37.96,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-007",
+   "sku": "LL-TEX-007",
+   "name": "Cotton napkin set of 4, ivory",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 8,
+   "onHand": {
+    "floor": 16,
+    "backroom": 6
+   },
+   "status": "active",
+   "unitCost": 41.44,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-008",
+   "sku": "LL-TEX-008",
+   "name": "Cotton napkin set of 4, indigo",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 6,
+    "backroom": 3
+   },
+   "status": "active",
+   "unitCost": 38.66,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-009",
+   "sku": "LL-TEX-009",
+   "name": "Linen apron, ochre",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 12,
+   "onHand": {
+    "floor": 13,
+    "backroom": 4
+   },
+   "status": "active",
+   "unitCost": 18.1,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-010",
+   "sku": "LL-TEX-010",
+   "name": "Linen apron, black",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 2,
+    "backroom": 1
+   },
+   "status": "active",
+   "unitCost": 39.98,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-011",
+   "sku": "LL-TEX-011",
+   "name": "Table runner, flax",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 10,
+   "onHand": {
+    "floor": 10,
+    "backroom": 2
+   },
+   "status": "active",
+   "unitCost": 7.18,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-012",
+   "sku": "LL-TEX-012",
+   "name": "Oven glove, striped",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 4,
+   "onHand": {
+    "floor": 4,
+    "backroom": 4
+   },
+   "status": "active",
+   "unitCost": 7.81,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-013",
+   "sku": "LL-TEX-013",
+   "name": "Pot holder, check",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 8,
+   "onHand": {
+    "floor": 12,
+    "backroom": 11
+   },
+   "status": "active",
+   "unitCost": 37.52,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-014",
+   "sku": "LL-TEX-014",
+   "name": "Cushion cover, herringbone",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 5,
+    "backroom": 7
+   },
+   "status": "active",
+   "unitCost": 8.72,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-015",
+   "sku": "LL-TEX-015",
+   "name": "Cushion cover, mustard",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 2,
+    "backroom": 0
+   },
+   "status": "discontinued",
+   "unitCost": 20.87,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-016",
+   "sku": "LL-TEX-016",
+   "name": "Bath mat, ribbed sand",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 12,
+   "onHand": {
+    "floor": 14,
+    "backroom": 8
+   },
+   "status": "active",
+   "unitCost": 18.54,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-017",
+   "sku": "LL-TEX-017",
+   "name": "Bread bag, linen",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 12,
+   "onHand": {
+    "floor": 10,
+    "backroom": 4
+   },
+   "status": "active",
+   "unitCost": 45.16,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-018",
+   "sku": "LL-TEX-018",
+   "name": "Produce bag set of 3",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 9,
+    "backroom": 6
+   },
+   "status": "active",
+   "unitCost": 24.7,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-019",
+   "sku": "LL-TEX-019",
+   "name": "Beeswax wraps, set of 3",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 8,
+   "onHand": {
+    "floor": 3,
+    "backroom": 0
+   },
+   "status": "active",
+   "unitCost": 12.78,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-020",
+   "sku": "LL-TEX-020",
+   "name": "Dish cloth set of 5",
+   "category": "Textiles",
+   "supplierId": "sup-nordvik",
+   "reorderPoint": 12,
+   "onHand": {
+    "floor": 13,
+    "backroom": 6
+   },
+   "status": "active",
+   "unitCost": 27.4,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-021",
+   "sku": "LL-CER-021",
+   "name": "Stoneware mug, speckle",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 4,
+   "onHand": {
+    "floor": 8,
+    "backroom": 6
+   },
+   "status": "active",
+   "unitCost": 25.38,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-022",
+   "sku": "LL-CER-022",
+   "name": "Stoneware mug, glaze blue",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 10,
+   "onHand": {
+    "floor": 4,
+    "backroom": 3
+   },
+   "status": "active",
+   "unitCost": 17.09,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-023",
+   "sku": "LL-CER-023",
+   "name": "Breakfast bowl, oat",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 12,
+   "onHand": {
+    "floor": 18,
+    "backroom": 14
+   },
+   "status": "active",
+   "unitCost": 20.03,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-024",
+   "sku": "LL-CER-024",
+   "name": "Breakfast bowl, celadon",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 8,
+   "onHand": {
+    "floor": 0,
+    "backroom": 0
+   },
+   "status": "active",
+   "unitCost": 25.67,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-025",
+   "sku": "LL-CER-025",
+   "name": "Dinner plate, 27cm",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 5,
+   "onHand": {
+    "floor": 9,
+    "backroom": 4
+   },
+   "status": "active",
+   "unitCost": 36.6,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-026",
+   "sku": "LL-CER-026",
+   "name": "Side plate, 20cm",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 12,
+   "onHand": {
+    "floor": 15,
+    "backroom": 23
+   },
+   "status": "active",
+   "unitCost": 12.58,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-027",
+   "sku": "LL-CER-027",
+   "name": "Serving platter, oval",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 8,
+   "onHand": {
+    "floor": 10,
+    "backroom": 11
+   },
+   "status": "active",
+   "unitCost": 13.54,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-028",
+   "sku": "LL-CER-028",
+   "name": "Pasta bowl, wide",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 10,
+    "backroom": 2
+   },
+   "status": "active",
+   "unitCost": 15.54,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-029",
+   "sku": "LL-CER-029",
+   "name": "Butter dish, lidded",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 8,
+   "onHand": {
+    "floor": 11,
+    "backroom": 5
+   },
+   "status": "active",
+   "unitCost": 32.4,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-030",
+   "sku": "LL-CER-030",
+   "name": "Salt pig",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 5,
+    "backroom": 1
+   },
+   "status": "active",
+   "unitCost": 14.41,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-031",
+   "sku": "LL-CER-031",
+   "name": "Teapot, 1L",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 5,
+   "onHand": {
+    "floor": 1,
+    "backroom": 2
+   },
+   "status": "active",
+   "unitCost": 13.6,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-032",
+   "sku": "LL-CER-032",
+   "name": "Milk jug, small",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 4,
+   "onHand": {
+    "floor": 8,
+    "backroom": 7
+   },
+   "status": "active",
+   "unitCost": 12.56,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-033",
+   "sku": "LL-CER-033",
+   "name": "Utensil crock",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 4,
+   "onHand": {
+    "floor": 8,
+    "backroom": 8
+   },
+   "status": "active",
+   "unitCost": 19.14,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-034",
+   "sku": "LL-CER-034",
+   "name": "Planter, 12cm",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 10,
+   "onHand": {
+    "floor": 15,
+    "backroom": 8
+   },
+   "status": "active",
+   "unitCost": 17.27,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-035",
+   "sku": "LL-CER-035",
+   "name": "Planter, 18cm",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 8,
+   "onHand": {
+    "floor": 7,
+    "backroom": 10
+   },
+   "status": "active",
+   "unitCost": 14.58,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-036",
+   "sku": "LL-CER-036",
+   "name": "Espresso cup pair",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 10,
+   "onHand": {
+    "floor": 13,
+    "backroom": 13
+   },
+   "status": "active",
+   "unitCost": 43.8,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-037",
+   "sku": "LL-CER-037",
+   "name": "Vase, bud",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 5,
+   "onHand": {
+    "floor": 1,
+    "backroom": 1
+   },
+   "status": "discontinued",
+   "unitCost": 12.42,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-038",
+   "sku": "LL-CER-038",
+   "name": "Vase, tall",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 8,
+    "backroom": 9
+   },
+   "status": "active",
+   "unitCost": 41.91,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-039",
+   "sku": "LL-CER-039",
+   "name": "Spoon rest",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 10,
+   "onHand": {
+    "floor": 10,
+    "backroom": 16
+   },
+   "status": "active",
+   "unitCost": 40.12,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-040",
+   "sku": "LL-CER-040",
+   "name": "Egg cups, set of 2",
+   "category": "Ceramics",
+   "supplierId": "sup-hearth",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 12,
+    "backroom": 11
+   },
+   "status": "active",
+   "unitCost": 17.15,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-041",
+   "sku": "LL-KIT-041",
+   "name": "Enamel colander, 24cm",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 9,
+   "onHand": {
+    "floor": 3,
+    "backroom": 1
+   },
+   "status": "active",
+   "unitCost": 19.69,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-042",
+   "sku": "LL-KIT-042",
+   "name": "Enamel mug, white",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 4,
+   "onHand": {
+    "floor": 7,
+    "backroom": 8
+   },
+   "status": "active",
+   "unitCost": 32.88,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-043",
+   "sku": "LL-KIT-043",
+   "name": "Enamel pie dish",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 8,
+   "onHand": {
+    "floor": 8,
+    "backroom": 15
+   },
+   "status": "active",
+   "unitCost": 37.83,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-044",
+   "sku": "LL-KIT-044",
+   "name": "Tin canister, small",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 5,
+   "onHand": {
+    "floor": 9,
+    "backroom": 5
+   },
+   "status": "active",
+   "unitCost": 41.75,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-045",
+   "sku": "LL-KIT-045",
+   "name": "Tin canister, large",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 10,
+   "onHand": {
+    "floor": 20,
+    "backroom": 9
+   },
+   "status": "active",
+   "unitCost": 8.11,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-046",
+   "sku": "LL-KIT-046",
+   "name": "Cake tin, 20cm",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 8,
+   "onHand": {
+    "floor": 11,
+    "backroom": 3
+   },
+   "status": "active",
+   "unitCost": 17.7,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-047",
+   "sku": "LL-KIT-047",
+   "name": "Loaf tin, 2lb",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 8,
+   "onHand": {
+    "floor": 3,
+    "backroom": 2
+   },
+   "status": "active",
+   "unitCost": 47.28,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-048",
+   "sku": "LL-KIT-048",
+   "name": "Wire rack, square",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 10,
+   "onHand": {
+    "floor": 14,
+    "backroom": 4
+   },
+   "status": "active",
+   "unitCost": 7.02,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-049",
+   "sku": "LL-KIT-049",
+   "name": "Balloon whisk",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 5,
+   "onHand": {
+    "floor": 0,
+    "backroom": 0
+   },
+   "status": "active",
+   "unitCost": 47.11,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-050",
+   "sku": "LL-KIT-050",
+   "name": "Box grater",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 4,
+   "onHand": {
+    "floor": 4,
+    "backroom": 6
+   },
+   "status": "active",
+   "unitCost": 30.95,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-051",
+   "sku": "LL-KIT-051",
+   "name": "Kitchen scale, brass",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 12,
+   "onHand": {
+    "floor": 17,
+    "backroom": 3
+   },
+   "status": "active",
+   "unitCost": 18.3,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-052",
+   "sku": "LL-KIT-052",
+   "name": "Measuring cups, steel",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 4,
+   "onHand": {
+    "floor": 8,
+    "backroom": 4
+   },
+   "status": "active",
+   "unitCost": 15.05,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-053",
+   "sku": "LL-KIT-053",
+   "name": "Measuring spoons, steel",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 10,
+   "onHand": {
+    "floor": 11,
+    "backroom": 20
+   },
+   "status": "active",
+   "unitCost": 24.73,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-054",
+   "sku": "LL-KIT-054",
+   "name": "Pastry brush",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 12,
+   "onHand": {
+    "floor": 21,
+    "backroom": 9
+   },
+   "status": "active",
+   "unitCost": 42.61,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-055",
+   "sku": "LL-KIT-055",
+   "name": "Rolling pin, beech",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 4,
+   "onHand": {
+    "floor": 6,
+    "backroom": 3
+   },
+   "status": "active",
+   "unitCost": 13.82,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-056",
+   "sku": "LL-KIT-056",
+   "name": "Wooden spoon set",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 4,
+   "onHand": {
+    "floor": 4,
+    "backroom": 8
+   },
+   "status": "active",
+   "unitCost": 47.71,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-057",
+   "sku": "LL-KIT-057",
+   "name": "Dish brush, beech",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 5,
+   "onHand": {
+    "floor": 2,
+    "backroom": 9
+   },
+   "status": "active",
+   "unitCost": 5.07,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-058",
+   "sku": "LL-KIT-058",
+   "name": "Bottle brush",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 7,
+    "backroom": 4
+   },
+   "status": "active",
+   "unitCost": 39.16,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-059",
+   "sku": "LL-KIT-059",
+   "name": "Scrubbing brush",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 11,
+    "backroom": 10
+   },
+   "status": "active",
+   "unitCost": 43.12,
+   "lastCountedAt": "2026-12-07"
+  },
+  {
+   "id": "p-060",
+   "sku": "LL-KIT-060",
+   "name": "Funnel, steel",
+   "category": "Kitchen",
+   "supplierId": "sup-tinsmith",
+   "reorderPoint": 6,
+   "onHand": {
+    "floor": 8,
+    "backroom": 6
+   },
+   "status": "active",
+   "unitCost": 11.41,
+   "lastCountedAt": "2026-12-07"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Draw blind pairs for a batch, as pre-registered (docs/notebook/2026-12-14-pilot-pairs-prereg.md).
+
+Usage: python3 -I harness/draw_pairs.py runs/<batch> --plan pilot [--seed N]
+Writes runs/<batch>/pairs.json (refuses to overwrite: a draw is made once). Each pair gets an opaque id (P01…),
+left/right runs, which side is the treatment, and the contrast. Nothing shown to a rater may come from this file
+except the opaque id; rater tools read it to know which screenshots to show where.
+"""
+import json, random, secrets, sys
+from pathlib import Path
+
+PLANS = {
+    # contrast name -> (treatment condition, control condition, pairs per system)
+    "pilot": [("C2 vs C1", "C2", "C1", 3), ("C2 vs C2-flat", "C2", "C2-flat", 2), ("C4 vs C3", "C4", "C3", 5)],
+}
+SYSTEMS = ["primer-react", "primer-tokens-html", "shadcn"]
+
+
+def main():
+    batch = Path(sys.argv[1]).resolve()
+    plan = PLANS[sys.argv[sys.argv.index("--plan") + 1]]
+    seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else secrets.randbelow(2**31)
+    out = batch / "pairs.json"
+    if out.exists():
+        raise SystemExit(f"{out} exists; a draw is made once")
+    rng = random.Random(seed)
+    cells = {}
+    for d in sorted(p for p in batch.iterdir() if (p / "manifest.json").exists()):
+        m = json.loads((d / "manifest.json").read_text())
+        cells.setdefault((m["spec"], m["system"], m["condition"]), []).append(d.name)
+    pairs, used = [], set()
+    for spec in sorted({k[0] for k in cells}):
+        for system in SYSTEMS:
+            pools = {}  # condition -> shuffled list, consumed in order so each build is used at most once
+            for _, treat, ctrl, n in plan:
+                for c in (treat, ctrl):
+                    if c not in pools:
+                        pools[c] = sorted(cells.get((spec, system, c), []))
+                        rng.shuffle(pools[c])
+            for name, treat, ctrl, n in plan:
+                for _ in range(n):
+                    if not pools[treat] or not pools[ctrl]:
+                        raise SystemExit(f"not enough builds for {name} in {system}")
+                    t, c = pools[treat].pop(0), pools[ctrl].pop(0)
+                    assert t not in used and c not in used
+                    used |= {t, c}
+                    left_is_treatment = rng.random() < 0.5
+                    pairs.append({"spec": spec, "system": system, "contrast": name, "treatment": t, "control": c,
+                                  "left": t if left_is_treatment else c, "right": c if left_is_treatment else t,
+                                  "treatment_side": "left" if left_is_treatment else "right"})
+    rng.shuffle(pairs)
+    for i, p in enumerate(pairs, 1):
+        p["id"] = f"P{i:02d}"
+    out.write_text(json.dumps({"plan": sys.argv[sys.argv.index("--plan") + 1], "seed": seed,
+                               "prereg": "docs/notebook/2026-12-14-pilot-pairs-prereg.md", "pairs": pairs}, indent=1) + "\n")
+    print(f"drew {len(pairs)} pairs (seed {seed}) -> {out}")
+
+
+if __name__ == "__main__":
+    main()

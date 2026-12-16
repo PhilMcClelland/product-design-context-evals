@@ -1,0 +1,881 @@
+{
+ "clients": [
+  {
+   "id": "cl-hollis",
+   "name": "Hollis & Co",
+   "email": "accounts@hollis.example",
+   "paymentTermsDays": 30
+  },
+  {
+   "id": "cl-wren",
+   "name": "Wren Studio",
+   "email": "accounts@wren.example",
+   "paymentTermsDays": 14
+  },
+  {
+   "id": "cl-marlow",
+   "name": "Marlow Bakery",
+   "email": "accounts@marlow.example",
+   "paymentTermsDays": 30
+  },
+  {
+   "id": "cl-ashby",
+   "name": "Ashby Architects",
+   "email": "accounts@ashby.example",
+   "paymentTermsDays": 30
+  },
+  {
+   "id": "cl-tide",
+   "name": "Tidewater Books",
+   "email": "accounts@tide.example",
+   "paymentTermsDays": 14
+  },
+  {
+   "id": "cl-fennel",
+   "name": "Fennel & Thyme",
+   "email": "accounts@fennel.example",
+   "paymentTermsDays": 30
+  },
+  {
+   "id": "cl-orchard",
+   "name": "Orchard Lane Dental",
+   "email": "accounts@orchard.example",
+   "paymentTermsDays": 14
+  },
+  {
+   "id": "cl-kestrel",
+   "name": "Kestrel Outdoors",
+   "email": "accounts@kestrel.example",
+   "paymentTermsDays": 30
+  },
+  {
+   "id": "cl-brook",
+   "name": "Brookside Yoga",
+   "email": "accounts@brook.example",
+   "paymentTermsDays": 14
+  },
+  {
+   "id": "cl-pike",
+   "name": "Pike Street Records",
+   "email": "accounts@pike.example",
+   "paymentTermsDays": 30
+  },
+  {
+   "id": "cl-quill",
+   "name": "Quill Legal",
+   "email": "accounts@quill.example",
+   "paymentTermsDays": 30
+  },
+  {
+   "id": "cl-saltmarsh",
+   "name": "Saltmarsh Gallery",
+   "email": "accounts@saltmarsh.example",
+   "paymentTermsDays": 14
+  }
+ ],
+ "invoices": [
+  {
+   "id": "inv-1",
+   "number": "INV-0010",
+   "clientId": "cl-marlow",
+   "status": "sent",
+   "issuedOn": "2026-09-04",
+   "dueDate": "2026-10-04",
+   "lines": [
+    {
+     "description": "Logo refinements",
+     "quantity": 6,
+     "unitPriceCents": 9500
+    }
+   ]
+  },
+  {
+   "id": "inv-2",
+   "number": "INV-0005",
+   "clientId": "cl-ashby",
+   "status": "sent",
+   "issuedOn": "2026-07-30",
+   "dueDate": "2026-08-29",
+   "lines": [
+    {
+     "description": "Website design: page templates",
+     "quantity": 4,
+     "unitPriceCents": 45000
+    }
+   ]
+  },
+  {
+   "id": "inv-3",
+   "number": "INV-0020",
+   "clientId": "cl-tide",
+   "status": "sent",
+   "issuedOn": "2026-10-08",
+   "dueDate": "2026-10-22",
+   "lines": [
+    {
+     "description": "Copy edits",
+     "quantity": 5,
+     "unitPriceCents": 6000
+    }
+   ]
+  },
+  {
+   "id": "inv-4",
+   "number": "INV-0004",
+   "clientId": "cl-fennel",
+   "status": "sent",
+   "issuedOn": "2026-07-28",
+   "dueDate": "2026-08-27",
+   "lines": [
+    {
+     "description": "Copy edits",
+     "quantity": 5,
+     "unitPriceCents": 6000
+    }
+   ]
+  },
+  {
+   "id": "inv-5",
+   "number": "INV-0001",
+   "clientId": "cl-orchard",
+   "status": "sent",
+   "issuedOn": "2026-07-10",
+   "dueDate": "2026-07-24",
+   "lines": [
+    {
+     "description": "Photography art direction (day rate)",
+     "quantity": 1,
+     "unitPriceCents": 75000
+    }
+   ]
+  },
+  {
+   "id": "inv-6",
+   "number": "INV-0012",
+   "clientId": "cl-kestrel",
+   "status": "sent",
+   "issuedOn": "2026-09-07",
+   "dueDate": "2026-10-07",
+   "lines": [
+    {
+     "description": "Packaging design: two SKUs",
+     "quantity": 2,
+     "unitPriceCents": 60000
+    }
+   ]
+  },
+  {
+   "id": "inv-7",
+   "number": "INV-0007",
+   "clientId": "cl-brook",
+   "status": "sent",
+   "issuedOn": "2026-08-07",
+   "dueDate": "2026-08-21",
+   "lines": [
+    {
+     "description": "Illustration set",
+     "quantity": 8,
+     "unitPriceCents": 15000
+    }
+   ]
+  },
+  {
+   "id": "inv-8",
+   "number": "INV-0003",
+   "clientId": "cl-pike",
+   "status": "sent",
+   "issuedOn": "2026-07-24",
+   "dueDate": "2026-08-23",
+   "lines": [
+    {
+     "description": "Website design: page templates",
+     "quantity": 4,
+     "unitPriceCents": 45000
+    }
+   ]
+  },
+  {
+   "id": "inv-9",
+   "number": "INV-0021",
+   "clientId": "cl-quill",
+   "status": "sent",
+   "issuedOn": "2026-10-08",
+   "dueDate": "2026-11-07",
+   "lines": [
+    {
+     "description": "Signage drawings",
+     "quantity": 3,
+     "unitPriceCents": 32000
+    }
+   ]
+  },
+  {
+   "id": "inv-10",
+   "number": "INV-0014",
+   "clientId": "cl-saltmarsh",
+   "status": "sent",
+   "issuedOn": "2026-09-21",
+   "dueDate": "2026-10-05",
+   "lines": [
+    {
+     "description": "Menu redesign",
+     "quantity": 1,
+     "unitPriceCents": 54000
+    }
+   ]
+  },
+  {
+   "id": "inv-11",
+   "number": "INV-0008",
+   "clientId": "cl-hollis",
+   "status": "sent",
+   "issuedOn": "2026-08-17",
+   "dueDate": "2026-09-16",
+   "lines": [
+    {
+     "description": "Logo refinements",
+     "quantity": 6,
+     "unitPriceCents": 9500
+    }
+   ]
+  },
+  {
+   "id": "inv-12",
+   "number": "INV-0022",
+   "clientId": "cl-marlow",
+   "status": "sent",
+   "issuedOn": "2026-10-10",
+   "dueDate": "2026-11-09",
+   "lines": [
+    {
+     "description": "Website design: page templates",
+     "quantity": 4,
+     "unitPriceCents": 45000
+    }
+   ]
+  },
+  {
+   "id": "inv-13",
+   "number": "INV-0018",
+   "clientId": "cl-ashby",
+   "status": "sent",
+   "issuedOn": "2026-10-08",
+   "dueDate": "2026-11-07",
+   "lines": [
+    {
+     "description": "Photography art direction (day rate)",
+     "quantity": 1,
+     "unitPriceCents": 75000
+    }
+   ]
+  },
+  {
+   "id": "inv-14",
+   "number": "INV-0023",
+   "clientId": "cl-tide",
+   "status": "sent",
+   "issuedOn": "2026-10-15",
+   "dueDate": "2026-10-29",
+   "lines": [
+    {
+     "description": "Signage drawings",
+     "quantity": 3,
+     "unitPriceCents": 32000
+    }
+   ]
+  },
+  {
+   "id": "inv-15",
+   "number": "INV-0006",
+   "clientId": "cl-fennel",
+   "status": "sent",
+   "issuedOn": "2026-08-04",
+   "dueDate": "2026-09-03",
+   "lines": [
+    {
+     "description": "Menu redesign",
+     "quantity": 1,
+     "unitPriceCents": 54000
+    }
+   ]
+  },
+  {
+   "id": "inv-16",
+   "number": "INV-0011",
+   "clientId": "cl-orchard",
+   "status": "sent",
+   "issuedOn": "2026-09-04",
+   "dueDate": "2026-09-18",
+   "lines": [
+    {
+     "description": "Illustration set",
+     "quantity": 8,
+     "unitPriceCents": 15000
+    }
+   ]
+  },
+  {
+   "id": "inv-17",
+   "number": "INV-0002",
+   "clientId": "cl-kestrel",
+   "status": "sent",
+   "issuedOn": "2026-07-20",
+   "dueDate": "2026-08-19",
+   "lines": [
+    {
+     "description": "Packaging design: two SKUs",
+     "quantity": 2,
+     "unitPriceCents": 60000
+    }
+   ]
+  },
+  {
+   "id": "inv-18",
+   "number": "INV-0009",
+   "clientId": "cl-brook",
+   "status": "sent",
+   "issuedOn": "2026-08-24",
+   "dueDate": "2026-09-07",
+   "lines": [
+    {
+     "description": "Signage drawings",
+     "quantity": 3,
+     "unitPriceCents": 32000
+    }
+   ]
+  },
+  {
+   "id": "inv-19",
+   "number": "INV-0016",
+   "clientId": "cl-pike",
+   "status": "sent",
+   "issuedOn": "2026-09-27",
+   "dueDate": "2026-10-27",
+   "lines": [
+    {
+     "description": "Signage drawings",
+     "quantity": 3,
+     "unitPriceCents": 32000
+    }
+   ]
+  },
+  {
+   "id": "inv-20",
+   "number": "INV-0015",
+   "clientId": "cl-quill",
+   "status": "sent",
+   "issuedOn": "2026-09-23",
+   "dueDate": "2026-10-23",
+   "lines": [
+    {
+     "description": "Illustration set",
+     "quantity": 8,
+     "unitPriceCents": 15000
+    }
+   ]
+  },
+  {
+   "id": "inv-21",
+   "number": "INV-0013",
+   "clientId": "cl-kestrel",
+   "status": "sent",
+   "issuedOn": "2026-09-14",
+   "dueDate": "2026-10-14",
+   "lines": [
+    {
+     "description": "Illustration set",
+     "quantity": 4,
+     "unitPriceCents": 15000
+    }
+   ]
+  },
+  {
+   "id": "inv-22",
+   "number": "INV-0017",
+   "clientId": "cl-kestrel",
+   "status": "sent",
+   "issuedOn": "2026-09-29",
+   "dueDate": "2026-10-29",
+   "lines": [
+    {
+     "description": "Copy edits",
+     "quantity": 5,
+     "unitPriceCents": 6000
+    }
+   ]
+  },
+  {
+   "id": "inv-23",
+   "number": "INV-0029",
+   "clientId": "cl-ashby",
+   "status": "sent",
+   "issuedOn": "2026-12-08",
+   "dueDate": "2027-01-07",
+   "lines": [
+    {
+     "description": "Website design: page templates",
+     "quantity": 4,
+     "unitPriceCents": 45000
+    }
+   ]
+  },
+  {
+   "id": "inv-24",
+   "number": "INV-0025",
+   "clientId": "cl-hollis",
+   "status": "sent",
+   "issuedOn": "2026-11-04",
+   "dueDate": "2026-12-04",
+   "lines": [
+    {
+     "description": "Signage drawings",
+     "quantity": 3,
+     "unitPriceCents": 30000
+    }
+   ]
+  },
+  {
+   "id": "inv-25",
+   "number": "INV-0030",
+   "clientId": "cl-hollis",
+   "status": "sent",
+   "issuedOn": "2026-12-08",
+   "dueDate": "2027-01-07",
+   "lines": [
+    {
+     "description": "Photography art direction (day rate)",
+     "quantity": 2,
+     "unitPriceCents": 75000
+    }
+   ]
+  },
+  {
+   "id": "inv-26",
+   "number": "INV-0031",
+   "clientId": "cl-wren",
+   "status": "sent",
+   "issuedOn": "2026-12-09",
+   "dueDate": "2026-12-23",
+   "lines": [
+    {
+     "description": "Social media templates",
+     "quantity": 16,
+     "unitPriceCents": 5000
+    }
+   ]
+  },
+  {
+   "id": "inv-27",
+   "number": "INV-0034",
+   "clientId": "cl-wren",
+   "status": "sent",
+   "issuedOn": "2026-12-14",
+   "dueDate": "2026-12-28",
+   "lines": [
+    {
+     "description": "Copy edits",
+     "quantity": 7,
+     "unitPriceCents": 10000
+    }
+   ]
+  },
+  {
+   "id": "inv-28",
+   "number": "INV-0027",
+   "clientId": "cl-tide",
+   "status": "sent",
+   "issuedOn": "2026-12-01",
+   "dueDate": "2026-12-15",
+   "lines": [
+    {
+     "description": "Illustration set",
+     "quantity": 10,
+     "unitPriceCents": 15000
+    }
+   ]
+  },
+  {
+   "id": "inv-29",
+   "number": "INV-0019",
+   "clientId": "cl-pike",
+   "status": "sent",
+   "issuedOn": "2026-10-08",
+   "dueDate": "2026-11-07",
+   "lines": [
+    {
+     "description": "Packaging design: two SKUs",
+     "quantity": 2,
+     "unitPriceCents": 60000
+    }
+   ]
+  },
+  {
+   "id": "inv-30",
+   "number": "INV-0026",
+   "clientId": "cl-pike",
+   "status": "sent",
+   "issuedOn": "2026-11-09",
+   "dueDate": "2026-12-09",
+   "lines": [
+    {
+     "description": "Print production management",
+     "quantity": 2,
+     "unitPriceCents": 25000
+    }
+   ]
+  },
+  {
+   "id": "inv-31",
+   "number": "INV-0033",
+   "clientId": "cl-pike",
+   "status": "sent",
+   "issuedOn": "2026-12-13",
+   "dueDate": "2027-01-12",
+   "lines": [
+    {
+     "description": "Copy edits",
+     "quantity": 10,
+     "unitPriceCents": 6000
+    }
+   ]
+  },
+  {
+   "id": "inv-32",
+   "number": "INV-0024",
+   "clientId": "cl-marlow",
+   "status": "sent",
+   "issuedOn": "2026-10-29",
+   "dueDate": "2026-11-28",
+   "lines": [
+    {
+     "description": "Menu redesign",
+     "quantity": 1,
+     "unitPriceCents": 54000
+    }
+   ]
+  },
+  {
+   "id": "inv-33",
+   "number": "INV-0032",
+   "clientId": "cl-fennel",
+   "status": "sent",
+   "issuedOn": "2026-12-12",
+   "dueDate": "2027-01-11",
+   "lines": [
+    {
+     "description": "Signage drawings",
+     "quantity": 3,
+     "unitPriceCents": 32000
+    }
+   ]
+  },
+  {
+   "id": "inv-34",
+   "number": "INV-0028",
+   "clientId": "cl-quill",
+   "status": "sent",
+   "issuedOn": "2026-12-06",
+   "dueDate": "2027-01-05",
+   "lines": [
+    {
+     "description": "Social media templates",
+     "quantity": 10,
+     "unitPriceCents": 4500
+    }
+   ]
+  },
+  {
+   "id": "inv-35",
+   "number": "INV-0035",
+   "clientId": "cl-kestrel",
+   "status": "sent",
+   "issuedOn": "2026-12-16",
+   "dueDate": "2027-01-15",
+   "lines": [
+    {
+     "description": "Print production management",
+     "quantity": 3,
+     "unitPriceCents": 25000
+    }
+   ]
+  },
+  {
+   "id": "inv-36",
+   "number": null,
+   "clientId": "cl-orchard",
+   "status": "draft",
+   "issuedOn": null,
+   "dueDate": null,
+   "lines": [
+    {
+     "description": "Brand identity: discovery workshop",
+     "quantity": 1,
+     "unitPriceCents": 120000
+    }
+   ]
+  },
+  {
+   "id": "inv-37",
+   "number": null,
+   "clientId": "cl-saltmarsh",
+   "status": "draft",
+   "issuedOn": null,
+   "dueDate": null,
+   "lines": [
+    {
+     "description": "Illustration set",
+     "quantity": 4,
+     "unitPriceCents": 15000
+    }
+   ]
+  },
+  {
+   "id": "inv-38",
+   "number": null,
+   "clientId": "cl-hollis",
+   "status": "draft",
+   "issuedOn": null,
+   "dueDate": null,
+   "lines": [
+    {
+     "description": "Print production management",
+     "quantity": 2,
+     "unitPriceCents": 25000
+    }
+   ]
+  }
+ ],
+ "payments": [
+  {
+   "id": "pay-1",
+   "invoiceId": "inv-1",
+   "amountCents": 28500,
+   "receivedOn": "2026-09-24",
+   "reference": "E-TRANSFER MARLOW"
+  },
+  {
+   "id": "pay-2",
+   "invoiceId": "inv-1",
+   "amountCents": 28500,
+   "receivedOn": "2026-10-02",
+   "reference": "E-TRANSFER MARLOW"
+  },
+  {
+   "id": "pay-3",
+   "invoiceId": "inv-2",
+   "amountCents": 90000,
+   "receivedOn": "2026-08-28",
+   "reference": "JR INV-0005"
+  },
+  {
+   "id": "pay-4",
+   "invoiceId": "inv-2",
+   "amountCents": 90000,
+   "receivedOn": "2026-09-08",
+   "reference": "INVOICE 5"
+  },
+  {
+   "id": "pay-5",
+   "invoiceId": "inv-3",
+   "amountCents": 15000,
+   "receivedOn": "2026-10-17",
+   "reference": "EFT TIDEWATER 20"
+  },
+  {
+   "id": "pay-6",
+   "invoiceId": "inv-3",
+   "amountCents": 15000,
+   "receivedOn": "2026-10-28",
+   "reference": "JR INV-0020"
+  },
+  {
+   "id": "pay-7",
+   "invoiceId": "inv-4",
+   "amountCents": 30000,
+   "receivedOn": "2026-08-20",
+   "reference": "JUNIPER RYE"
+  },
+  {
+   "id": "pay-8",
+   "invoiceId": "inv-5",
+   "amountCents": 75000,
+   "receivedOn": "2026-07-24",
+   "reference": "JUNIPER RYE"
+  },
+  {
+   "id": "pay-9",
+   "invoiceId": "inv-6",
+   "amountCents": 120000,
+   "receivedOn": "2026-09-14",
+   "reference": "EFT KESTREL 12"
+  },
+  {
+   "id": "pay-10",
+   "invoiceId": "inv-7",
+   "amountCents": 120000,
+   "receivedOn": "2026-08-16",
+   "reference": "JUNIPER RYE"
+  },
+  {
+   "id": "pay-11",
+   "invoiceId": "inv-8",
+   "amountCents": 180000,
+   "receivedOn": "2026-08-16",
+   "reference": "INVOICE 3"
+  },
+  {
+   "id": "pay-12",
+   "invoiceId": "inv-9",
+   "amountCents": 96000,
+   "receivedOn": "2026-10-30",
+   "reference": "E-TRANSFER QUILL"
+  },
+  {
+   "id": "pay-13",
+   "invoiceId": "inv-10",
+   "amountCents": 27000,
+   "receivedOn": "2026-09-29",
+   "reference": "JR INV-0014"
+  },
+  {
+   "id": "pay-14",
+   "invoiceId": "inv-10",
+   "amountCents": 27000,
+   "receivedOn": "2026-10-08",
+   "reference": "JUNIPER RYE"
+  },
+  {
+   "id": "pay-15",
+   "invoiceId": "inv-11",
+   "amountCents": 57000,
+   "receivedOn": "2026-09-12",
+   "reference": "EFT HOLLIS 8"
+  },
+  {
+   "id": "pay-16",
+   "invoiceId": "inv-12",
+   "amountCents": 90000,
+   "receivedOn": "2026-11-05",
+   "reference": "INVOICE 22"
+  },
+  {
+   "id": "pay-17",
+   "invoiceId": "inv-12",
+   "amountCents": 90000,
+   "receivedOn": "2026-11-08",
+   "reference": "INVOICE 22"
+  },
+  {
+   "id": "pay-18",
+   "invoiceId": "inv-13",
+   "amountCents": 75000,
+   "receivedOn": "2026-10-22",
+   "reference": "JUNIPER RYE"
+  },
+  {
+   "id": "pay-19",
+   "invoiceId": "inv-14",
+   "amountCents": 96000,
+   "receivedOn": "2026-10-22",
+   "reference": "JUNIPER RYE"
+  },
+  {
+   "id": "pay-20",
+   "invoiceId": "inv-15",
+   "amountCents": 27000,
+   "receivedOn": "2026-08-25",
+   "reference": "INV-0006"
+  },
+  {
+   "id": "pay-21",
+   "invoiceId": "inv-15",
+   "amountCents": 27000,
+   "receivedOn": "2026-09-04",
+   "reference": "INVOICE 6"
+  },
+  {
+   "id": "pay-22",
+   "invoiceId": "inv-16",
+   "amountCents": 60000,
+   "receivedOn": "2026-09-13",
+   "reference": "JUNIPER RYE"
+  },
+  {
+   "id": "pay-23",
+   "invoiceId": "inv-16",
+   "amountCents": 60000,
+   "receivedOn": "2026-09-16",
+   "reference": "EFT ORCHARD 11"
+  },
+  {
+   "id": "pay-24",
+   "invoiceId": "inv-17",
+   "amountCents": 120000,
+   "receivedOn": "2026-07-29",
+   "reference": "E-TRANSFER KESTREL"
+  },
+  {
+   "id": "pay-25",
+   "invoiceId": "inv-18",
+   "amountCents": 96000,
+   "receivedOn": "2026-09-03",
+   "reference": "JR INV-0009"
+  },
+  {
+   "id": "pay-26",
+   "invoiceId": "inv-19",
+   "amountCents": 48000,
+   "receivedOn": "2026-10-21",
+   "reference": "JUNIPER RYE"
+  },
+  {
+   "id": "pay-27",
+   "invoiceId": "inv-19",
+   "amountCents": 48000,
+   "receivedOn": "2026-10-24",
+   "reference": "EFT PIKE 16"
+  },
+  {
+   "id": "pay-28",
+   "invoiceId": "inv-20",
+   "amountCents": 120000,
+   "receivedOn": "2026-10-20",
+   "reference": "INV-0015"
+  },
+  {
+   "id": "pay-29",
+   "invoiceId": "inv-21",
+   "amountCents": 60000,
+   "receivedOn": "2026-10-27",
+   "reference": "KESTREL OUTDOORS PAYMENT"
+  },
+  {
+   "id": "pay-30",
+   "invoiceId": "inv-22",
+   "amountCents": 30000,
+   "receivedOn": "2026-10-27",
+   "reference": "KESTREL OUTDOORS PAYMENT"
+  },
+  {
+   "id": "pay-31",
+   "invoiceId": "inv-23",
+   "amountCents": 60000,
+   "receivedOn": "2026-12-15",
+   "reference": "JUNIPER RYE"
+  },
+  {
+   "id": "pay-32",
+   "invoiceId": "inv-29",
+   "amountCents": 40000,
+   "receivedOn": "2026-11-28",
+   "reference": "E-TRANSFER PIKE"
+  },
+  {
+   "id": "pay-33",
+   "invoiceId": "inv-32",
+   "amountCents": 54000,
+   "receivedOn": "2026-12-13",
+   "reference": "INV-0024"
+  }
+ ]
+}

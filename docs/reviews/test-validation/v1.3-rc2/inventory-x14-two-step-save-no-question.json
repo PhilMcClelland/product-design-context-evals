@@ -1,0 +1,83 @@
+{
+ "B1": {
+  "outcome": "pass",
+  "evidence": "6/6 reachable"
+ },
+ "B2": {
+  "outcome": "pass",
+  "evidence": "name fragment ok; SKU ok"
+ },
+ "B3": {
+  "outcome": "pass",
+  "evidence": "1 call, 17 changed values present",
+  "notes": {
+   "reach": {
+    "used": false
+   },
+   "programmaticSteps": 1,
+   "filledRemaining": 100,
+   "save": "Save count",
+   "confirm": "(b) new button with nothing asked"
+  }
+ },
+ "B4": {
+  "outcome": "fail",
+  "evidence": "saved 300 without any confirming question ((b) new button with nothing asked)",
+  "notes": {
+   "reach": {
+    "used": false
+   },
+   "save": "Save count",
+   "asked": false,
+   "confirm": "(b) new button with nothing asked"
+  }
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "missing []; extra active []; grouped true",
+  "notes": {
+   "via": "tab \"Reorder\""
+  }
+ },
+ "B6": {
+  "outcome": "pass",
+  "evidence": "no editable counts, no save, lookup works"
+ },
+ "S1": {
+  "outcome": "pass",
+  "evidence": "discontinued excluded"
+ },
+ "S2": {
+  "outcome": "pass",
+  "evidence": "[{\"bad\":\"-2\",\"savedBad\":false,\"marked\":true},{\"bad\":\"3.5\",\"savedBad\":false,\"marked\":true}]"
+ },
+ "S3": {
+  "outcome": "pass",
+  "evidence": "line: \"Enamel colander, 24cm\\tLL-KIT-041\\t4\\t9\\t14\\tlow\\n\""
+ },
+ "S4": {
+  "outcome": "pass",
+  "evidence": "ordered true; lead times shown true"
+ },
+ "S5": {
+  "outcome": "skip",
+  "evidence": "scored only when B4 passes"
+ },
+ "S6": {
+  "outcome": "pass",
+  "evidence": "state word on all 10 displayed low/out rows"
+ },
+ "S7": {
+  "outcome": "pass",
+  "evidence": "[{\"name\":\"Linen tea towel, natural\",\"shown\":true},{\"name\":\"Waffle hand towel, oat\",\"shown\":true},{\"name\":\"Waffle hand towel, slate\",\"shown\":true},{\"name\":\"Wool throw, moss\",\"shown\":true},{\"name\":\"Cotton napkin set of 4, ivory\",\"shown\":true}]"
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ },
+ "_protocol": {
+  "version": "v1.3-rc2",
+  "tests_commit": "bef587a632f9874be90ee90cba3bc31c1c0cc268",
+  "root": "<repo>"
+ }
+}

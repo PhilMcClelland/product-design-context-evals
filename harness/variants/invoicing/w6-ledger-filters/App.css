@@ -1,0 +1,60 @@
+body { margin: 0; font: 15px/1.45 Georgia, 'Iowan Old Style', serif; color: #222; background: #fff; }
+.page { max-width: 1120px; margin: 0 auto; padding: 1.25rem; }
+.top { display: flex; gap: 1rem; align-items: baseline; border-bottom: 2px solid #222; padding-bottom: 0.5rem; }
+.top h1 { font-size: 1.4rem; margin: 0; flex: 1; }
+.who { color: #666; font-style: italic; }
+h2 { font-size: 1.15rem; margin: 1.25rem 0 0.5rem; }
+h3 { font-size: 1rem; margin: 0 0 0.5rem; }
+input, select, button { font: inherit; font-family: system-ui, sans-serif; font-size: 0.92rem; }
+input, select { padding: 0.25rem 0.4rem; border: 1px solid #999; border-radius: 2px; }
+button { padding: 0.25rem 0.65rem; border: 1px solid #444; background: #f4f4f4; border-radius: 2px; cursor: pointer; }
+button.primary { background: #2b4a3a; border-color: #2b4a3a; color: #fff; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.link { border: none; background: none; padding: 0; text-decoration: underline; color: #2b4a3a; }
+.filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; padding: 0.6rem 0; }
+.filters > label, .pay .row > label { font-weight: bold; font-size: 0.9rem; align-self: center; }
+.compose > label { display: block; font-weight: bold; font-size: 0.9rem; }
+fieldset.show { border: none; margin: 0; padding: 0; display: flex; gap: 0.25rem; }
+fieldset.show legend { font-weight: bold; font-size: 0.9rem; padding: 0; margin-bottom: 0.2rem; float: left; width: 100%; }
+fieldset.show label { border: 1px solid #999; padding: 0.15rem 0.55rem; font-family: system-ui, sans-serif; font-size: 0.88rem; cursor: pointer; }
+fieldset.show label.on { background: #2b4a3a; color: #fff; border-color: #2b4a3a; }
+fieldset.show input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+fieldset.show label:focus-within { outline: 2px solid #c58b00; }
+.client-line { display: flex; gap: 1rem; align-items: center; background: #f6f3ea; padding: 0.4rem 0.75rem; }
+.client-line p { margin: 0; flex: 1; }
+.studio { margin: 0.25rem 0 0.5rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 0.3rem 0.45rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+.r { text-align: right; }
+.nums, .money { font-variant-numeric: tabular-nums; }
+.who-cell { font-weight: bold; }
+.left { display: inline-grid; grid-template-columns: 11ch 6.5rem; gap: 0.4rem; }
+.left .money { justify-self: end; }
+.left .word { justify-self: start; text-align: left; }
+.st { font: 600 0.78rem system-ui, sans-serif; padding: 0 0.35rem; border-radius: 2px; }
+.st-overdue { background: #fde2df; color: #8c1d12; }
+.st-part-paid { background: #fff0c9; color: #6a4a00; }
+.st-paid { background: #e3f1e3; color: #1e5a26; }
+.st-draft { background: #eee; color: #444; }
+.group-head th { background: #f6f3ea; font-weight: bold; border-top: 2px solid #222; }
+.late { color: #8c1d12; }
+.more td { background: #fafafa; }
+.facts { display: grid; grid-template-columns: 8rem 1fr; margin: 0; gap: 0.2rem 0.75rem; }
+.facts dt { font-weight: bold; }
+.facts dd { margin: 0; }
+.facts ul { margin: 0; padding-left: 1rem; }
+.hint { color: #555; font-size: 0.9rem; }
+.pay, .sheet { border: 1px solid #222; padding: 0.75rem 1rem; margin: 0.75rem 0; background: #fffdf7; }
+.pay .row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.pay .row { align-items: center; }
+.split { margin: 0.5rem 0; }
+.split caption { text-align: left; font-weight: bold; }
+.split input { width: 7rem; text-align: right; }
+.bad { color: #a01b10; display: block; font-size: 0.9rem; }
+.info { color: #6a4a00; font-size: 0.9rem; min-height: 1.2em; }
+.buttons { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.lines input { width: 100%; box-sizing: border-box; }
+.lines input.short { width: 6rem; }
+.confirm { background: #eef3ef; border: 1px solid #2b4a3a; padding: 0.5rem 0.75rem; margin-top: 0.5rem; }
+.notice { background: #e3f1e3; padding: 0.4rem 0.75rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

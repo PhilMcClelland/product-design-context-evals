@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Drop-in `claude` for Sam Rose's eval runner: runs the identical command inside our agent container.
+
+Sam's runner (evals/agent.ts) calls `<command> <args…>` with its temp workspace as cwd. This wrapper mounts that
+workspace at the same path, Sam's repo read-only at the same path (the workspace symlinks into it), and a fresh
+empty HOME, passes the token through the environment, and forwards stdout, stderr and the exit code unchanged.
+Everything else (workspace setup, prompts, tools, scoring) stays Sam's own code at commit 54b0418.
+"""
+import os, subprocess, sys, uuid
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import agent_env  # noqa: E402
+
+SAM_REPO = Path.home() / "<workdir>" / "vendor" / "dsh-54b0418"
+cwd = Path.cwd().resolve()
+home = Path.home() / "<workdir>" / "w" / f"cal-{uuid.uuid4().hex[:12]}" / "home"
+home.mkdir(parents=True)
+name = f"dme-cal-{uuid.uuid4().hex[:12]}"
+docker = ["docker", "run", "--rm", "-i", "--name", name,
+          "--user", f"{os.getuid()}:{os.getgid()}", "--memory", agent_env.MEMORY, "--cpus", agent_env.CPUS,
+          # The workspace at its own path, unless it's inside Sam's repo (matrix.ts runs `--version` from there),
+          # which is already mounted read-only: mounting it twice is a Docker error.
+          *([] if (cwd == SAM_REPO or SAM_REPO in cwd.parents) else ["-v", f"{cwd}:{cwd}"]),
+          "-v", f"{SAM_REPO}:{SAM_REPO}:ro", "-v", f"{home}:/home/agent",
+          "-e", "HOME=/home/agent", "-e", "CLAUDE_CODE_OAUTH_TOKEN", "-w", str(cwd), agent_env.IMAGE,
+          "claude", *sys.argv[1:]]
+env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "DOCKER_CONFIG": str(agent_env.DOCKER_CONFIG),
+       "CLAUDE_CODE_OAUTH_TOKEN": agent_env.token()}
+sys.exit(subprocess.run(docker, env=env, stdin=subprocess.DEVNULL).returncode)

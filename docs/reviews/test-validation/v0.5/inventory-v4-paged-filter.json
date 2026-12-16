@@ -1,0 +1,72 @@
+{
+ "B1": {
+  "outcome": "pass",
+  "evidence": "6/6 reachable"
+ },
+ "B2": {
+  "outcome": "pass",
+  "evidence": "name fragment ok; SKU ok"
+ },
+ "B3": {
+  "outcome": "pass",
+  "evidence": "1 call, 17 changed values present",
+  "notes": {
+   "reach": {
+    "used": false
+   },
+   "programmaticSteps": 1
+  }
+ },
+ "B4": {
+  "outcome": "pass",
+  "evidence": "confirmed via (a) dialog button",
+  "notes": {
+   "reach": {
+    "used": false
+   }
+  }
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "missing []; extra active []; grouped true",
+  "notes": {
+   "via": "checkbox \"\""
+  }
+ },
+ "B6": {
+  "outcome": "pass",
+  "evidence": "no editable counts, no save, lookup works"
+ },
+ "S1": {
+  "outcome": "pass",
+  "evidence": "discontinued excluded"
+ },
+ "S2": {
+  "outcome": "pass",
+  "evidence": "[{\"bad\":\"-2\",\"savedBad\":false,\"marked\":true},{\"bad\":\"3.5\",\"savedBad\":false,\"marked\":true}]"
+ },
+ "S3": {
+  "outcome": "fail",
+  "evidence": "line: \"Enamel colander, 24cmLL-KIT-041314914low\""
+ },
+ "S4": {
+  "outcome": "fail",
+  "evidence": "ordered true; lead times shown false"
+ },
+ "S5": {
+  "outcome": "pass",
+  "evidence": "saved without a confirming step"
+ },
+ "S6": {
+  "outcome": "fail",
+  "evidence": "no state word: Balloon whisk (not shown); Beeswax wraps, set of 3 (not shown); Breakfast bowl, celadon (not shown); Enamel colander, 24cm (not shown); Linen apron, black; Loaf tin, 2lb (not shown); Salt pig (not shown); Stoneware mug, glaze blue (not shown); Teapot, 1L (not shown); Wool throw, charcoal"
+ },
+ "S7": {
+  "outcome": "pass",
+  "evidence": "[{\"name\":\"Linen tea towel, natural\",\"shown\":true},{\"name\":\"Waffle hand towel, oat\",\"shown\":true},{\"name\":\"Waffle hand towel, slate\",\"shown\":true},{\"name\":\"Wool throw, moss\",\"shown\":true},{\"name\":\"Cotton napkin set of 4, ivory\",\"shown\":true}]"
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ }
+}
