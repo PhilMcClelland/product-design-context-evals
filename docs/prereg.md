@@ -131,3 +131,17 @@ Details and quotes are in `docs/prior-art/`.
 
 - The harness approach (headless `claude -p` builds and deterministic intent checks) follows Sam Rose's [design-system-harness](https://github.com/sam-b-rose/design-system-harness), which Sam licensed MIT on 2026-12-12 at our request. Our runner is our own. His toy design system (`@acme/ds`) and his 8 tasks are vendored, with his license, for the unseen-system arm and a calibration run.
 - The semantics follow Yesenia Perez-Cruz; the verification approach follows Kaelig Deloumeau-Prigent and Aaron Sagray.
+
+## Decision rules for the skill (added 2026-12-16, before the invoicing batch's first build)
+
+Phil's commitments, registered before any invoicing batch data exists: which results make him rewrite product-design-context, and how. Thresholds are cost bars (would a team's hours of writing pay off?), not significance tests. Raters: Phil and the additional raters as they come; where only Phil's ratings clear a bar, that is reported as weak evidence (he wrote the semantics), and a null from Phil as strong evidence.
+
+| # | Trigger (invoicing batch) | Rewrite |
+|---|---|---|
+| R1 | On the domain-specific jobs (spec_config `job_type`), blind raters prefer C2 over C1 in **fewer than 2 of 3** comparisons | Reposition as a requirements tool; drop the design-quality claim from README and SKILL.md |
+| R2 | D-rule pass rate clearly higher in C2 than C1, **and** R1 triggers | Cut what claims to teach taste (convictions, AI tells, canonical rationale); keep the product model and rules; shorten |
+| R3 | C2 does not beat C2-flat: preferred in **half or fewer** of comparisons, with no D-rule gain | Templates become plain requirement lists; reasons kept only where rules conflict |
+| R4 | Semantics arms leave **2 or more more** builds unfinished (absent rules, A1) than C1, out of 15 | Progressive disclosure: a short core, per-job files the agent opens as needed |
+| R5 | C4 does not beat C2, or most of C4's BLOCKING findings go unfixed | Drop the reviewer loop for small builders; keep deterministic checks only |
+
+Not triggers: the model judge's preferences (κ 0.08 with the designer in the pilot); a result on one system only; correctness at ceiling.

@@ -33,6 +33,8 @@ Pre-registered, from [`docs/prereg.md`](docs/prereg.md):
 - **H3b (primary):** structured semantics (with reasons) are no better than the same statements as a flat list. If so, the semantics work as a detailed spec and nothing more.
 - **A1 (harm check):** semantics arms leave more builds unfinished than their system-only pairs. A cost reported next to any gain.
 
+**What would make the author rewrite the skill** is registered too (R1–R5 in [`docs/prereg.md`](docs/prereg.md)). The headline: if blind raters don't prefer the semantics builds in 2 of 3 comparisons on the jobs where only the semantics know the rules, the skill stops claiming to improve design and becomes a requirements tool.
+
 The invoicing batch tests H3 where it should be strongest: the brief leaves the domain rules out, and only the semantics carry them.
 
 ## Which results count
