@@ -1,6 +1,6 @@
-# Design-quality judge: rubric v1.2, DRAFT for the full grid (not frozen)
+# Design-quality judge: rubric v1.2 (adopted 2026-12-16)
 
-**Status:** ADOPTED by Phil 2026-12-16 (all six changes; pairwise per job primary; κ ≥ 0.6 self-agreement bar). Originally a proposal, 2026-12-14. It applies to future batches only. The pilot stays judged on v1.1, which is frozen and unchanged. Phil decides before freeze, the same way he chose v1.1's wording.
+**Status:** ADOPTED by Phil 2026-12-16 (all six changes; pairwise per job primary; gate: κ ≥ 0.4 agreement with human raters, amended the same day). Originally a proposal, 2026-12-14. It applies to future batches only. The pilot stays judged on v1.1, which is frozen and unchanged. Phil decides before freeze, the same way he chose v1.1's wording.
 
 **Why:** the judge-results review (`docs/reviews/2026-12-14-judge-results-review.md`) found the absolute judge at ceiling on the pilot. 72 of 80 builds scored overall 6 and 8 scored 5. No 1–4 or 7 was used, and no item scored 0 or 1. The P item was scored 3 in 62 of 64 cases, even while the judge noted it couldn't see the keyboard flow. A score that every build gets carries no information. v1.2 keeps the four questions and v1.1's brief-based wording. It changes how scores are earned.
 
@@ -25,7 +25,7 @@
 
 ## Decided (Phil, 2026-12-16)
 - **Primary judge: pairwise, per job**, mirroring Phil's task-based critique, so judge-vs-Phil agreement is measured job by job (H3 by job type). The absolute judge (this anchored scale) stays as a cheap secondary.
-- **Self-agreement bar: κ ≥ 0.6** on re-judging the 8 test-retest builds, before any judge result is reported.
+- **Gate (amended later the same day, after a crit):** the judge is reported only where it agrees with the human raters at **κ ≥ 0.4** on the same pairs. Self-agreement (κ on the 8 test-retest builds) is still reported but gates nothing: the pilot judge reached 0.60 with itself while agreeing with Phil at 0.08.
 
 ## Originally open, for Phil
 - **Make the pairwise judge primary, and the absolute judge secondary or dropped?** Pairwise answers the same question as Phil's pairs. On the pilot, the absolute judge called 22 of 30 pairs a tie by construction. The cost is that pairwise judging grows with the number of pairs, not the number of builds.

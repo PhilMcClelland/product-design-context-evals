@@ -80,7 +80,7 @@ Per build and per review pass: input, output and cache tokens; `total_cost_usd`,
 
 ## Headline scores (pre-declared, so we can't choose them afterwards)
 1. **Correctness:** the B-rule pass rate (the B-rules *are* the hidden tests), also reported per rule (H1). A **handle** outcome (the test couldn't find what it needed) counts as not passing in the rate, and is reported separately so brittle tests stay visible.
-2. **Design quality:** the judge's overall score, checked against Phil's pairs (H2–H5).
+2. **Design quality:** blind human pair preferences (Phil's picks confirmatory; additional raters reported beside them) (H2–H5). *Amended 2026-12-16, before the invoicing batch:* the model judge's score is secondary, reported only where it agrees with the human raters at κ ≥ 0.4 on the same pairs; the pilot judge agreed with itself at κ 0.60 and with Phil at κ 0.08, so self-agreement doesn't show validity.
 3. **Spread** of both (H6).
 4. **Equivalent cost per build** (H7).
 

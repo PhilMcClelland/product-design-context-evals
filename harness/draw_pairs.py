@@ -12,13 +12,21 @@ from pathlib import Path
 PLANS = {
     # contrast name -> (treatment condition, control condition, pairs per system)
     "pilot": [("C2 vs C1", "C2", "C1", 3), ("C2 vs C2-flat", "C2", "C2-flat", 2), ("C4 vs C3", "C4", "C3", 5)],
+    # Invoicing (registered 2026-12-16 before the batch, docs/prereg.md "Invoicing pair plan"): 17 C2-vs-C1 per system
+    # (51 toward H3's 100), and 5 per system for C2 vs C2-flat (H3b), C4 vs C3 (H5) and C4 vs C2 (R5). 96 pairs.
+    "invoicing": [("C2 vs C1", "C2", "C1", 17), ("C2 vs C2-flat", "C2", "C2-flat", 5), ("C4 vs C3", "C4", "C3", 5),
+                  ("C4 vs C2", "C4", "C2", 5)],
 }
-SYSTEMS = ["primer-react", "primer-tokens-html", "shadcn"]
+PLAN_SYSTEMS = {"pilot": ["primer-react", "primer-tokens-html", "shadcn"], "invoicing": ["primer-react", "carbon", "shadcn"]}
+# Independence: "pilot" uses each build at most once in the whole draw; from "invoicing" on, at most once per contrast
+# (each contrast's binomial test stays independent; a C2 build may appear in C2 vs C1 and in C2 vs C2-flat).
+PER_CONTRAST = {"invoicing"}
 
 
 def main():
     batch = Path(sys.argv[1]).resolve()
-    plan = PLANS[sys.argv[sys.argv.index("--plan") + 1]]
+    plan_name = sys.argv[sys.argv.index("--plan") + 1]
+    plan, SYSTEMS = PLANS[plan_name], PLAN_SYSTEMS[plan_name]
     seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else secrets.randbelow(2**31)
     out = batch / "pairs.json"
     if out.exists():
@@ -38,6 +46,10 @@ def main():
                         pools[c] = sorted(cells.get((spec, system, c), []))
                         rng.shuffle(pools[c])
             for name, treat, ctrl, n in plan:
+                if plan_name in PER_CONTRAST:  # fresh shuffled pools for each contrast
+                    for c in (treat, ctrl):
+                        pools[c] = sorted(cells.get((spec, system, c), [])); rng.shuffle(pools[c])
+                    used = set()
                 for _ in range(n):
                     if not pools[treat] or not pools[ctrl]:
                         raise SystemExit(f"not enough builds for {name} in {system}")
@@ -52,7 +64,7 @@ def main():
     for i, p in enumerate(pairs, 1):
         p["id"] = f"P{i:02d}"
     out.write_text(json.dumps({"plan": sys.argv[sys.argv.index("--plan") + 1], "seed": seed,
-                               "prereg": "docs/notebook/2026-12-14-pilot-pairs-prereg.md", "pairs": pairs}, indent=1) + "\n")
+                               "prereg": "docs/notebook/2026-12-14-pilot-pairs-prereg.md" if plan_name == "pilot" else "docs/prereg.md (Invoicing pair plan)", "pairs": pairs}, indent=1) + "\n")
     print(f"drew {len(pairs)} pairs (seed {seed}) -> {out}")
 
 

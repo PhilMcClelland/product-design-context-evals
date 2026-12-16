@@ -13,7 +13,7 @@ Two of the nine blind pairs that put a product-semantics build (C2) against a sy
 
 - **Designer (blind):** preferred **C1**.
 - **Model judge (blind, rubric v1.1):** preferred **C2**, strength 2 of 3: a separate counting mode, "was N" beside every input so a typo shows as it's typed, a review step that lists the typo, and a reorder screen without discontinued lines. It also named C2's flaw: the "On hand" header sits away from its numbers.
-- **Why it matters:** that misalignment came from the semantics' own canonical example (a stock-level cell that was correct alone and misaligned under its column header). The treatment carried a visible defect into its builds, which biased ratings against it. The fix went into the skill ("check canonicals in context") and into the invoicing canonicals.
+- **Why it matters:** that misalignment came from the semantics' own canonical example (a stock-level cell that was correct alone and misaligned under its column header). The treatment carried a visible defect into its builds, which may have counted against it. The designer left no reason on P13, though, and on another pair (P06) named the same misalignment and still picked the semantics build, so this can't explain the result away. The fix went into the skill ("check canonicals in context") and into the invoicing canonicals.
 
 ## Pair P03 (Primer React): they agreed
 
@@ -32,4 +32,4 @@ Two of the nine blind pairs that put a product-semantics build (C2) against a sy
 | Designer | 3 | 6 |
 | Pairwise judge | 9 | 0 |
 
-The judge's preference is consistent with left/right swapped, so it isn't position bias; it agrees with the designer at κ 0.08 over all 30 pairs. Read the pilot as: the context changed what got built (counting modes, "was N", review steps) more than it changed which build a designer preferred. Whether that holds when the brief omits the domain rules is what the invoicing batch tests.
+On these nine pairs the judge picks the same build with left and right swapped, so here it isn't position bias (its three flips overall are all in C2 vs C2-flat); it agrees with the designer at κ 0.08 over all 30 pairs. Read the pilot as: the context changed what got built (counting modes, "was N", review steps) more than it changed which build a designer preferred. Whether that holds when the brief omits the domain rules is what the invoicing batch tests.

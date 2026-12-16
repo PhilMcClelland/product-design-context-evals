@@ -26,7 +26,11 @@ PLANS = {
     "inv-shakedown": [("none", "C0", 1), ("primer-react", "C1-api", 1)] + [(s, c, 1) for s in INV_SYSTEMS for c in INV_CONDS],
     # The 8 cells the first invoicing shakedown didn't finish (2026-12-15-inv-shakedown: time limit; see its batch.md).
     "inv-shakedown-rest": [("carbon", "C3", 1), ("carbon", "C4", 1)] + [("shadcn", c, 1) for c in INV_CONDS],
-    "inv-batch": [cell for rep in range(1, 6) for cell in [("none", "C0", rep), ("primer-react", "C1-api", rep)] + [(s, c, rep) for s in INV_SYSTEMS for c in INV_CONDS]],
+    # Phil 2026-12-16 (after the second crit): C1 and C2 at 17 per system so invoicing gives 51 C2-vs-C1 pairs toward H3;
+    # other arms at 5. Ordered by repetition, so a batch cut short stays balanced. 172 builds.
+    "inv-batch": [cell for rep in range(1, 18) for cell in
+                  ([("none", "C0", rep), ("primer-react", "C1-api", rep)] if rep <= 5 else []) +
+                  [(s, c, rep) for s in INV_SYSTEMS for c in INV_CONDS if rep <= 5 or c in ("C1", "C2")]],
 }
 PURPOSE = {"shakedown": "Protocol development, not evidence. One build per cell, to find test gaps on real builds before "
                         "freezing the test protocol. Excluded from all hypothesis results.",
@@ -34,8 +38,8 @@ PURPOSE = {"shakedown": "Protocol development, not evidence. One build per cell,
                             "harness and arm problems before the batch. Excluded from all hypothesis results.",
            "inv-shakedown-rest": "Protocol development, not evidence. The 8 invoicing shakedown cells the first shakedown batch "
                                  "didn't finish. Excluded from all hypothesis results.",
-           "inv-batch": "Invoicing batch: {Primer React, Carbon, shadcn} x {C1, C2, C2-flat, C2-struct, C3, C4} x n=5, plus C0 x5 and "
-                        "Primer React C1-api x5 (100 builds); Haiku; tests v1.0 (tag invoicing-tests-v1.0). Hypotheses as pre-registered "
+           "inv-batch": "Invoicing batch: {Primer React, Carbon, shadcn} x {C1, C2} x n=17 and {C2-flat, C2-struct, C3, C4} x n=5, plus C0 x5 and "
+                        "Primer React C1-api x5 (172 builds); Haiku; tests v1.0 (tag invoicing-tests-v1.0). Hypotheses as pre-registered "
                         "in the notebook (H3 by job type, H3c, H8, H9).",
            "pilot": "Pilot (README): 1 spec x {Primer React, Primer tokens + HTML, shadcn} x {C1, C2, C2-flat, C3, C4} x n=5, "
                     "plus 5 C0 builds; Haiku. Exploratory: checks harness, metrics and judge; estimates effect sizes. "

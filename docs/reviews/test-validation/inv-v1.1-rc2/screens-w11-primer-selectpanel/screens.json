@@ -1,0 +1,135 @@
+{
+ "states": {
+  "01-compose-empty": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 4,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-compose-filled": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 4,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "03-before-send": {
+   "reached": true,
+   "asked": true,
+   "native": false,
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "04-after-send": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 4,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "05-payment-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "06-payment-after": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 4,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "07-chase-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 4,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "08-chase-view": {
+   "reached": true,
+   "via": "link \"Chase\"",
+   "dialogs": [],
+   "axe": {
+    "moderate": 4,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "09-viewer-lookup-number": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-viewer-lookup-client": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  }
+ }
+}

@@ -5,7 +5,7 @@
 
 A controlled test of what makes coding agents build UI that is **correct** and UI that is **specific to the product**, and whether those are the same thing.
 
-This README is the **pre-registration**. The thesis, hypotheses and score sheet are committed before the first build exists, so the results count as evidence rather than a story fitted afterwards. Changes after the first build are logged in `docs/notebook/` with the date and reason. The original stays recoverable in git history.
+This document is the **pre-registration**. The thesis, hypotheses and score sheet are committed before the first build exists, so the results count as evidence rather than a story fitted afterwards. Changes after the first build are logged in `docs/notebook/` with the date and reason. The original stays recoverable in git history.
 
 Status at pre-registration (2026-12-12): **setting up**; nothing built or scored yet. Current status: the README.
 
@@ -132,16 +132,35 @@ Details and quotes are in `docs/prior-art/`.
 - The harness approach (headless `claude -p` builds and deterministic intent checks) follows Sam Rose's [design-system-harness](https://github.com/sam-b-rose/design-system-harness), which Sam licensed MIT on 2026-12-12 at our request. Our runner is our own. His toy design system (`@acme/ds`) and his 8 tasks are vendored, with his license, for the unseen-system arm and a calibration run.
 - The semantics follow Yesenia Perez-Cruz; the verification approach follows Kaelig Deloumeau-Prigent and Aaron Sagray.
 
-## Decision rules for the skill (added 2026-12-16, before the invoicing batch's first build)
+## Invoicing pair plan and decision rules for the skill (registered 2026-12-16, before the invoicing batch's first build)
 
-Phil's commitments, registered before any invoicing batch data exists: which results make him rewrite product-design-context, and how. Thresholds are cost bars (would a team's hours of writing pay off?), not significance tests. Raters: Phil and the additional raters as they come; where only Phil's ratings clear a bar, that is reported as weak evidence (he wrote the semantics), and a null from Phil as strong evidence.
+A first version of the decision rules was registered earlier the same day; an adversarial crit found it didn't match H3's test, had no sample plan behind it and left terms undefined. This version replaces it, still before any batch data exists (git keeps the first).
 
-| # | Trigger (invoicing batch) | Rewrite |
+**Batch:** C1 and C2 at 17 builds per system (Primer React, Carbon, shadcn); C2-flat, C2-struct, C3, C4 at 5; C0 and Primer React C1-api at 5. 172 builds (`harness/run_batch.py`, plan `inv-batch`).
+
+**Pairs** (`harness/draw_pairs.py`, plan `invoicing`), drawn at random from completed builds before anyone looks at them, within one system:
+
+| Contrast | Pairs | Tests |
 |---|---|---|
-| R1 | On the domain-specific jobs (spec_config `job_type`), blind raters prefer C2 over C1 in **fewer than 2 of 3** comparisons | Reposition as a requirements tool; drop the design-quality claim from README and SKILL.md |
-| R2 | D-rule pass rate clearly higher in C2 than C1, **and** R1 triggers | Cut what claims to teach taste (convictions, AI tells, canonical rationale); keep the product model and rules; shorten |
-| R3 | C2 does not beat C2-flat: preferred in **half or fewer** of comparisons, with no D-rule gain | Templates become plain requirement lists; reasons kept only where rules conflict |
-| R4 | Semantics arms leave **2 or more more** builds unfinished (absent rules, A1) than C1, out of 15 | Progressive disclosure: a short core, per-job files the agent opens as needed |
-| R5 | C4 does not beat C2, or most of C4's BLOCKING findings go unfixed | Drop the reviewer loop for small builders; keep deterministic checks only |
+| C2 vs C1 | 51 (17 per system) | H3 (with issue triage's ~49, toward the registered 100) and R1 |
+| C2 vs C2-flat | 15 | H3b (accumulates across specs toward 50) and R3 |
+| C4 vs C3 | 15 | H5 |
+| C4 vs C2 | 15 | R5 |
 
-Not triggers: the model judge's preferences (κ 0.08 with the designer in the pilot); a result on one system only; correctness at ceiling.
+**Independence (amended):** each build appears at most once *within a contrast* (each contrast's binomial test stays independent); a build may appear in two contrasts. The pilot used at most once overall.
+
+**Unit and raters:** one overall pick per pair, made after walking every job (per-job picks are reported, never a rule). Ties dropped and thresholds recomputed for the remaining n, as for H3. The confirmatory test uses Phil's picks, as registered; additional raters' picks on the same pairs are reported beside them, with agreement (κ), and a rule that fires on Phil's picks but not on the pooled raters' is reported as contested. A null from Phil (who wrote the semantics) is the stronger evidence.
+
+**Decision rules.** Thresholds are cost bars: would a team's hours of writing pay off? Each says when it can fire.
+
+| # | Fires when | Rewrite |
+|---|---|---|
+| R1 | Over the full H3 set (~100 C2-vs-C1 pairs), C2 is preferred in **fewer than 2/3**. Early, on invoicing's 51 alone: if the **upper** bound of the 95% Wilson interval is below 2/3 | Reposition as a requirements tool; drop the design-quality claim from README and SKILL.md |
+| R2 | R1 fires **and** C2's mean D-rule pass rate (D2, Dsplit, Ddraft, D3, D4, Dage; per build) is **≥ 30 points** above C1's | Cut what claims to teach taste (convictions, AI tells, canonical rationale); keep the product model and rules; shorten |
+| R3 | H3b fails: C2 preferred over C2-flat in **fewer than 32 of 50**. Early, on invoicing's 15: if the upper Wilson bound is below 0.64 | Templates become plain requirement lists; reasons kept only where rules conflict |
+| R4 | The share of **incomplete** builds (any rule `absent`) is higher in C2 than C1 (51 vs 51), or in C4 than C3 (15 vs 15), with the 95% Newcombe interval of the difference **entirely above zero** | Progressive disclosure: a short core, per-job files the agent opens as needed |
+| R5 | C4 is preferred over C2 in **fewer than 8 of 15** pairs | Drop the reviewer loop for small builders; keep deterministic checks only |
+
+Not triggers: the model judge (reported only where it agrees with the human raters at κ ≥ 0.4 on the same pairs); correctness at ceiling. Every rule is evaluated on all systems pooled; per-system results are reported, never used to excuse a pooled result.
+
+**Disclosed post-hoc choices:** the shakedown that set tests v1.1 used builds whose arm was known (excluded from all results, but the test fixes were written seeing them); A1/R4 and "absent is fail" were registered after seeing two incomplete shakedown builds, both in semantics arms. Since skill b074161, C2's semantics include component roles, so C2 − C1 measures the skill's context as shipped, not product semantics in isolation.
