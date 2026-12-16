@@ -46,8 +46,10 @@ def parse(run_id: str):
 
 def labels_allowed(batch: Path) -> tuple[bool, str]:
     pairs = batch / "pairs.json"
-    if not pairs.exists():
-        return (batch / "batch.md").exists() and "Finished" in (batch / "batch.md").read_text(), "no pairs drawn yet"
+    if (batch / "unblinded").exists():  # a batch that will never be rated (e.g. a shakedown): unlocked on purpose
+        return True, "unblinded (never rated)"
+    if not pairs.exists():  # blind until every pair is rated, including the gap before the draw (fourth crit)
+        return False, "no pairs drawn yet"
     n = len(json.loads(pairs.read_text())["pairs"])
     rated = set()
     for f in batch.glob("*-pairs.jsonl"):

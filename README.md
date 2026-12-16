@@ -6,7 +6,7 @@ A pre-registered experiment on one question: **when a coding agent builds UI, do
 
 That's the claim under test. It's also the bet behind [product-design-context](https://github.com/PhilMcClelland/skills/tree/main/skills/product-design-context), a public agent skill that writes down a product's objects, jobs, relationships, component roles and approved patterns for agents to read before they build. What's tested is that context as the skill ships it, so a gain can't be pinned on product semantics alone. The repo reports the answer either way.
 
-**So far (pilot, 80 builds): the context changed what agents built, but not which build a designer preferred.** A model judge preferred the context-fed builds every time; the designer did a third of the time.
+**So far (pilot, 80 builds, one builder model, Claude Haiku): the context changed what agents built, but not clearly which build a designer preferred.** Against the design system's docs alone, the designer preferred the context-fed build in 3 of 9 blind pairs; across every context-versus-no-context pair, 12 of 24. A model judge preferred the context-fed build every time.
 
 | No product context (C1) | With the skill's context (C2) |
 |---|---|
@@ -21,13 +21,13 @@ One pilot pair, same design system (Primer React), same brief. More in [`docs/fi
 |---|---|
 | Pre-registration (thesis, hypotheses, score sheet) | Committed 2026-12-12, before the first build: [`docs/prereg.md`](docs/prereg.md) |
 | **Inventory pilot**: 80 builds, 1 spec, 3 design systems (Primer React, Primer tokens + HTML, shadcn), 5 arms | Done, exploratory |
-| **Invoicing spec**: a thin brief whose domain rules are held back, so product semantics carry information the brief doesn't | Hidden tests validated against 41 hand-written pages and re-scored on a 20-build shakedown of real agent builds; 172-build batch next (C1 and C2 at 17 per system, giving 51 of H3's 100 pairs) |
-| Issue-triage spec (tests whether semantics help less on a design system's home turf; supplies H3's other ~49 pairs) | Planned. **H3 is decided only after it**; invoicing alone gives an estimate and can trigger R1 early |
-| Raters | One blind rater so far (the author); additional raters forthcoming |
+| **Invoicing spec**: a thin brief whose domain rules are held back, so product semantics carry information the brief doesn't | Hidden tests v1.1 frozen and tagged after matching 41 of 41 hand-written pages, and re-scored on a 20-build shakedown of real agent builds; 208-build batch next (C1, C2 and C2-flat at 17 per system: 51 of H3's 103 pairs and all 51 of H3b's) |
+| Issue-triage spec (Primer React, Atlassian, Carbon, shadcn; supplies H3's other 52 pairs; tests whether semantics help less on a design system's home turf) | Registered, not yet built. **H3 is decided only after it**; invoicing's preferences aren't tallied until its content is frozen |
+| Raters | One rater so far, the author, who wrote the semantics (blind to arm when rating; rates invoicing only after the next spec is frozen); additional raters forthcoming |
 
 ## Findings so far (pilot, exploratory, including the nulls)
 
-1. **Context didn't make builds more correct.** Every pilot build passed every hidden test, with or without product semantics. Correctness was at ceiling, so the question moves to design quality.
+1. **Context didn't make builds more correct.** Every pilot build passed all seven brief-derived hidden tests, with or without product semantics, after five failures were reclassified as test errors by someone who knew each build's arm (disclosed in [`docs/prereg.md`](docs/prereg.md)). Correctness was at ceiling, so the question moves to design quality.
 2. **Blind picks didn't favour the semantics.** In 9 blind pairs of a semantics build against a system-docs build, the author preferred the semantics build 3 times (95% CI 0.12–0.65).
 3. **A model judge didn't track the designer.** The pairwise judge picked the semantics build in every one of those 9 pairs, and agreed with the designer at κ 0.08 overall. Its reasons echoed the context's prescriptions rather than the brief. The judge rubric for invoicing was rebuilt to credit only features that serve a job the brief names.
 4. **Agents don't know component roles.** Mode switches were plain buttons in 55 of 59 builds, and about a third of semantics builds put them beside the search box, where they read as a filter. That finding went back into the skill.
@@ -40,9 +40,9 @@ Pre-registered, from [`docs/prereg.md`](docs/prereg.md):
 
 - **H3 (primary):** semantics builds are no better than system-only builds in blind human ratings.
 - **H3b (primary):** structured semantics (with reasons) are no better than the same statements as a flat list. If so, the semantics work as a detailed spec and nothing more.
-- **A1 (harm check):** semantics arms leave more builds unfinished than their system-only pairs. A cost reported next to any gain.
+- **A1 (harm check, not a significance test):** semantics arms leave more builds unfinished than their system-only pairs. Reported with its interval next to any gain.
 
-**What would make the author rewrite the skill** is registered too, with the pair plan behind it (R1–R5 in [`docs/prereg.md`](docs/prereg.md)). The headline: if blind raters prefer the semantics builds in fewer than 2 of 3 of the ~100 C2-vs-C1 pairs (or invoicing's 51 already rule 2/3 out), the skill stops claiming to improve design and becomes a requirements tool.
+**What would make the author rewrite the skill** is registered too, with the pair plan behind it (R1–R4 in [`docs/prereg.md`](docs/prereg.md)). The headline: if the data rule out a designer preferring the semantics builds 2 times in 3 (the upper 95% bound below 2/3: at most 59 of the 103 pairs), the skill stops claiming to improve design and becomes a requirements tool. The skill version is pinned for the whole test.
 
 Post-hoc choices are disclosed there too: the test fixes from the shakedown were written seeing which arm each build came from, and the harm check was added after two context-fed shakedown builds came out unfinished.
 
@@ -50,7 +50,7 @@ The invoicing batch tests H3 where it should be strongest: the brief leaves the 
 
 ## Which results count
 
-- **Primary (confirmatory):** H3, H3b, and the A1 harm check.
+- **Primary (confirmatory):** H3 and H3b, each a one-sided exact binomial at α 0.05. The A1 harm check (unfinished builds by arm) is reported with its interval beside them.
 - **Secondary (pre-registered on 2026-12-12):** H1, H2, H4–H7.
 - **Exploratory (added after the pilot, each logged before its data existed):** H3c (do the reasons matter?), H8 (home turf), H9 (sameness across domains), the C2-struct and C1-api arms, analyses A2–A3. Reported, never used to rescue a primary null.
 

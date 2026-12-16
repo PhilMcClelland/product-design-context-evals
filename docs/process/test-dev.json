@@ -75,7 +75,10 @@
    {"node": "variants", "date": "2026-12-15", "what": "Set 3 (blind writer): y14 confirm-then-clamp, y15 generic confirm then silent, y16 save-and-send only, w17 row Chase actions"},
    {"node": "validate", "date": "2026-12-15", "what": "Set 3 on rc5: y15 and y16 passed wrongly (crit confirmed); y14 failed for another reason; w17 passed by luck", "verdict": "miss", "link": "docs/reviews/test-validation/inv-v1.0-rc5-crit-check/"},
    {"node": "validate", "date": "2026-12-15", "what": "rc6: 33/33", "verdict": "match", "link": "docs/reviews/test-validation/inv-v1.0-rc6/summary.txt"},
-   {"node": "freeze", "date": "2026-12-15", "what": "v1.0 frozen (rc6), tag invoicing-tests-v1.0"}
+   {"node": "freeze", "date": "2026-12-15", "what": "v1.0 frozen (rc6), tag invoicing-tests-v1.0"},
+   {"node": "validate", "date": "2026-12-16", "what": "Shakedown (20 real builds) exposed test gaps; v1.1-rc1..rc6 with re-scores, two gate crits, new pages w18-w23, y17-y18", "verdict": "miss"},
+   {"node": "validate", "date": "2026-12-16", "what": "v1.1-rc6: 41/41", "verdict": "match", "link": "docs/reviews/test-validation/inv-v1.1-rc6/summary.txt"},
+   {"node": "freeze", "date": "2026-12-16", "what": "v1.1 frozen, tag invoicing-tests-v1.1"}
   ]
  }
 }

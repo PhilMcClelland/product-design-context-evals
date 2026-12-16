@@ -271,7 +271,7 @@ def main():
         "agent_exit": code, "failure_class": failure_class(code, result, out / "transcript.stderr.txt"), "checks": checks, "screens": {k: v["reached"] for k, v in screens.get("states", {}).items()},
         "passes": len(passes), "diff_sha256": digest, "audit_outside_workspace_attempts": audit([out / "transcript.jsonl", *sorted((out / "review").rglob("*.jsonl"))]),
         "integrity_ok": integrity_ok,
-        "design_memory_sha": (ROOT / "harness" / "vendor" / "design-memory" / "SOURCE_SHA").read_text().strip(),
+        "design_memory_sha": (lambda f: f.read_text().strip() if f.exists() else None)(ROOT / "harness" / "vendor" / "design-memory" / "SOURCE_SHA"),  # optional: the public mirror leaves out the old private skill
         "skill_vendor": verify_loop.skill_vendor(a.spec).name, "skill_sha": (verify_loop.skill_vendor(a.spec) / "SOURCE_SHA").read_text().strip(),
         "agent_image": agent_env.IMAGE, "workspace_id": work.name,  # host path kept out of published artefacts (rule 11)
          "excluded": not integrity_ok, "exclusion_reason": None if integrity_ok else "workspace changed during measurement (diff digest mismatch)",

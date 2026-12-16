@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Run a batch of builds one at a time (shared VM) and keep a batch log.
 
-Usage: python3 -I harness/run_batch.py <batch> <spec> <plan> [--max-minutes N]
+Usage: python3 -I harness/run_batch.py <batch> <spec> <plan> [--max-minutes N] [--shard k/n]
   --max-minutes: don't START a build after N minutes; stop cleanly so a supervisor's time limit never kills one
   mid-build. Re-running the same command resumes (finished builds are skipped).
-  plan: "inv-shakedown" (20) / "inv-batch" (100) for invoicing; "shakedown" = C0 once + each pilot system × C1, C2, C2-flat, C3, C4 once (16 builds)
+  plan: "inv-shakedown" (20) / "inv-batch" (208) for invoicing; "shakedown" = C0 once + each pilot system × C1, C2, C2-flat, C3, C4 once (16 builds)
 Writes runs/<batch>/batch.md (purpose, plan, start/end, per-run line) and appends as builds finish.
 A failing build is recorded and the batch continues; nothing is retried here (score-sheet rule 8).
 """
@@ -26,11 +26,11 @@ PLANS = {
     "inv-shakedown": [("none", "C0", 1), ("primer-react", "C1-api", 1)] + [(s, c, 1) for s in INV_SYSTEMS for c in INV_CONDS],
     # The 8 cells the first invoicing shakedown didn't finish (2026-12-15-inv-shakedown: time limit; see its batch.md).
     "inv-shakedown-rest": [("carbon", "C3", 1), ("carbon", "C4", 1)] + [("shadcn", c, 1) for c in INV_CONDS],
-    # Phil 2026-12-16 (after the second crit): C1 and C2 at 17 per system so invoicing gives 51 C2-vs-C1 pairs toward H3;
-    # other arms at 5. Ordered by repetition, so a batch cut short stays balanced. 172 builds.
+    # Phil 2026-12-16: C1 and C2 at 17 per system (51 C2-vs-C1 pairs toward H3's 103), C2-flat at 17 too (51 C2-vs-C2-flat
+    # pairs decide H3b; fourth crit); other arms at 5. Ordered by repetition, so a batch cut short stays balanced. 208 builds.
     "inv-batch": [cell for rep in range(1, 18) for cell in
                   ([("none", "C0", rep), ("primer-react", "C1-api", rep)] if rep <= 5 else []) +
-                  [(s, c, rep) for s in INV_SYSTEMS for c in INV_CONDS if rep <= 5 or c in ("C1", "C2")]],
+                  [(s, c, rep) for s in INV_SYSTEMS for c in INV_CONDS if rep <= 5 or c in ("C1", "C2", "C2-flat")]],
 }
 PURPOSE = {"shakedown": "Protocol development, not evidence. One build per cell, to find test gaps on real builds before "
                         "freezing the test protocol. Excluded from all hypothesis results.",
@@ -38,12 +38,20 @@ PURPOSE = {"shakedown": "Protocol development, not evidence. One build per cell,
                             "harness and arm problems before the batch. Excluded from all hypothesis results.",
            "inv-shakedown-rest": "Protocol development, not evidence. The 8 invoicing shakedown cells the first shakedown batch "
                                  "didn't finish. Excluded from all hypothesis results.",
-           "inv-batch": "Invoicing batch: {Primer React, Carbon, shadcn} x {C1, C2} x n=17 and {C2-flat, C2-struct, C3, C4} x n=5, plus C0 x5 and "
-                        "Primer React C1-api x5 (172 builds); Haiku; tests v1.0 (tag invoicing-tests-v1.0). Hypotheses as pre-registered "
-                        "in the notebook (H3 by job type, H3c, H8, H9).",
+           "inv-batch": "Invoicing batch: {Primer React, Carbon, shadcn} x {C1, C2, C2-flat} x n=17 and {C2-struct, C3, C4} x n=5, plus C0 x5 and "
+                        "Primer React C1-api x5 (208 builds); Haiku; tests v1.1 (tag invoicing-tests-v1.1). Tests H3 (with issue triage), H3b, R1-R4 and A1 as registered "
+                        "in docs/prereg.md; exploratory H3c, H8, H9.",
            "pilot": "Pilot (README): 1 spec x {Primer React, Primer tokens + HTML, shadcn} x {C1, C2, C2-flat, C3, C4} x n=5, "
                     "plus 5 C0 builds; Haiku. Exploratory: checks harness, metrics and judge; estimates effect sizes. "
                     "No confirmatory hypothesis verdicts (score-sheet E)."}
+
+
+BLIND = {"inv-batch"}  # batches whose pairs a human rates: the log shows opaque ids; the key is batch-key.json
+
+
+def blind_id(run_id):
+    import hashlib
+    return "b-" + hashlib.sha256(run_id.encode()).hexdigest()[:8]
 
 
 def now():
@@ -53,6 +61,11 @@ def now():
 def main():
     batch, spec, plan = sys.argv[1:4]
     max_minutes = float(sys.argv[sys.argv.index("--max-minutes") + 1]) if "--max-minutes" in sys.argv else None
+    # --shard k/n: this process builds cells i with i % n == k (two processes at once halve wall time; each build is
+    # isolated: own container, workspace and ports). Both append to the same batch.md, one line per build.
+    shard = tuple(map(int, sys.argv[sys.argv.index("--shard") + 1].split("/"))) if "--shard" in sys.argv else (0, 1)
+    if not (0 <= shard[0] < shard[1]):
+        sys.exit(f"--shard k/n needs 0 <= k < n (got {shard[0]}/{shard[1]}); shards are 0-indexed")
     t_start = datetime.datetime.now(datetime.timezone.utc)
     if subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "check_runs.py")]).returncode:
         sys.exit("refusing to start: runs/ isn't intact (scripts/check_runs.py)")
@@ -62,12 +75,19 @@ def main():
     plan_file = out / "plan.json"
     if not plan_file.exists():
         plan_file.write_text(json.dumps({"plan": plan, "spec": spec, "runs": [f"{spec}__{s}__{c}__haiku__r{r:02d}" for s, c, r in PLANS[plan]]}, indent=1) + "\n")
+    if plan in BLIND:  # the key the rater commits not to open until every pair is rated
+        key = out / "batch-key.json"
+        if not key.exists():
+            key.write_text(json.dumps({blind_id(f"{spec}__{s}__{c}__haiku__r{r:02d}"): f"{spec}__{s}__{c}__haiku__r{r:02d}" for s, c, r in PLANS[plan]}, indent=1) + "\n")
     log = out / "batch.md"
     if not log.exists():
         log.write_text(f"# Batch {batch}\n\n**Purpose:** {PURPOSE.get(plan, plan)}\n\n**Plan:** {plan}, {len(PLANS[plan])} builds, one at a time.\n\n"
                        f"| Started | Run | Exit | B pass | Handles | Cost (equiv.) | Seconds |\n|---|---|---|---|---|---|---|\n")
-    for system, cond, rep in PLANS[plan]:
+    for idx, (system, cond, rep) in enumerate(PLANS[plan]):
+        if idx % shard[1] != shard[0]:
+            continue
         run_id = f"{spec}__{system}__{cond}__haiku__r{rep:02d}"
+        shown = blind_id(run_id) if plan in BLIND else run_id  # rated batches log opaque ids (fourth crit)
         if (out / run_id / "manifest.json").exists():
             continue  # already done in an earlier invocation of this batch
         if max_minutes and (datetime.datetime.now(datetime.timezone.utc) - t_start).total_seconds() / 60 > max_minutes:
@@ -83,13 +103,13 @@ def main():
         co = json.loads((d / "cost.json").read_text()) if (d / "cost.json").exists() else {}
         secs = sum((t.get("seconds") or 0) for t in co.get("turns", []))
         with log.open("a") as f:
-            f.write(f"| {t0} | `{run_id}` | {p.returncode} | {sc.get('b_pass_rate', '-')} | {','.join(sc.get('handles', [])) or '-'} | "
+            f.write(f"| {t0} | `{shown}` | {p.returncode} | {sc.get('b_pass_rate', '-')} | {','.join(sc.get('handles', [])) or '-'} | "
                     f"{co.get('total_cost_usd', '-')} | {secs:.0f} |\n")
         if p.returncode:
-            (out / f"{run_id}.runner-error.txt").write_text(p.stdout[-3000:] + "\n" + p.stderr[-3000:])
-        print(f"{now()} {run_id} exit {p.returncode} B {sc.get('b_pass_rate', '-')}", flush=True)
+            (out / f"{shown}.runner-error.txt").write_text(p.stdout[-3000:] + "\n" + p.stderr[-3000:])
+        print(f"{now()} {shown} exit {p.returncode} B {sc.get('b_pass_rate', '-')}", flush=True)
     with log.open("a") as f:
-        f.write(f"\nFinished {now()}.\n")
+        f.write(f"\nFinished {now()}" + (f" (shard {shard[0]}/{shard[1]})" if shard[1] > 1 else "") + ".\n")
 
 
 if __name__ == "__main__":

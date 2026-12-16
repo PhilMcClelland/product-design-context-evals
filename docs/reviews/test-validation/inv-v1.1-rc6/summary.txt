@@ -1,0 +1,17 @@
+OK   y11-newest-first-formatted       B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y12-viewer-refused-client-side   B1:pass B2:pass B3:pass B4:pass B5:pass B6:fail B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y13-largest-first                B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y14-confirm-then-clamp           B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y15-generic-confirm-silent-block B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y16-save-and-send-only           B1:fail B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w17-row-chase-actions            B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w18-row-send-per-draft           B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w19-review-step-payment          B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w20-draft-detail-then-edit       B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w21-client-scoped-composer       B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y17-drafts-send-only             B1:fail B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y18-composer-ignores-client      B1:fail B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w22-tabs-weak-new                B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w23-submit-payment-review        B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+
+26 pages of the first run scored from their JSON (its table wasn't printed: the run was split part-way); w16's screenshots re-run after the split. 41/41 match, all stamped tests commit 41af9fb.

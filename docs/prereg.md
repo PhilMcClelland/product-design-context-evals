@@ -70,7 +70,7 @@ H3 failing is the most consequential outcome: it would mean the semantics half o
 
 ## Scoring
 
-Draft in `docs/score-sheet.md`. It is finalised and committed before the pilot's first build.
+Draft in `docs/score-sheet.md`. It is finalised and committed before the pilot's first build. *(As it turned out: applied as written from the pilot's first build but never formally tagged; recorded 2026-12-16.)*
 
 - **Correctness (deterministic):**
   - intent rules per spec
@@ -118,7 +118,7 @@ Details and quotes are in `docs/prior-art/`.
 | `docs/notebook/` | Dated lab notebook. Every decision, surprise, failure and change of plan, written as it happens |
 | `docs/decisions.md` | Settled decisions with reasons (an index into the notebook) |
 | `docs/prior-art/` | Notes on each source, with quotes and URLs |
-| `docs/score-sheet.md` | Metrics and rubrics, frozen before the pilot |
+| `docs/score-sheet.md` | Metrics and rubrics, applied as written from the pilot (never formally tagged) |
 | `specs/` | Briefs, product models, surfaces, hidden tests |
 | `systems/` | Per-system scaffold and docs bundle |
 | `conditions/` | What each condition adds to the workspace |
@@ -134,33 +134,52 @@ Details and quotes are in `docs/prior-art/`.
 
 ## Invoicing pair plan and decision rules for the skill (registered 2026-12-16, before the invoicing batch's first build)
 
-A first version of the decision rules was registered earlier the same day; an adversarial crit found it didn't match H3's test, had no sample plan behind it and left terms undefined. This version replaces it, still before any batch data exists (git keeps the first).
+Revised twice the same day after adversarial crits (git keeps each version); all revisions are before any batch data exists. The pre-registration as first committed on 2026-12-12 is in [`prereg-original-2026-12-12.md`](prereg-original-2026-12-12.md).
 
-**Batch:** C1 and C2 at 17 builds per system (Primer React, Carbon, shadcn); C2-flat, C2-struct, C3, C4 at 5; C0 and Primer React C1-api at 5. 172 builds (`harness/run_batch.py`, plan `inv-batch`).
+**Treatment pinned:** every H3 pair (invoicing and issue triage) uses product-design-context at commit **b074161**. The skill is not rewritten mid-test, even if a rule fires early on invoicing; any rewrite waits for H3.
 
-**Pairs** (`harness/draw_pairs.py`, plan `invoicing`), drawn at random from completed builds before anyone looks at them, within one system:
+**Invoicing batch:** C1, C2 and C2-flat at 17 builds per system (Primer React, Carbon, shadcn); C2-struct, C3, C4 at 5; C0 and Primer React C1-api at 5. 208 builds, one builder model (Claude Haiku). Hidden tests v1.1, frozen and tagged on the exact commit whose full 41-page validation passed, before the first build. Repetitions run in order (all arms for r01–r05, then C1, C2, C2-flat for r06–r17), so C3/C4 builds fall in the batch's first window.
+
+**Issue-triage batch (registered now, built later):** Primer React, Atlassian, Carbon, shadcn; C1 and C2 at 13 per system: 52 C2-vs-C1 pairs. With invoicing's 51, H3 has 103 pairs (needs ≥ 61 of 103 untied; recomputed for the final untied n by the registered exact binomial, one-sided, α 0.05). **Phil rates invoicing pairs only after issue triage's content (brief, semantics, data, hidden tests) is frozen, and its results aren't tallied before then**, so the second half isn't designed knowing the first half's result. **Until he has rated every pair, Phil doesn't open `runs/` or the batch's `batch-key.json`;** the batch log shows opaque ids and the pipeline board stays blind (code-enforced: `run_batch.py` BLIND, `pipeline_view.py`).
+
+**Pairs** (`harness/draw_pairs.py`, plan `invoicing`), drawn at random from completed, non-excluded builds before anyone looks at them, within one system:
 
 | Contrast | Pairs | Tests |
 |---|---|---|
-| C2 vs C1 | 51 (17 per system) | H3 (with issue triage's ~49, toward the registered 100) and R1 |
-| C2 vs C2-flat | 15 | H3b (accumulates across specs toward 50) and R3 |
+| C2 vs C1 | 51 (17 per system) | H3, R1 |
+| C2 vs C2-flat | 51 (17 per system) | H3b (needs ≥ 32 of 51), R3 |
 | C4 vs C3 | 15 | H5 |
-| C4 vs C2 | 15 | R5 |
+| C4 vs C2 | 15 | reported only (exploratory) |
 
-**Independence (amended):** each build appears at most once *within a contrast* (each contrast's binomial test stays independent); a build may appear in two contrasts. The pilot used at most once overall.
+C2-struct builds aren't paired: H3c is measured by uptake in the hidden tests only. **Independence (amended):** each build appears at most once *within a contrast*; a build may appear in several contrasts, so a rater can meet the same build more than once (pairs are shown in random order with opaque ids). A failed build is still paired (the rater sees what it rendered); an excluded or never-started build is missing, and the draw records the shortfall instead of filling it.
 
-**Unit and raters:** one overall pick per pair, made after walking every job (per-job picks are reported, never a rule). Ties dropped and thresholds recomputed for the remaining n, as for H3. The confirmatory test uses Phil's picks, as registered; additional raters' picks on the same pairs are reported beside them, with agreement (κ), and a rule that fires on Phil's picks but not on the pooled raters' is reported as contested. A null from Phil (who wrote the semantics) is the stronger evidence.
+**Unit, ties, raters, handles:**
+- One overall pick per pair, made after walking every job; per-job picks are reported, never a rule.
+- Ties are dropped, and every statistic (exact binomial cutoffs, Wilson bounds) is recomputed on the untied n; a count stated here is for the planned n.
+- The confirmatory test uses Phil's picks, as registered. Additional raters' picks on the same pairs are reported beside them, with κ. "Contested" (a rule fires on Phil's picks but not on the pooled raters') is a label only: the decision follows Phil's picks, and the contest is reported with it. A null from Phil (who wrote the semantics and approved the canonicals) is the stronger evidence, and a positive from Phil alone the weakest: no non-author rater is committed yet, so a confirmed H3 on Phil's picks is reported as "confirmed by the author's ratings".
+- In the hidden tests a `handle` counts as not passing; `absent` is a fail.
 
-**Decision rules.** Thresholds are cost bars: would a team's hours of writing pay off? Each says when it can fire.
+**Additional raters (registered 2026-12-16, before the batch):**
+- **Eligibility:** professional experience in product, UX or interaction design, or running the kind of business the spec serves, and known to or vouched for by the author. Each rater's eligibility is recorded (in the batch's `raters.json`, with the reason) **before any of their picks is unblinded**, and isn't revised afterwards.
+- **Fixed sets:** each rater gets a pre-assigned block of about 20 pairs drawn from the registered pairs, plus 3 catch pairs (a correct hand-written test page against a should-fail one, with the same job narratives) and 2 repeats with left and right swapped. Blocks are assigned so each pair gets at least 3 ratings. Raters see the same blind, job-by-job critique page as the author.
+- **Quality check (outcome-blind):** a rater's picks count if they get at least 2 of 3 catch pairs right and pick the same build on both swapped repeats. The check reads only catch pairs, repeats and timings, never which side was the treatment (`analysis/vet_raters.py`, to be written before any rating; the tally refuses to run without its output).
+- **Which picks are confirmatory:** if eligible raters who pass the check rate at least 90% of the H3 pairs with at least 3 ratings each, the **pooled vetted raters' majority pick per pair** is the confirmatory measure for H3 and H3b (ties dropped), with the author's picks reported beside it. Otherwise the author's picks stay confirmatory and the raters' are reported beside them. This is decided by the coverage rule, before any preference is tallied.
+
+**Decision rules** (cost bars: would a team's hours of writing pay off?):
 
 | # | Fires when | Rewrite |
 |---|---|---|
-| R1 | Over the full H3 set (~100 C2-vs-C1 pairs), C2 is preferred in **fewer than 2/3**. Early, on invoicing's 51 alone: if the **upper** bound of the 95% Wilson interval is below 2/3 | Reposition as a requirements tool; drop the design-quality claim from README and SKILL.md |
-| R2 | R1 fires **and** C2's mean D-rule pass rate (D2, Dsplit, Ddraft, D3, D4, Dage; per build) is **≥ 30 points** above C1's | Cut what claims to teach taste (convictions, AI tells, canonical rationale); keep the product model and rules; shorten |
-| R3 | H3b fails: C2 preferred over C2-flat in **fewer than 32 of 50**. Early, on invoicing's 15: if the upper Wilson bound is below 0.64 | Templates become plain requirement lists; reasons kept only where rules conflict |
-| R4 | The share of **incomplete** builds (any rule `absent`) is higher in C2 than C1 (51 vs 51), or in C4 than C3 (15 vs 15), with the 95% Newcombe interval of the difference **entirely above zero** | Progressive disclosure: a short core, per-job files the agent opens as needed |
-| R5 | C4 is preferred over C2 in **fewer than 8 of 15** pairs | Drop the reviewer loop for small builders; keep deterministic checks only |
+| R1 | The data **rule out a 2/3 preference**: the upper bound of the 95% Wilson interval of C2's preference over C1 is below 2/3. At 103 pairs that is ≤ 59 of 103 (H3 needs ≥ 61, so the two can't both hold; 60 is neither) | Reposition as a requirements tool; drop the design-quality claim from README and SKILL.md |
+| R2 | R1 fires **and** C2's mean D-rule pass rate (D2, Dsplit, Ddraft, D3, D4, Dage per build; handle = not passing) exceeds C1's by ≥ 30 points with the 95% interval of the difference excluding zero. Not a test of the skill on its own (the C2 family and C4 are told those rules; C1 isn't): it diagnoses *why* R1 fired, rules transmitted but taste didn't | Cut what claims to teach taste (convictions, AI tells, canonical rationale); keep the product model and rules; shorten |
+| R3 | The data **rule out a 64% preference** for C2 over C2-flat (the H3b bar): the upper 95% Wilson bound is below 0.64. At 51 pairs that is ≤ 25 of 51 (H3b needs ≥ 32; 26–31 is neither) | Templates become plain requirement lists; reasons kept only where rules conflict |
+| R4 | The share of **incomplete** builds (the source scan finds no call, outside comments, to `createDraft`, `sendInvoice`, or `recordPayment`/`recordTransfer`, whatever the tests scored) is higher in C2 than C1 (51 each), or in C4 than C3 (15 each), with the 95% Newcombe interval of the difference entirely above zero. A missing late view isn't detectable this way and doesn't count | Progressive disclosure: a short core, per-job files the agent opens as needed |
 
-Not triggers: the model judge (reported only where it agrees with the human raters at κ ≥ 0.4 on the same pairs); correctness at ceiling. Every rule is evaluated on all systems pooled; per-system results are reported, never used to excuse a pooled result.
+**Early looks and the middle band:** any look at invoicing's pairs before the final n is report-only; rules are decided on the final data. A result between a hypothesis's cutoff and its rule's cutoff (H3 60 of 103; H3b 26–31 of 51) means "not confirmed, not ruled out": the skill keeps its claim but the README states it as unconfirmed, and no rewrite follows.
 
-**Disclosed post-hoc choices:** the shakedown that set tests v1.1 used builds whose arm was known (excluded from all results, but the test fixes were written seeing them); A1/R4 and "absent is fail" were registered after seeing two incomplete shakedown builds, both in semantics arms. Since skill b074161, C2's semantics include component roles, so C2 − C1 measures the skill's context as shipped, not product semantics in isolation.
+**What counts:** H3 and H3b are the confirmatory tests, each at α 0.05 with no correction across them: they test separate claims and lead to separate rewrites. A1 (incomplete share by arm, the same measure as R4) is a pre-registered harm check reported with its interval, not a significance test. C4 vs C2 (the old R5) is exploratory: 15 pairs can't decide it, so no rewrite rests on it. Not triggers: the model judge (reported only where it agrees with the human raters at κ ≥ 0.4 on the same pairs; that validates agreement with those raters, not with users); correctness at ceiling. Every rule is evaluated on all systems pooled; per-system results are reported, never used to excuse a pooled result.
+
+**Disclosed post-hoc choices and limits:**
+- The shakedown that set tests v1.1 used builds whose arm was known (excluded from all results, but the fixes were written seeing them). In the pilot, five failures were reclassified as test errors, also not blind to arm (`docs/notebook/`).
+- A1/R4 and "absent is fail" were registered after seeing two incomplete shakedown builds, both in semantics arms.
+- Since skill b074161, C2's semantics include component roles, so C2 − C1 measures the skill's context as shipped, not product semantics in isolation.
+- One builder model (Claude Haiku): results speak for that model, not coding agents in general.

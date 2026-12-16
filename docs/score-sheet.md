@@ -54,7 +54,7 @@ Applied to **screenshots only**, by a judge that **sees no design docs** (not th
 
 **Pre-registered decision rule for H3 and H3b.**
 - **Pilot (about 30 pairs): exploratory, no verdict.** It calibrates the judges and estimates effect sizes.
-- **Full grid (150 pairs): confirmatory.**
+- **Full grid (150 pairs): confirmatory.** *Amended 2026-12-16 before the invoicing batch: H3 = 103 C2-vs-C1 pairs (invoicing 51 + issue triage 52), H3b = 51 C2-vs-C2-flat pairs (invoicing); see docs/prereg.md.*
   - **100 pairs C2 vs C1 decide H3.**
   - 50 pairs C2 vs C2-flat decide H3b.
   - Pairs are balanced across specs and systems, always within one system and one spec, drawn at random from completed builds before anyone looks at them.
@@ -62,7 +62,7 @@ Applied to **screenshots only**, by a judge that **sees no design docs** (not th
   - **H3, 100 pairs:** C2 must be preferred in **at least 59 of 100** (P ≈ 0.044; 58 gives ≈ 0.067).
   - **H3b, 50 pairs:** at least **32 of 50** (P ≈ 0.0325; 31 gives ≈ 0.0595).
   - With ties, the threshold is recomputed for the remaining n.
-- **Independence:** each build appears in at most one pair.
+- **Independence:** each build appears in at most one pair. *Amended 2026-12-16 for invoicing on (before its batch): at most once within a contrast; see docs/prereg.md.*
 - **No survivor bias:** pairs are drawn from *all* builds in the two cells, not only the ones that rendered. A build with no screenshot is shown as a plain "did not render" frame, so the rater will prefer the other build. That's honest: a page that doesn't render is worse for Dana.
 - **Power (pre-stated, so a null can be read honestly):** with 50 pairs at threshold 32, power is 0.34 if the true preference is 60/40, 0.62 at 65/35 and 0.86 at 70/30. **The minimum effect reliably detected (80% power) is about 70/30.** A null means "no effect as large as 70/30", not "no effect". (100 pairs at threshold 59: 0.62, 0.91, 0.99.) **Phil chose 100 pairs for H3 (2026-12-12)**, so H3's minimum reliably detectable effect is about 65/35. H3b stays at 50 pairs: secondary, reliably detecting about 70/30.
 - **Always reported:** the preference rate with a 95% CI, whatever the verdict.

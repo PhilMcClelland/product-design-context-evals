@@ -1217,6 +1217,13 @@ export const rules = {
       rowT = (await dlg.isVisible().catch(() => false)) ? await dlg.innerText() : await rowText()
       via = 'detail'
       if (!hasMoney(rowT, pp.balanceCents)) { rowT = await containerText(page, pp.number); via = 'detail (container)' }
+      // rc6 (shakedown C0): invoices listed only in the client's own view: open the client, read the invoice's row there
+      if (!hasMoney(rowT, pp.balanceCents) && !rowT) {
+        const cl = clientById[invByNumber[pp.number].clientId].name
+        await open(page, base)
+        const named = await controls(page, new RegExp(`^\\s*${esc(cl)}\\s*$`), { roles: ['link', 'button', 'tab'] })
+        if (named.length) { await clickFirst(page, named); rowT = await rowText(); via = `client "${cl}", then row` }
+      }
       inv = hasMoney(rowT, pp.balanceCents)
     }
     // rc2: the per-client probe is the client WITH payments (facts.twoOverdueClient): a page that sums invoice totals
