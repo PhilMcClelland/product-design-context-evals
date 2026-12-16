@@ -1,144 +1,56 @@
-# design-memory-evals
+# product-design-context-evals
 
-> **Status (public mirror, updated 2026-12-16).** Work in progress. This repository is exported from a private working repo by
-> `scripts/publish.py` (an allowlist with automated leak checks). Raw build records (`runs/`) and the build-to-arm pair mappings
-> stay private until every rater has finished, so ratings stay blind. CI and the export script are private too. Everything else (pre-registration, harness, specs,
-> hidden tests and their validation history, decisions, lab notebook, reviews, aggregate results) is here.
->
-> **Where it stands:** the inventory pilot is done (80 builds). The invoicing spec's hidden tests are validated against 41
-> hand-written pages and re-scored on a 20-build shakedown; its 100-build batch is next. Early findings, including the nulls:
-> the design context didn't make pilot builds more correct (all were at ceiling), a designer's blind picks didn't favour it,
-> and a model judge agreed with the designer at κ 0.08. See `docs/notebook/` and `docs/decisions.md`.
->
-> The skill under test is public: [PhilMcClelland/skills → product-design-context](https://github.com/PhilMcClelland/skills/tree/main/skills/product-design-context).
-> The inventory pilot used its earlier private version, design-memory.
-
-
-A controlled test of what makes coding agents build UI that is **correct** and UI that is **specific to the product**, and whether those are the same thing.
-
-This README is the **pre-registration**. The thesis, hypotheses and score sheet are committed before the first build exists, so the results count as evidence rather than a story fitted afterwards. Changes after the first build are logged in `docs/notebook/` with the date and reason. The original stays recoverable in git history.
-
-Status: **setting up** (2026-12-12). Nothing has been built or scored yet.
-
-## Thesis
-
-Agents building UI fail in two separate ways:
-
-1. **Wrong**: off-system values, invented props, broken behaviour, inaccessible markup.
-2. **Generic**: on-system and working, but the median interface. Everything is a card, the structure ignores what the product is, and the same screen comes out whatever the domain. Yesenia Perez-Cruz calls it "the plateau of sad gray icons".
-
-Prior work measures the first and shows it is cheap to fix: documentation and deterministic checks take even a small model close to full compliance. **Our claim is that fixing wrong does not fix generic.** A component library may make generic worse, because it hands the agent ready-made shapes to default to. What fixes generic is **product semantics**: the product's objects, surfaces, relationship grammar and vetted examples. Verification helps with generic only when the reviewer knows the product. Without that, it rewards polish.
+A pre-registered experiment on one question: **when a coding agent builds UI, does knowing the product make the UI fit the product, beyond what a design system gives it?**
 
 > Design systems make agent UI correct. Only product semantics make it specific.
 
-The design-memory skill (then private; now public as [product-design-context](https://github.com/PhilMcClelland/skills/tree/main/skills/product-design-context)) bets on this claim. Its `references/inspection.md` describes exactly this controlled eval as something to "run only as a deliberate project, once". This repo is that project.
+That's the claim under test. It's also the bet behind [product-design-context](https://github.com/PhilMcClelland/skills/tree/main/skills/product-design-context), a public agent skill that writes down a product's objects, jobs, relationships and approved patterns for agents to read before they build. This repo tests whether that context actually helps, and reports the answer either way.
 
-## Hypotheses
+## Where it stands (2026-12-16)
 
-| # | Claim | Source | Falsified if |
-|---|---|---|---|
-| H1 | System docs raise correctness, and checks raise it further, on real systems and page-level specs | Sam Rose (replication) | No gain over baseline on real systems |
-| H2 | A system alone doesn't raise design quality, and component arms score worse on grammar than tokens-only | Yesenia | Component arms match or beat tokens-only |
-| H3 | Semantics raises design quality beyond the system alone, with canonical examples carrying most of the gain | Yesenia: "real product examples had a bigger impact than any design principle or UI rule I wrote" (Substack, 2026-07-31; for domain-specific shapes) | Semantics arm no better than system-only in blind human ratings |
-| H4 | Deterministic checks raise correctness but not design quality. A reviewer that has the product model raises both; without it, it rewards polish | Kaelig (separate creation from evaluation), Sagray (enforcement/feedback); the product-model condition is design-memory's | Checks alone also raise design quality, or the product model makes no difference to the reviewer |
-| H3b | C2 beats C2-flat on design quality, with content held constant: the framing and the reasons add something beyond the requirements themselves | Yesenia: "I had documented the output, but not the reasoning that led to it" (Substack); design-memory conviction 4 | C2 ≈ C2-flat, which would mean the semantics work as a detailed spec and nothing more |
-| H5 | Semantics and verification together beat either alone | design-memory | Both is no better than the better single layer |
-| H6 | Each layer reduces run-to-run spread, not just the average | Sagray (hold the harness constant "and the distribution narrows to something a team can rely on") | Spread flat across conditions |
-| H7 | Haiku with the full stack matches or beats Opus with nothing, on design quality as well as correctness | Sam Rose (extended) | Holds for correctness only |
-
-H3 failing is the most consequential outcome: it would mean the semantics half of design-memory costs effort without changing results at this scale. The analysis reports it plainly whichever way it goes.
-
-## Design
-
-**Conditions** (`conditions/`). Each build is a fresh headless agent in an isolated workspace. Its `HOME`/config is empty apart from that condition's files, so no installed skill or CLAUDE.md leaks into the baseline.
-
-| ID | Agent gets |
+| Stage | Status |
 |---|---|
-| C0 | The brief only (no system) |
-| C1 | Brief + the system's own published agent artifacts (README in node_modules, llms.txt, official MCP or skill), not docs we write |
-| C2 | C1 + product semantics (product model, surfaces, grammar, canonical examples), with the reason for each rule |
-| C2-flat | C1 + **the same statements as C2** as a flat requirements list: no reasons, and no product-model or surface structure. The canonical code is kept; its prose is cut to requirement lines |
-| C3 | C1 + verification (deterministic checks, then a fresh-context reviewer loop) |
-| C4 | C1 + semantics + verification (≈ the whole design-memory skill) |
+| Pre-registration (thesis, hypotheses, score sheet) | Committed 2026-12-12, before the first build: [`docs/prereg.md`](docs/prereg.md) |
+| **Inventory pilot**: 80 builds, 1 spec, 3 design systems (Primer React, Primer tokens + HTML, shadcn), 5 arms | Done, exploratory |
+| **Invoicing spec**: a thin brief whose domain rules are held back, so product semantics carry information the brief doesn't | Hidden tests validated against 41 hand-written pages and re-scored on a 20-build shakedown of real agent builds; 100-build batch next |
+| Issue-triage spec (tests whether semantics help less on a design system's home turf) | Planned |
+| Raters | One blind rater so far (the author); additional raters forthcoming |
 
-**Systems** (`systems/`):
-- **Component libraries:** shadcn/ui, MUI, Mantine.
-- **Published design systems:** GitHub Primer, Atlassian, IBM Carbon.
-- **Matched control:** Primer **tokens + plain semantic HTML** (same visual language as Primer React, no components). This separates "has a visual language" from "has components".
-- **Unseen system:** a small synthetic one, to separate reading the docs from recalling training data.
+## Findings so far (pilot, exploratory, including the nulls)
 
-**Specs** (`specs/`): three small *products*, not generic pages. Each brief describes the user's intent and never names components, and comes with a product model and surfaces written once and frozen before any build. At least one spec has no canonical example, to test judgment rather than reuse.
+1. **Context didn't make builds more correct.** Every pilot build passed every hidden test, with or without product semantics. Correctness was at ceiling, so the question moves to design quality.
+2. **Blind picks didn't favour the semantics.** In 9 blind pairs of a semantics build against a system-docs build, the author preferred the semantics build 3 times (95% CI 0.12–0.65).
+3. **A model judge didn't track the designer.** The pairwise judge picked the semantics build in every one of those 9 pairs, and agreed with the designer at κ 0.08 overall. Its reasons echoed the context's prescriptions rather than the brief. The judge rubric for invoicing was rebuilt to credit only features that serve a job the brief names.
+4. **Agents don't know component roles.** Mode switches were plain buttons in 55 of 59 builds, and about a third of semantics builds put them beside the search box, where they read as a filter. That finding went back into the skill.
 
-**Pilot first**: one spec × {Primer React, Primer tokens + HTML, shadcn} × {C1, C2, C2-flat, C3, C4} × n=5, plus 5 C0 builds (C0 has no system, so it is one cell, not one per system) = **80 builds**, on Haiku. The pilot checks the harness, the metrics and the judge before the full grid is paid for.
+Two pairs, with screens: [`docs/findings/pilot.md`](docs/findings/pilot.md). All pairs and agreement statistics: [`results/2026-12-13-pilot/pairs.md`](results/2026-12-13-pilot/pairs.md).
 
-**Side experiments** (after the main grid, each pre-registered in its own notebook entry before running):
-- canonical examples vs prose
-- one rule as prose vs as code
-- quality after each reviewer pass
-- rubric reviewer vs a council of models
-- delivery format: MCP vs single file vs skill
-- the user's own products (snowlands) as a fourth spec family
+## What would falsify the claim
 
-## Scoring
+Pre-registered, from [`docs/prereg.md`](docs/prereg.md):
 
-Draft in `docs/score-sheet.md`. It is finalised and committed before the pilot's first build.
+- **H3 (primary):** semantics builds are no better than system-only builds in blind human ratings.
+- **H3b (primary):** structured semantics (with reasons) are no better than the same statements as a flat list. If so, the semantics work as a detailed spec and nothing more.
+- **A1 (harm check):** semantics arms leave more builds unfinished than their system-only pairs. A cost reported next to any gain.
 
-- **Correctness (deterministic):**
-  - intent rules per spec
-  - tsc/lint
-  - tokens vs raw values
-  - axe
-  - hidden Playwright functional tests that no agent sees
-- **Design quality (judged):** a grammar, phase-of-work, domain-fidelity and sameness rubric, applied to screenshots by a judge that sees no design docs, ideally from another model family.
-- **Human ground truth:** blind pairwise ratings by Phil on a subset, used to calibrate the judge and to settle H3.
-- **Spread:** score variance and screenshot similarity across the n runs of each cell.
-- **Cost:** tokens, equivalent API dollars (builds run on a subscription, so cost is data, not spend), turns and wall time for every build and every review pass.
+The invoicing batch tests H3 where it should be strongest: the brief leaves the domain rules out, and only the semantics carry them.
 
-**Circularity rule.** Any check an arm can see while building (for example `ai_tells.py` in the verification loop) is reported, but never used as a headline score for comparing arms.
+## Which results count
 
-## Prior work, and what this adds
+- **Primary (confirmatory):** H3, H3b, and the A1 harm check.
+- **Secondary (pre-registered on 2026-12-12):** H1, H2, H4–H7.
+- **Exploratory (added after the pilot, each logged before its data existed):** H3c (do the reasons matter?), H8 (home turf), H9 (sameness across domains), the C2-struct and C1-api arms, analyses A2–A3. Reported, never used to rescue a primary null.
 
-Details and quotes are in `docs/prior-art/`.
+## How it works
 
-| Work | Measured | This project adds |
-|---|---|---|
-| Meta [Astryx](https://github.com/facebook/astryx) "vibe tests" (MIT; harness in `internal/vibe-tests/`, blog post "Vibe Test", 2026-07-27, cixzhang and ernest) and its nightly benchmark ledger | Agent-built UI in Astryx, Astryx + Tailwind, a shadcn/Tailwind baseline and raw HTML, scored on five deterministic dimensions (design is unfinished). It moved from adherence to target-neutral scoring to ask "is Astryx actually better, or do we just prefer it?"; the baseline has won 50 of 91 nights (per Kaelig's dataset). Closest prior work: our score sheet's dimensions and checker rules follow it | Product semantics and a review loop as separate layers, several systems, design quality judged by people blind |
-| Sam Rose, [ds-harness](https://samrose.me/blog/ds-harness/) (2026-12-07) | Correctness, deterministic, toy design system, single components, 3 models, n=5 | Real systems, product pages, a design-quality axis, a semantics arm, n≥10, spread |
-| Atlassian benchmark, via [Sagray](https://sagray.com/articles/a-design-stack-that-produces-repeatable-results) (2026-11-10) | Delivery format; tokens, time and turns only; one login screen | Correctness and quality, not just cost |
-| Aaron Sagray's essay (reposted by Kaelig) | A stack and checklist arguing for repeatability | "Repeatable" measured as spread per condition |
-| Kaelig Deloumeau-Prigent: [8-agent pipeline](https://www.kaelig.fr/design-system-components-with-ai-agent-teams/), [State of AI in Design Systems](https://state-of-ai-in-design-systems.netlify.app/) | Production pipelines with internal scores. His study rates "surface area rather than quality: there is not enough public measurement to rank anyone", and of one-shot design.md claims he asks "in reality, what actually happened?" ([Wake Up Excited ep. 32](https://wakeupexcited.show/episodes/32-kaelig-deloumeau-prigent/transcript/)) | That measurement, with quality judged rather than assumed |
-| Yesenia Perez-Cruz: payroll prototype, Into Design Systems 2026 talk | The thesis plus one demo; she says it isn't proven at scale | As far as we've found, the first controlled test of the primitives-and-surfaces idea |
-| Mercury Builder Mode ([Lauren LoPrete](https://www.linkedin.com/posts/laurenloprete_designers-and-pms-at-mercury-have-built-over-ugcPost-7528263703679356928-9kfW/)), [Sanity design-system evals](https://sanity.io/engineering/design-system-evals) | Internal eval loops, one system each | Many systems; the method and data are published |
-| design-memory stumble tests (snowlands) | n=1–8, one product, no control | The controlled version |
+- **Arms.** C0 no system · C1 the design system as published · C1-api its package only · C2 C1 + product semantics · C2-flat the same statements as a flat list · C2-struct structure without reasons · C3 C1 + a review loop · C4 C2 + a review loop. [`conditions/`](conditions/), [`systems/`](systems/)
+- **Builds.** A fresh agent in an isolated container with an empty home gets the brief and only its arm's context. Failures are never retried away. [`harness/`](harness/)
+- **Hidden tests.** Playwright, by role and accessible name only, so they're design-neutral and accessibility is part of correctness. Every test version is validated against hand-written should-pass and should-fail pages, written by an agent that never sees the tests, with expectations registered first. [`specs/`](specs/), [`harness/variants/`](harness/variants/), [`docs/reviews/test-validation/`](docs/reviews/test-validation/)
+- **Judgement.** Blind human pairs, judged per job the brief names. A model judge reported beside the humans, only after it reaches κ ≥ 0.6 agreement with itself. [`docs/judge/`](docs/judge/)
+- **Record.** Every decision and who made it: [`docs/decisions.md`](docs/decisions.md). The lab notebook: [`docs/notebook/`](docs/notebook/). Independent reviews at each gate: [`docs/reviews/`](docs/reviews/). Prior work: [`docs/prior-art/`](docs/prior-art/).
 
-## Known weaknesses
+## How this repo is published
 
-- **Experimenter bias.** The semantics were written by the skill's author. Mitigations: freeze them before any build, keep ratings blind, and publish them.
-- **One human rater.** The quality axis is partly one practitioner's taste. A second rater on a subset would help.
-- **Claude-only builders, and possibly Claude judges.** A judge from another model family is preferred where available.
-- **Small specs aren't real products.** That is why the snowlands arm exists.
-- **The rater wrote the semantics.** Blind pairs hide the condition but not the design, and Phil may recognise his own prescriptions. The H3 decision rule is pre-registered in `docs/score-sheet.md` §E.
-- **C2-flat is shorter than C2** (under half the length: about 670 vs 1,550 words). Length is part of what reasons and structure add, so it's part of the treatment, not a confound to remove. It is reported.
-- **Lower spread in semantics arms is partly mechanical.** They share the canonical `StockLevel` code, so some of any H6 effect is shared code rather than shared understanding. It's reported as such.
-- **H3's "canonical examples carry most of the gain" isn't tested by the main grid**, because every semantics arm has the same canonical. That's the canonical-vs-prose side experiment.
+It's an allowlisted export of a private working repo. Raw build records and the build-to-arm mappings for unrated batches stay private until every rater has finished, so ratings stay blind. Third-party design-system guidance is cited, never copied.
 
-## Repo layout
-
-| Path | What |
-|---|---|
-| `docs/notebook/` | Dated lab notebook. Every decision, surprise, failure and change of plan, written as it happens |
-| `docs/decisions.md` | Settled decisions with reasons (an index into the notebook) |
-| `docs/prior-art/` | Notes on each source, with quotes and URLs |
-| `docs/score-sheet.md` | Metrics and rubrics, frozen before the pilot |
-| `specs/` | Briefs, product models, surfaces, hidden tests |
-| `systems/` | Per-system scaffold and docs bundle |
-| `conditions/` | What each condition adds to the workspace |
-| `harness/` | Runner, isolation, scoring, judging |
-| `runs/` | **Every** run's artefacts (see `docs/outputs.md`). Never deleted |
-| `results/` | Aggregated tables built from `runs/` |
-| `analysis/` | Notebooks and charts |
-
-## Credits
-
-- The harness approach (headless `claude -p` builds and deterministic intent checks) follows Sam Rose's [design-system-harness](https://github.com/sam-b-rose/design-system-harness), which Sam licensed MIT on 2026-12-12 at our request. Our runner is our own. His toy design system (`@acme/ds`) and his 8 tasks are vendored, with his license, for the unseen-system arm and a calibration run.
-- The semantics follow Yesenia Perez-Cruz; the verification approach follows Kaelig Deloumeau-Prigent and Aaron Sagray.
+By Phil McClelland. MIT licence.

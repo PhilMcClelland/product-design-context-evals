@@ -3,7 +3,7 @@
 
 Usage: python3 -I harness/rate_pairs.py runs/<batch> --screens screens-v1.3 [--port 8766]
        python3 -I harness/rate_pairs.py --demo [--port 8766]   # practice pairs from the test-page screenshots; saves nothing
-Serves on 127.0.0.1; Phil opens it over the tailnet (docs/HANDOFF.md: tailscale serve --http=<port>).
+Serves on 127.0.0.1; Phil opens it over the tailnet (the internal handoff notes: tailscale serve --http=<port>).
 
 Blind by construction: the browser only ever sees opaque pair ids (P01…), side (left/right) and screen numbers.
 Run names, systems and conditions stay in this process; image URLs are /img/<pair>/<side>/<n>, not file paths.

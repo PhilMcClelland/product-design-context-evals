@@ -1,6 +1,6 @@
 # Score sheet: DRAFT v0.1 (2026-12-12)
 
-**Status: draft, not frozen.** It is frozen as v1.0, with a git tag, before the pilot's first build. After that, changes get a new version and a notebook entry, and every score records the version that produced it.
+**Status: applied as written since the pilot's first build (2026-12-13); never formally tagged.** The intended v1.0 tag was not made; this was found and recorded on 2026-12-16 (notebook, same date). Every change after the first build is in `docs/notebook/`, and every score records the test protocol version that produced it.
 
 The deterministic dimensions follow Meta Astryx's vibe tests (MIT): correctness, accessibility, code quality, efficiency and maintainability. That way our numbers sit beside their public ledger. Astryx's sixth dimension, design, is unfinished; our design-quality axis is our version of it.
 

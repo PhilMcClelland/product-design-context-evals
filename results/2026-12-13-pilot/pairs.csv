@@ -1,0 +1,31 @@
+id,system,contrast,phil,phil_specific,phil_reason,phil_seconds,pairwise,pairwise_strength,pairwise_swapped,abs_treatment,abs_control,absolute
+P01,shadcn,C4 vs C3,treatment,same,,35.0,treatment,1,treatment,6,6,tie
+P02,primer-tokens-html,C4 vs C3,control,,,97.9,treatment,2,treatment,5,6,control
+P03,primer-react,C2 vs C1,treatment,,adding different-use tables after first giant table is wild usabilitywise,41.6,treatment,3,treatment,6,5,treatment
+P04,shadcn,C4 vs C3,control,,"Right's the better UI, but ""lookup"" and ""count"" on right look like buttons on the search field rather than the tabs I'm assuming they are, killing the design",93.8,treatment,2,treatment,6,5,treatment
+P05,shadcn,C4 vs C3,treatment,,,8.8,treatment,2,treatment,6,6,tie
+P06,shadcn,C2 vs C1,treatment,,"right makes more sense, imo, but on-hand and its counts are misaligned.",36.9,treatment,2,treatment,6,6,tie
+P07,primer-tokens-html,C2 vs C2-flat,treatment,,,13.3,treatment,1,control,6,6,tie
+P08,shadcn,C4 vs C3,treatment,,,21.7,treatment,2,treatment,6,6,tie
+P09,shadcn,C2 vs C1,control,,,11.4,treatment,1,treatment,6,6,tie
+P10,primer-react,C4 vs C3,treatment,,,13.8,treatment,2,treatment,6,6,tie
+P11,primer-tokens-html,C4 vs C3,control,,,15.4,treatment,2,treatment,6,6,tie
+P12,primer-tokens-html,C2 vs C2-flat,treatment,,,9.9,treatment,2,treatment,6,6,tie
+P13,primer-react,C2 vs C1,control,,,12.4,treatment,2,treatment,6,5,treatment
+P14,primer-tokens-html,C4 vs C3,control,,,14.4,treatment,2,treatment,6,6,tie
+P15,primer-react,C4 vs C3,treatment,,,7.4,treatment,2,treatment,6,6,tie
+P16,primer-react,C2 vs C2-flat,control,,,17.6,control,1,control,6,6,tie
+P17,primer-tokens-html,C2 vs C1,control,,,8.4,treatment,2,treatment,6,6,tie
+P18,primer-tokens-html,C4 vs C3,control,,,6.5,treatment,2,treatment,6,6,tie
+P19,primer-react,C2 vs C2-flat,control,,,14.6,treatment,1,control,6,6,tie
+P20,primer-react,C2 vs C1,control,,,11.9,treatment,1,treatment,6,6,tie
+P21,primer-react,C4 vs C3,treatment,,,7.5,treatment,2,treatment,6,6,tie
+P22,primer-react,C4 vs C3,control,,,5.1,treatment,2,treatment,6,6,tie
+P23,primer-tokens-html,C2 vs C1,control,,,6.0,treatment,2,treatment,6,5,treatment
+P24,shadcn,C2 vs C2-flat,treatment,,,8.2,treatment,1,treatment,6,6,tie
+P25,primer-react,C4 vs C3,treatment,,,5.6,treatment,2,treatment,6,5,treatment
+P26,primer-tokens-html,C2 vs C1,control,,,5.0,treatment,2,treatment,6,5,treatment
+P27,shadcn,C2 vs C2-flat,treatment,,,14.4,treatment,1,control,6,6,tie
+P28,primer-tokens-html,C4 vs C3,treatment,,,9.0,treatment,2,treatment,6,6,tie
+P29,shadcn,C2 vs C1,treatment,,,8.2,treatment,2,treatment,6,5,treatment
+P30,shadcn,C4 vs C3,treatment,,,4.3,treatment,2,treatment,6,6,tie
