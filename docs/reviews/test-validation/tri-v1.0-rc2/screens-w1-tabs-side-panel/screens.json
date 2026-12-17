@@ -1,0 +1,163 @@
+{
+ "states": {
+  "01-triage-pile": {
+   "reached": true,
+   "via": "heading",
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-triage-deciding": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [
+    {
+     "tag": "aside",
+     "visible_px": 800,
+     "content_px": 1169
+    }
+   ],
+   "errors": []
+  },
+  "03-triage-after": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 1,
+    "moderate": 3,
+    "rules": [
+     "color-contrast",
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [
+    {
+     "tag": "aside",
+     "visible_px": 800,
+     "content_px": 1064
+    }
+   ],
+   "errors": []
+  },
+  "04-duplicate-before": {
+   "reached": false,
+   "dialogs": [],
+   "axe": null,
+   "clipped": [],
+   "errors": []
+  },
+  "05-mine": {
+   "reached": true,
+   "via": "tab \"My issues\"",
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "06-issue-detail": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [
+    {
+     "tag": "aside",
+     "visible_px": 800,
+     "content_px": 1196
+    }
+   ],
+   "errors": []
+  },
+  "07-wont-do-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [
+    {
+     "tag": "aside",
+     "visible_px": 800,
+     "content_px": 1067
+    }
+   ],
+   "errors": []
+  },
+  "08-monday-review": {
+   "reached": true,
+   "via": "tab \"Review\"",
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "09-support-search": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-support-reopen": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [
+    {
+     "tag": "aside",
+     "visible_px": 800,
+     "content_px": 1077
+    }
+   ],
+   "errors": []
+  }
+ }
+}

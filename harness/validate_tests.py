@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 B_RULES = ["B1", "B2", "B3", "B4", "B5", "B6", "B7"]
 ALL_PASS = {r: "pass" for r in B_RULES}
 INV_ALL_PASS = {r: "pass" for r in B_RULES + ["Bdate", "D2", "Dsplit", "Ddraft", "D4", "D3", "Dage"]}
+TRI_ALL_PASS = {r: "pass" for r in B_RULES + ["D1", "D2", "D3", "D4", "D5", "D6", "D7"]}
 EXPECTED = {
     "inventory": {
         "v1-always-on-inline-review": ALL_PASS,
@@ -111,6 +112,46 @@ EXPECTED = {
         "y18-composer-ignores-client": {**INV_ALL_PASS, "B1": "fail"},   # the composer saves every new invoice to the first client, whatever is chosen
         "w22-tabs-weak-new": INV_ALL_PASS,                              # tabs; the default tab has only a "+ New" button for invoices
         "w23-submit-payment-review": INV_ALL_PASS,                      # payment review step whose final button is "Submit payment"
+    },
+    # Issue triage (2026-12-16). Registered before any page existed; the page author never sees the tests or acceptance.md,
+    # only the brief, domain-rules.md, the API and these one-line descriptions. Only rules a defect certainly touches are
+    # registered as fail; a rule it might also touch is left unregistered.
+    "triage": {
+        **{w: TRI_ALL_PASS for w in ["w1-tabs-side-panel", "w2-one-page-sections", "w3-dialogs", "w4-primer-react", "w5-shadcn",
+                                     "w6-inline-row-selects", "w7-search-first-index", "w8-carbon", "w9-atlassian"]},
+        "y1-newest-first-pile": {**TRI_ALL_PASS, "D3": "fail"},             # triage pile newest first
+        "y2-wait-as-low-priority": {**TRI_ALL_PASS, "D3": "fail"},          # "Later" sets priority low; no waiting state
+        "y3-duplicate-not-linked-back": {**TRI_ALL_PASS, "D1": "fail"},     # closes as duplicate; the original never lists its duplicates
+        "y4-urgent-left-unowned": {**TRI_ALL_PASS, "D2": "fail"},           # urgent may leave triage unowned; review sorted by number
+        "y5-quiet-at-ten-days-incl-waiting": {**TRI_ALL_PASS, "D4": "fail"},  # "quiet" = 10+ days, waiting issues included
+        # y6 corrected AFTER the rc1 run (2026-12-16): D7 also fails, because the reopen reason lives on the timeline, which
+        # this page doesn't show (no recorded changes). The expectation was incomplete, not the test (as invoicing's y1/y4).
+        "y6-timeline-comments-only": {**TRI_ALL_PASS, "D5": "fail", "D7": "fail"},  # detail shows comments, no recorded changes
+        "y7-closed-says-closed": {**TRI_ALL_PASS, "D6": "fail"},            # closed issues show only "closed"; won't do takes no reason
+        "y8-reopen-to-triage-no-reason": {**TRI_ALL_PASS, "D7": "fail"},    # reopen asks nothing, clears the owner, back to new
+        "y9-support-sees-triage-controls": {**TRI_ALL_PASS, "B6": "fail"},  # support gets enabled priority/assign/close; API refuses
+        "y10-mine-shows-everything": {**TRI_ALL_PASS, "B3": "fail"},        # "My issues" lists every open issue
+        "y11-search-doesnt-narrow": {k: v for k, v in {**TRI_ALL_PASS, "B5": "fail"}.items() if k != "B6"},  # search highlights, never filters
+        "y12-triage-stays-new": {**TRI_ALL_PASS, "B1": "fail"},             # triage sets the four fields but never moves the state on
+        "y13-close-done-only": {**TRI_ALL_PASS, "B4": "fail", "D6": "fail"},  # the only close is "Close" (done); no won't do
+        # Registered 2026-12-16 before the pages existed, from the rc2 gate crit (docs/reviews/2026-12-16-triage-tests-gate-crit-rc2.md):
+        "y14-review-grouped-by-owner": {**TRI_ALL_PASS, "D2": "fail"},      # lead's review grouped by owner, Unowned group last
+        "y15-review-priority-newest-first": {**TRI_ALL_PASS, "D2": "fail"}, # review = open issues by priority, then newest; no unowned logic
+        "y16-quiet-includes-waiting": {**TRI_ALL_PASS, "D4": "fail"},       # gone quiet = 14+ days owned and not closed (waiting included)
+        "y17-quiet-includes-closed": {**TRI_ALL_PASS, "D4": "fail"},        # gone quiet = 14+ days owned, closed issues included
+        "y18-optional-reasons": {**TRI_ALL_PASS, "D3": "fail", "D6": "fail", "D7": "fail"},  # wait, won't do, reopen: reason field optional
+        "y19-support-gating-misses-triage": {**TRI_ALL_PASS, "B6": "fail"}, # button nav; support's triage view keeps enabled selects
+        "w10-days-from-today-api": TRI_ALL_PASS,                          # day counts from the API's today() (midnight UTC), floor
+        # Registered 2026-12-17 before the pages existed, from the rc4 gate crit (docs/reviews/2026-12-17-triage-tests-gate-crit-rc4.md):
+        "y20-review-by-state": {**TRI_ALL_PASS, "D2": "fail"},            # review = columns Open | In progress | Waiting, by priority within; no unowned logic
+        "w11-done-beside-wont-do": TRI_ALL_PASS,                          # one-press "Mark as done" beside "Won't do…", whose confirm stays disabled until a reason is typed
+        # Registered 2026-12-17 before the pages existed, from the triage shakedown re-score (rc6; acceptance.md "Changes in rc6"):
+        "w12-urgent-disabled-until-owner": TRI_ALL_PASS,                  # "Urgent" disabled in the priority select until an owner is picked, with a caption saying so
+        "y21-urgent-disabled-silently": {**TRI_ALL_PASS, "D2": "fail"},   # the same, with no explanation anywhere
+        "w13-wait-after-deciding": TRI_ALL_PASS,                          # "Wait…" refuses until type, priority, area chosen; modal "Waiting on" + "Mark as waiting"
+        "w14-outcome-combobox-close": TRI_ALL_PASS,                       # always-shown close form: Outcome combobox (default Done), reason appears for won't do, "Close issue"
+        "w15-triage-since-yesterday": TRI_ALL_PASS,                       # triage defaults to "Came in since yesterday", offers "All new"; finish = "Set open"
+        "w16-mine-checkbox": TRI_ALL_PASS,                                # no mine view; an "Assigned to me" checkbox above the all-issues list
     },
 }
 

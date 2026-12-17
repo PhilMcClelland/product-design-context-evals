@@ -1,0 +1,66 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1c1c1c;
+  background: #fafaf8;
+  line-height: 1.4;
+}
+body { margin: 0; }
+.app { max-width: 1400px; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+.app-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.app-header h1 { margin: 0.5rem 0; font-size: 1.5rem; }
+.muted { color: #5a5a5a; }
+h2 { font-size: 1.2rem; margin: 1rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+h4 { font-size: 0.95rem; margin: 0.75rem 0 0.25rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid #ccc; }
+.tabs [role='tab'] { border: 1px solid #ccc; border-bottom: none; border-radius: 4px 4px 0 0; background: #f0f0ec; }
+.tabs [role='tab'][aria-selected='true'] { background: #fff; font-weight: 600; }
+.layout { display: block; }
+.layout.with-detail { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: 1rem; align-items: start; }
+.triage-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr); gap: 1rem; align-items: start; }
+.panel { background: #fff; border: 1px solid #d6d6d0; border-radius: 6px; padding: 0.75rem 1rem; }
+.detail-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+.toolbar, .search, .actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
+.search label { font-weight: 600; }
+input, select, textarea { font: inherit; padding: 0.3rem 0.45rem; border: 1px solid #8a8a8a; border-radius: 4px; background: #fff; }
+input[type='search'] { min-width: 18rem; }
+input[type='radio'] { padding: 0; }
+button { font: inherit; padding: 0.3rem 0.7rem; border: 1px solid #555; border-radius: 4px; background: #fff; cursor: pointer; }
+button.primary { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+button.link { border: none; background: none; padding: 0; color: #1f4e79; text-decoration: underline; text-align: left; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.field { display: flex; flex-direction: column; gap: 0.2rem; }
+.field label { font-weight: 600; }
+.fields .actions { grid-column: 1 / -1; }
+label.inline { display: inline-flex; flex-direction: row; gap: 0.3rem; margin-right: 1rem; font-weight: 400; }
+.confirm, .composer { border: 1px solid #c8c8c0; border-radius: 6px; padding: 0.6rem 0.75rem; margin: 0.5rem 0; display: grid; gap: 0.5rem; background: #fcfcfa; }
+fieldset { border: none; padding: 0; margin: 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 0.3rem 0.45rem; border-bottom: 1px solid #e2e2e2; vertical-align: top; }
+th { font-weight: 600; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.selected { background: #eef4fa; }
+tr.match { background: #fff6cc; }
+.studio { color: #5a5a5a; font-size: 0.9rem; }
+.status { display: inline-block; padding: 0 0.45rem; border: 1px solid #888; border-radius: 999px; font-size: 0.85rem; white-space: nowrap; }
+.status-closed { border-color: #2d6a3e; color: #2d6a3e; }
+.status-waiting { border-color: #7a4d00; color: #7a4d00; }
+.unowned { font-weight: 600; color: #a1001a; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+.timeline { list-style: none; padding: 0; display: grid; gap: 0.4rem; }
+.timeline li { border-left: 3px solid #d6d6d0; padding-left: 0.6rem; }
+.timeline li.comment { border-left-color: #1f4e79; }
+.timeline li p { margin: 0.1rem 0; }
+.timeline time { color: #5a5a5a; font-size: 0.88rem; }
+.similar { margin: 0.25rem 0; padding-left: 1.2rem; }
+.similar li { margin: 0.2rem 0; }
+.notice { color: #2d6a3e; }
+.error { color: #a1001a; font-weight: 600; }
+.body { white-space: pre-wrap; }
+
+.hint { font-size: 0.88rem; color: #5a4300; }

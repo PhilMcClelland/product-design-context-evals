@@ -30,9 +30,13 @@ PLANS = {
     # pairs decide H3b; fourth crit); other arms at 5. Ordered by repetition, so a batch cut short stays balanced. 208 builds.
     "inv-batch": [cell for rep in range(1, 18) for cell in
                   ([("none", "C0", rep), ("primer-react", "C1-api", rep)] if rep <= 5 else []) +
-                  [(s, c, rep) for s in INV_SYSTEMS for c in INV_CONDS if rep <= 5 or c in ("C1", "C2", "C2-flat")]],
+                  [(s, c, rep) for s in INV_SYSTEMS for c in INV_CONDS if rep <= 5 or c in ("C1", "C2", "C2-flat")]],    # Issue triage shakedown (2026-12-17): the four registered systems x the two registered arms, one build each.
+    "tri-shakedown": [(s, c, 1) for s in ["primer-react", "atlassian", "carbon", "shadcn"] for c in ["C1", "C2"]],
 }
-PURPOSE = {"shakedown": "Protocol development, not evidence. One build per cell, to find test gaps on real builds before "
+PURPOSE = {"tri-shakedown": "Protocol development, not evidence. Issue triage, one build per registered cell (8: four systems x C1, C2), "
+                            "on tests v1.0-rc5 (validated 31/31), with the IssueStatus canonical still awaiting approval; to find test and "
+                            "harness gaps on real builds before freezing. Excluded from all hypothesis results.",
+           "shakedown": "Protocol development, not evidence. One build per cell, to find test gaps on real builds before "
                         "freezing the test protocol. Excluded from all hypothesis results.",
            "inv-shakedown": "Protocol development, not evidence. Invoicing, one build per cell (20), on frozen tests v1.0, to find "
                             "harness and arm problems before the batch. Excluded from all hypothesis results.",

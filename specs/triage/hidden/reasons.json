@@ -1,0 +1,120 @@
+{
+ "note": "Reasons removed from semantics/ to make semantics-struct/ (C2-struct: structure without reasons). Each entry: file, exact text, replacement. Statements of what a rule means are kept; only why it holds is removed.",
+ "edits": [
+  [
+   "product-model.md",
+   " Why: priority says how much it matters when it's done; waiting says it's been decided not to do it now. Folding \"later\" into a low priority loses one or the other.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: studio owners ask \"did you fix it?\", and \"closed\" alone doesn't answer.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: the reporters of the duplicate still need an answer, and an original reported by three studios matters more than it looks.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: unowned urgent work is how an outage sits for days while everyone assumes someone else has it.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: a reprioritised or reopened issue has to explain itself to the next person who opens it.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: they're decisions someone will question later, and the reason is what they'll want to know.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: the person who closed it has the context to decide; a fresh triage would start from nothing.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: newest-first triage answers the latest report and starves the old ones; the oldest has waited longest for any answer.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: \"stale\" needs a number or it means nothing; a waiting issue was parked on purpose, so its silence isn't news.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: Wren's job on Monday is to find what's slipping, not to read the whole list.",
+   ""
+  ],
+  [
+   "product-model.md",
+   " Why: a refused click after typing a reason wastes her time and reads as a fault.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   "Each rule carries its reason, so it isn't misapplied, and a layer tag:",
+   "Each rule carries a layer tag:"
+  ],
+  [
+   "surfaces.md",
+   " Why: twenty minutes for ten issues leaves no time for page loads.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   " Why: Wren is looking for specific issues to act on, not a trend.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   " Why: Asha searches first; showing matches here catches the ones she misses.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   " Why: accessibility, and Asha reads the word back to a studio owner.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   " *Why*: placed beside the search box, it reads as a search filter.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   " *Why*: proximity is how people read scope.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   " *Why*: triage and the Monday review need the list in view.",
+   ""
+  ],
+  [
+   "surfaces.md",
+   ", so a duplicate is caught here",
+   ""
+  ],
+  [
+   "surfaces.md",
+   "- **Why it exists**: these are the decisions someone will question later.\n",
+   ""
+  ],
+  [
+   "surfaces.md",
+   "TABLE_DROP_LAST_COLUMN:| Relationship |",
+   ""
+  ],
+  [
+   "canonical.md",
+   "WHOLE_LINE:- **Why it works**:",
+   ""
+  ]
+ ]
+}

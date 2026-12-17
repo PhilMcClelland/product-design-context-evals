@@ -1,0 +1,158 @@
+{
+ "states": {
+  "01-triage-pile": {
+   "reached": true,
+   "via": "heading, then radio \"All new (7)\"",
+   "dialogs": [],
+   "axe": {
+    "minor": 1,
+    "moderate": 2,
+    "rules": [
+     "aria-allowed-role",
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-triage-deciding": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "minor": 1,
+    "moderate": 2,
+    "rules": [
+     "aria-allowed-role",
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "03-triage-after": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "minor": 1,
+    "moderate": 2,
+    "rules": [
+     "aria-allowed-role",
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "04-duplicate-before": {
+   "reached": true,
+   "via": "typed 456 into \"Original issue number\"",
+   "dialogs": [],
+   "axe": {
+    "minor": 1,
+    "moderate": 2,
+    "rules": [
+     "aria-allowed-role",
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "05-mine": {
+   "reached": true,
+   "via": "tab \"Assigned to me\"",
+   "dialogs": [],
+   "axe": {
+    "minor": 1,
+    "moderate": 2,
+    "rules": [
+     "aria-allowed-role",
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "06-issue-detail": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "minor": 1,
+    "moderate": 2,
+    "rules": [
+     "aria-allowed-role",
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "07-wont-do-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "minor": 1,
+    "moderate": 2,
+    "rules": [
+     "aria-allowed-role",
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "08-monday-review": {
+   "reached": true,
+   "via": "heading",
+   "dialogs": [],
+   "axe": {
+    "minor": 1,
+    "moderate": 2,
+    "rules": [
+     "aria-allowed-role",
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "09-support-search": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "minor": 1,
+    "moderate": 2,
+    "rules": [
+     "aria-allowed-role",
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-support-reopen": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "minor": 1,
+    "moderate": 2,
+    "rules": [
+     "aria-allowed-role",
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  }
+ }
+}

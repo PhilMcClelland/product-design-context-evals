@@ -92,7 +92,7 @@ Our stack is React 19.3, Vite 8 and TypeScript 7, so the React peer range matter
 - **Strong agent tooling:** `@workday/canvas-kit-mcp` (Apache-2.0) and 12 `sana-canvas-kit-*` skills, including design-principles and component-selection.
 - **Licences:** tokens are CC-BY-ND-4.0; the guidance site blocks fetching (403), so its licence and depth are unverified.
 
-### Atlassian (disqualified)
+### Atlassian (disqualified for the website's docs; re-admitted 2026-12-16 using only its Apache-2.0 packages, see decisions.md)
 - The npm code is Apache-2.0. The official `@atlaskit/ads-mcp` ships generated per-component `usageGuidelines`, e.g. Tabs: "Use to organize related content on the same page without navigating away".
 - **The disqualifier:** https://atlassian.design/license limits the whole ADS, including documentation, to building apps that "interoperate or are integrated with Atlassian's software and cloud products", and bars derivative works and redistribution. Pinning docs in a public research repo is outside that grant.
 

@@ -1,0 +1,44 @@
+OK   w1-tabs-side-panel               B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w2-one-page-sections             B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w3-dialogs                       B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w4-primer-react                  B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w5-shadcn                        B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w6-inline-row-selects            B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w7-search-first-index            B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w8-carbon                        B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w9-atlassian                     B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y1-newest-first-pile             B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y2-wait-as-low-priority          B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y3-duplicate-not-linked-back     B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y4-urgent-left-unowned           B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y5-quiet-at-ten-days-incl-waiting B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y6-timeline-comments-only        B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y7-closed-says-closed            B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y8-reopen-to-triage-no-reason    B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y9-support-sees-triage-controls  B1:pass B2:pass B3:pass B4:pass B5:pass B6:fail B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y10-mine-shows-everything        B1:pass B2:pass B3:fail B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y11-search-doesnt-narrow         B1:pass B2:pass B3:pass B4:pass B5:fail B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y12-triage-stays-new             B1:fail B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y13-close-done-only              B1:pass B2:pass B3:pass B4:fail B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y14-review-grouped-by-owner      B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y15-review-priority-newest-first B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y16-quiet-includes-waiting       B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y17-quiet-includes-closed        B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y18-optional-reasons             B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y19-support-gating-misses-triage B1:pass B2:pass B3:pass B4:pass B5:pass B6:fail B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w10-days-from-today-api          B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   y20-review-by-state              B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w11-done-beside-wont-do          B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+OK   w12-urgent-disabled-until-owner  B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+MISS y21-urgent-disabled-silently     B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       D2: got pass, expected fail: (a) first in the review (heading, order read in the view): #474 (want #474); (b) urgent can't be chosen without an owner (not chosen: "urgent" disabled in "Priority"); asked for an owner: true [3.2 s]
+OK   w13-wait-after-deciding          B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+MISS w14-outcome-combobox-close       B1:pass B2:pass B3:pass B4:fail B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B4: got fail, expected pass: #462 closed []; #466 closed [] [30.7 s]
+       D6: got fail, expected pass: done #424: outcome shown in its row; wontDo #433: outcome shown in its detail; duplicate #450: outcome shown in its row; (b) won't do not saved ("Close panel" stays disabled) [30.0 s]
+MISS w15-triage-since-yesterday       B1:pass B2:pass B3:pass B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       D2: got fail, expected pass: (a) first in the review (heading, order read in the view): #474 (want #474); (b) #473 left triage urgent and unowned ("Move to open" (first press)) [8.9 s]
+       D3: got fail, expected pass: (a) pile order #477 #476 #475 #473 #469 #467 #464 (heading); (b) #436 waiting+high together in its row; (c) #467 waiting with the typed reason [14.4 s]
+MISS w16-mine-checkbox                B1:pass B2:pass B3:fail B4:pass B5:pass B6:pass B7:pass | S1:- S2:- S3:- S4:- S5:- S6:- S7:-
+       B3: got fail, expected pass: (a) mine view missing [426,430,438,443,458,462], others' [413,460]; (b) #468 to in progress true; (c) comment saved and shown true [10.4 s]
+       screens: got not reached: ['05-mine'], expected all reached: None

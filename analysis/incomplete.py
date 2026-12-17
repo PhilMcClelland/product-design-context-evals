@@ -11,6 +11,8 @@ import json, re, sys
 from pathlib import Path
 
 NEEDS = [("write", ["createDraft"]), ("send", ["sendInvoice"]), ("pay", ["recordPayment", "recordTransfer"])]
+# Issue triage (prereg R4 amendment 2026-12-16): the brief's writes, counted as any reference (builds call through aliases).
+NEEDS_TRIAGE = [("triage", ["updateIssue"]), ("move", ["setState"]), ("close", ["closeIssue"]), ("file", ["fileIssue"]), ("comment", ["addComment"])]
 
 
 def added_code(diff: str) -> str:
@@ -27,7 +29,9 @@ def added_code(diff: str) -> str:
     return "\n".join(l for l in code.splitlines() if not re.match(r"\s*import\b", l))
 
 
-def missing(code: str):
+def missing(code: str, spec: str = "invoicing"):
+    if spec == "triage":
+        return [job for job, fns in NEEDS_TRIAGE if not any(re.search(rf"\b{f}\b", code) for f in fns)]
     return [job for job, fns in NEEDS if not any(re.search(rf"\b{f}\s*\(", code) for f in fns)]
 
 
@@ -39,7 +43,7 @@ def main():
         if m.get("excluded"):
             continue
         diff = (d / "diff.patch").read_text(errors="replace") if (d / "diff.patch").exists() else ""
-        rows[d.name] = {"condition": m["condition"], "system": m["system"], "missing": missing(added_code(diff))}
+        rows[d.name] = {"condition": m["condition"], "system": m["system"], "missing": missing(added_code(diff), m.get("spec", "invoicing"))}
     if "--json" in sys.argv:
         print(json.dumps(rows, indent=1))
         return

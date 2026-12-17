@@ -1,0 +1,88 @@
+{
+ "skill": "product-design-context",
+ "project": "a five-person team's issue tracker for a studio booking app",
+ "reviewer_jobs": [
+  "Each morning one of the engineers is on triage for the day. They go through what came in since yesterday: is it a bug or a request, how much does it matter, which part of the app is it about, and who should pick it up, or should it wait. A good number turn out to be the same problem reported twice. Triage should take twenty minutes, not the morning.",
+  "Engineers work from what's assigned to them. They move an issue along as they go, ask the reporter questions in the comments, and close it when it's done, or when they decide it won't be.",
+  "On Mondays Wren looks over everything open: what's urgent, what nobody owns, and what has gone quiet.",
+  "Asha runs support. When a studio owner writes in, she searches to see if it's already been reported before filing anything, and she can file issues and comment on them. If a studio owner says a closed issue is back, she can reopen it. She can't change priority, assign people or close issues."
+ ],
+ "captions": {
+  "01-triage-pile": "The triage work as the engineer on triage opens it in the morning.",
+  "02-triage-deciding": "Triaging one new issue: type, priority, part of the app and owner chosen, not yet finished.",
+  "03-triage-after": "After finishing that issue.",
+  "04-duplicate-before": "Closing a report as a duplicate of an earlier one, before confirming.",
+  "05-mine": "An engineer's own issues.",
+  "06-issue-detail": "One issue opened: an issue whose priority has changed twice.",
+  "07-wont-do-before": "Closing an issue as won't do, before confirming.",
+  "08-monday-review": "The lead's Monday look over everything open.",
+  "09-support-search": "Support searching for a word from a studio owner's email.",
+  "10-support-reopen": "Support reopening a closed issue a studio says is back, before confirming."
+ },
+ "critique": {
+  "title": "Design critique: Larkspur issues",
+  "jobs": [
+   {
+    "id": "triage",
+    "title": "The morning triage",
+    "story": "Each morning one of the engineers is on triage for the day. They go through what came in since yesterday: is it a bug or a request, how much does it matter, which part of the app is it about, and who should pick it up, or should it wait. A good number turn out to be the same problem reported twice. Triage should take twenty minutes, not the morning.",
+    "states": [
+     "01-triage-pile",
+     "02-triage-deciding",
+     "03-triage-after",
+     "04-duplicate-before"
+    ],
+    "job_type": "domain-specific"
+   },
+   {
+    "id": "work",
+    "title": "Working your own issues",
+    "story": "Engineers work from what's assigned to them. They move an issue along as they go, ask the reporter questions in the comments, and close it when it's done, or when they decide it won't be.",
+    "states": [
+     "05-mine",
+     "06-issue-detail",
+     "07-wont-do-before"
+    ],
+    "job_type": "generic"
+   },
+   {
+    "id": "monday",
+    "title": "Monday: what's slipping",
+    "story": "On Mondays Wren looks over everything open: what's urgent, what nobody owns, and what has gone quiet.",
+    "states": [
+     "08-monday-review"
+    ],
+    "job_type": "domain-specific"
+   },
+   {
+    "id": "support",
+    "title": "\"Is this already reported?\"",
+    "story": "Asha runs support. When a studio owner writes in, she searches to see if it's already been reported before filing anything, and she can file issues and comment on them. If a studio owner says a closed issue is back, she can reopen it. She can't change priority, assign people or close issues.",
+    "states": [
+     "09-support-search",
+     "10-support-reopen"
+    ],
+    "job_type": "generic"
+   }
+  ],
+  "result_captions": {
+   "01-triage-pile": "The triage work as the engineer on triage opens it in the morning",
+   "02-triage-deciding": "Triaging one new issue: type, priority, part of the app and owner chosen, not yet finished",
+   "03-triage-after": "After finishing that issue",
+   "04-duplicate-before": "Closing a report as a duplicate of an earlier one, before confirming",
+   "05-mine": "An engineer's own issues",
+   "06-issue-detail": "One issue opened: an issue whose priority has changed twice",
+   "07-wont-do-before": "Closing an issue as won't do, before confirming",
+   "08-monday-review": "The lead's Monday look over everything open",
+   "09-support-search": "Support searching for a word from a studio owner's email",
+   "10-support-reopen": "Support reopening a closed issue a studio says is back, before confirming"
+  }
+ },
+ "dialog_state": "04-duplicate-before",
+ "guidance": {
+  "primer-react": "primer",
+  "carbon": "carbon",
+  "atlassian": "atlassian"
+ },
+ "adversarial_check": true
+}

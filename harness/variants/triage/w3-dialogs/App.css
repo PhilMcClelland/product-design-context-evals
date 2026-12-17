@@ -1,0 +1,62 @@
+:root { font-family: 'Inter', system-ui, sans-serif; color: #172026; background: #f3f5f7; font-size: 15px; }
+body { margin: 0; }
+.loading { padding: 24px; }
+.shell { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
+.bar { display: flex; align-items: center; gap: 16px; padding: 14px 0; }
+.bar h1 { font-size: 1.3rem; margin: 0; }
+.me { margin-right: auto; color: #4a5866; }
+button { font: inherit; border: 1px solid #9aa7b4; background: #fff; border-radius: 8px; padding: 5px 12px; cursor: pointer; color: inherit; }
+button.primary { background: #0b6e4f; border-color: #0b6e4f; color: #fff; }
+button.ghost { border-color: transparent; background: transparent; text-decoration: underline; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.link { border: 0; padding: 0; background: none; color: #0a5a8c; text-decoration: underline; text-align: left; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #5aa9e6; outline-offset: 1px; }
+.segments { display: inline-flex; border: 1px solid #9aa7b4; border-radius: 10px; overflow: hidden; background: #fff; }
+.segments button { border: 0; border-radius: 0; border-right: 1px solid #c8d0d8; padding: 7px 16px; }
+.segments button:last-child { border-right: 0; }
+.segments button[aria-pressed='true'] { background: #172026; color: #fff; }
+.notice { min-height: 1.3em; color: #0b6e4f; }
+.problem { color: #b3261e; }
+.quiet { color: #56636f; font-size: 0.92rem; }
+h2 { font-size: 1.2rem; margin: 6px 0; }
+h3 { font-size: 1rem; margin: 18px 0 6px; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.card { background: #fff; border: 1px solid #d5dce2; border-radius: 10px; padding: 10px 14px; }
+.card-title .open { border: 0; padding: 0; background: none; font-weight: 600; text-align: left; color: #0a5a8c; }
+.card-title .open:hover { text-decoration: underline; }
+.card-facts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 0; font-size: 0.88rem; }
+.card-facts div { display: flex; gap: 4px; }
+.card-facts dt { color: #56636f; }
+.card-facts dd { margin: 0; }
+.card-note { margin: 6px 0 0; font-weight: 600; font-size: 0.9rem; }
+.chip { border: 1px solid #56636f; border-radius: 999px; padding: 0 8px; font-size: 0.82rem; }
+.chip-new { border-color: #0a5a8c; color: #0a5a8c; }
+.chip-waiting { border-style: dashed; }
+.chip-closed { background: #e6eaee; }
+.searchbox { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 12px; max-width: 460px; }
+input, select, textarea { font: inherit; border: 1px solid #9aa7b4; border-radius: 6px; padding: 5px 8px; background: #fff; }
+.modal { border: 0; border-radius: 12px; padding: 18px 22px; width: min(560px, 94vw); box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+.modal.wide { width: min(980px, 96vw); }
+.modal::backdrop { background: rgba(23, 32, 38, 0.45); }
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.modal-head h2 { margin: 0 0 10px; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; }
+.state-line { margin: 0 0 8px; }
+.body { white-space: pre-wrap; background: #f3f5f7; border-radius: 8px; padding: 10px; }
+.side { display: flex; flex-direction: column; gap: 4px; border-left: 1px solid #d5dce2; padding-left: 16px; }
+.side-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+.side-actions button { text-align: left; }
+.readonly dt { color: #56636f; font-size: 0.85rem; }
+.readonly dd { margin: 0 0 8px; }
+.timeline { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
+.timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px solid #eef1f3; }
+.timeline li.comment { background: #f7f9fa; }
+.when { color: #56636f; }
+.stack { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.buttons { display: flex; gap: 8px; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+legend { font-weight: 600; margin-bottom: 4px; }
+.preview { background: #eef6ee; padding: 4px 8px; border-radius: 6px; margin: 0; }
+.similar { background: #fff6dc; border-radius: 8px; padding: 6px 10px; }
+.similar p { margin: 0; font-weight: 600; }
+.similar ul { margin: 4px 0; padding-left: 18px; }

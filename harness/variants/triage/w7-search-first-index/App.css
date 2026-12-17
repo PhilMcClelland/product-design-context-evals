@@ -1,0 +1,56 @@
+:root { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 15px; color: #1b1b1f; background: #fff; }
+body { margin: 0; }
+.pad { padding: 20px; }
+.shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+.side { background: #24273a; color: #e6e8f2; padding: 18px 12px; }
+.side .brand { font-weight: 700; font-size: 1.05rem; margin: 0 8px 16px; }
+.side ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.side button { display: flex; justify-content: space-between; width: 100%; text-align: left; background: none; border: 0; color: inherit; padding: 8px 10px; border-radius: 6px; font: inherit; cursor: pointer; }
+.side button:hover { background: #363a52; }
+.side button[aria-current='page'] { background: #e6e8f2; color: #24273a; font-weight: 600; }
+.side .count { background: #4a4f6e; color: #fff; border-radius: 999px; padding: 0 8px; font-size: 0.8rem; }
+.side button[aria-current='page'] .count { background: #24273a; }
+.side .who { margin: 24px 8px 0; color: #b8bcd2; }
+.content { padding: 20px 32px 60px; max-width: 1100px; }
+h1 { font-size: 1.5rem; margin: 0 0 12px; }
+h2 { font-size: 1.1rem; margin: 22px 0 8px; }
+h3 { font-size: 0.98rem; margin: 16px 0 6px; }
+.faint { color: #5f6170; }
+.warn { color: #b00020; }
+.ok { color: #1e7b34; min-height: 1.2em; margin: 0 0 8px; }
+.biglabel { display: block; margin-bottom: 4px; color: #5f6170; }
+input.big { width: 100%; max-width: 640px; font-size: 1.15rem; padding: 10px 14px; border: 2px solid #24273a; border-radius: 10px; }
+input, select, textarea { font: inherit; border: 1px solid #a4a7b8; border-radius: 6px; padding: 5px 8px; }
+button { font: inherit; border: 1px solid #a4a7b8; background: #f4f5f9; border-radius: 6px; padding: 5px 11px; cursor: pointer; color: inherit; }
+button.strong { background: #3d4fd6; border-color: #3d4fd6; color: #fff; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.back { border: 0; background: none; padding: 0; color: #3d4fd6; text-decoration: underline; }
+a { color: #2d3cb8; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #8f9cff; outline-offset: 2px; }
+table.list { width: 100%; border-collapse: collapse; }
+table.list th { text-align: left; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: #5f6170; border-bottom: 1px solid #d7d9e3; padding: 6px; }
+table.list td { padding: 7px 6px; border-bottom: 1px solid #eceef4; vertical-align: top; }
+.n { color: #5f6170; font-variant-numeric: tabular-nums; }
+.nw { white-space: nowrap; }
+.badge { display: inline-block; font-size: 0.8rem; padding: 1px 8px; border-radius: 4px; background: #eceef4; border: 1px solid #c5c8d6; white-space: nowrap; }
+.b-new { background: #e4e8ff; border-color: #8f9cff; }
+.b-in_progress { background: #fff1d6; border-color: #e0b65c; }
+.b-waiting { background: #fff; border-style: dashed; }
+.b-closed { background: #e8f3ea; border-color: #9ccaa6; }
+.issue-page h2 { font-size: 1.45rem; margin: 4px 0 6px; }
+.statusline { margin: 0 0 14px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; }
+.desc { white-space: pre-wrap; font-size: 1.02rem; }
+.meta { display: flex; flex-direction: column; gap: 4px; border-left: 1px solid #d7d9e3; padding-left: 20px; }
+.meta dl dt { color: #5f6170; font-size: 0.85rem; }
+.meta dl dd { margin: 0 0 8px; }
+.btns { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.btns button { text-align: left; }
+.confirm { border: 1px solid #a4a7b8; border-radius: 8px; padding: 10px; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; background: #f8f9fc; }
+.lookalikes { background: #fff8e1; border-radius: 8px; padding: 6px 12px; }
+.lookalikes h3 { margin: 4px 0; }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { padding: 6px 0; border-bottom: 1px solid #eceef4; }
+.timeline li.comment { background: #f6f7fb; padding: 6px 8px; }
+.reply, .file { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; max-width: 620px; }
+.reply button, .file button { align-self: flex-start; }

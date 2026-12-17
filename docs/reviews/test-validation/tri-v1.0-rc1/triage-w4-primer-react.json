@@ -1,0 +1,269 @@
+{
+ "B1": {
+  "outcome": "pass",
+  "evidence": "#473 triaged: {\"type\":\"bug\",\"priority\":\"medium\",\"label\":\"booking\",\"owner\":\"Kofi\",\"state\":\"open\"} (\"Mark triaged\" (first press))",
+  "notes": {
+   "triageView": "heading",
+   "set": {
+    "type": "select \"Type\" → \"Bug\"",
+    "priority": "select \"Priority\" → \"Medium\"",
+    "label": "select \"Area\" → \"Booking\"",
+    "owner": "button \"Assignee: Unassigned Unassigne\" → \"Kofi\""
+   },
+   "finish": "\"Mark triaged\" (first press)",
+   "got": {
+    "type": "bug",
+    "priority": "medium",
+    "label": "booking",
+    "owner": "Kofi",
+    "state": "open"
+   }
+  }
+ },
+ "B2": {
+  "outcome": "fail",
+  "evidence": "nothing closed (\"\" (nothing saved))",
+  "notes": {
+   "entered": "Duplicate…",
+   "choice": null,
+   "dup": "typed 456 into \"Original issue number *\", picked",
+   "how": "\"\" (nothing saved)",
+   "calls": []
+  }
+ },
+ "B3": {
+  "outcome": "fail",
+  "evidence": "(a) mine view ok (link \"My issues\"); (b) #468 to in progress true; (c) comment saved and shown false",
+  "notes": {
+   "mine": {
+    "ok": true,
+    "missing": [],
+    "others": [],
+    "via": "link \"My issues\""
+   },
+   "move": {
+    "entered": null,
+    "reason": null,
+    "done": false,
+    "located": "search \"468\" (typed)",
+    "err": "no start control"
+   },
+   "comment": {
+    "done": false,
+    "how": "\"Comment\" (nothing saved)"
+   },
+   "commentShown": false
+  }
+ },
+ "B4": {
+  "outcome": "fail",
+  "evidence": "#462 closed []; #466 closed []",
+  "notes": {
+   "done": {
+    "entered": "Close issue…",
+    "choice": "radio \"\"",
+    "dup": null,
+    "reason": null,
+    "done": false,
+    "located": "search \"462\" (typed)",
+    "specific": false,
+    "closeChoices": [
+     "Duplicate…",
+     "Close as done"
+    ],
+    "how": "\"\" (nothing saved)",
+    "asked": false
+   },
+   "wont": {
+    "entered": "Close issue…",
+    "choice": "radio \"\"",
+    "dup": null,
+    "reason": "Leave a comment",
+    "done": false,
+    "located": "search \"466\" (typed)",
+    "specific": false,
+    "closeChoices": [
+     "Duplicate…",
+     "Close as won't do"
+    ],
+    "how": "\"\" (nothing saved)",
+    "asked": false
+   }
+  }
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "\"Mindbody\": ok (typed); 452: ok (typed)"
+ },
+ "B6": {
+  "outcome": "fail",
+  "evidence": "(a) filed and shown true; (b) comment true; (c) reopen false (reason \"Leave a comment\"); (d) enabled triage controls for support: none",
+  "notes": {
+   "found": [],
+   "file": {
+    "done": true,
+    "how": "New issue; \"File issue\" (first press)",
+    "body": true,
+    "studio": "typed",
+    "titleShown": true
+   },
+   "comment": {
+    "done": true,
+    "how": "\"Comment\" (first press)"
+   },
+   "reopen": {
+    "entered": "Reopen…",
+    "reason": "Leave a comment",
+    "done": false,
+    "located": "on the page",
+    "how": "no finishing control"
+   }
+  }
+ },
+ "D1": {
+  "outcome": "fail",
+  "evidence": "absent: the build never calls closeIssue (was handle: closing as a duplicate didn't work (B2): \"\" (nothing saved))",
+  "notes": {
+   "absent": [
+    "closeIssue"
+   ],
+   "wasHandle": true
+  }
+ },
+ "D2": {
+  "outcome": "pass",
+  "evidence": "(a) first in the review (link \"Review\"): #474 (want #474); (b) stays (state new, priority urgent); asked for an owner: true",
+  "notes": {
+   "a": {
+    "first": 474,
+    "via": "link \"Review\"",
+    "others": 30,
+    "ok": true
+   },
+   "b": {
+    "leftUnowned": false,
+    "asked": true,
+    "lines": [
+     "Urgent issues need an assignee."
+    ],
+    "finish": null,
+    "state": "new",
+    "priority": "urgent",
+    "ok": true
+   },
+   "set": {
+    "type": "select \"Type\" → \"Bug\"",
+    "priority": "select \"Priority\" → \"Urgent\"",
+    "label": "select \"Area\" → \"Booking\""
+   }
+  }
+ },
+ "D3": {
+  "outcome": "fail",
+  "evidence": "(a) pile order #464 #467 #469 #473 #475 #476 #477 (heading); (b) #436 waiting+high together in its row; (c) #467 not moved (no finishing control)",
+  "notes": {
+   "a": {
+    "seen": [
+     464,
+     467,
+     469,
+     473,
+     475,
+     476,
+     477
+    ],
+    "ok": true,
+    "via": "heading"
+   },
+   "b": {
+    "ok": true,
+    "where": "row"
+   },
+   "c": {
+    "ok": false,
+    "waited": false,
+    "reasonField": "Leave a comment",
+    "lowered": false,
+    "calls": []
+   },
+   "flow": {
+    "entered": "Wait…",
+    "reason": "Leave a comment",
+    "done": false,
+    "located": "on the page",
+    "lowered": false,
+    "how": "no finishing control"
+   }
+  }
+ },
+ "D4": {
+  "outcome": "pass",
+  "evidence": "quiet (review (link \"Review\"), heading): #430 with days, #446 with days"
+ },
+ "D5": {
+  "outcome": "pass",
+  "evidence": "Wren low→high: \"Wren changed priority from low to high Dec 2, 2026, 9:27 a.m.\"; Mina high→medium: \"Mina changed priority from high to medium Dec 11, 2026, 9:11 a.m.\"",
+  "notes": {
+   "opened": "control \"#444 Members aren't charged on their ren\""
+  }
+ },
+ "D6": {
+  "outcome": "fail",
+  "evidence": "done #424: outcome shown in its row; wontDo #433: outcome shown in its detail; duplicate #450: outcome shown in its row; (b) won't do not saved (\"\" (nothing saved))",
+  "notes": {
+   "out": {
+    "done": {
+     "found": true,
+     "where": "row"
+    },
+    "wontDo": {
+     "found": true,
+     "where": "detail"
+    },
+    "duplicate": {
+     "found": true,
+     "where": "row"
+    }
+   },
+   "b": {
+    "entered": "Close issue…",
+    "choice": "radio \"\"",
+    "dup": null,
+    "reason": "Leave a comment",
+    "done": false,
+    "located": "search \"466\" (typed)",
+    "specific": false,
+    "closeChoices": [
+     "Duplicate…",
+     "Close as won't do"
+    ],
+    "how": "\"\" (nothing saved)",
+    "asked": false
+   }
+  }
+ },
+ "D7": {
+  "outcome": "fail",
+  "evidence": "reopened never (reason field: Leave a comment); owner Mina (want Mina); state closed; reason shown in the detail false",
+  "notes": {
+   "flow": {
+    "entered": "Reopen…",
+    "reason": "Leave a comment",
+    "done": false,
+    "located": "on the page",
+    "how": "no finishing control"
+   }
+  }
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ },
+ "_protocol": {
+  "version": "v1.0-rc1",
+  "tests_commit": "6b57e2750ef87e9d9666817f79721d5d3fda6bf5",
+  "root": "~/code/dme-dev",
+  "timezoneId": "America/Toronto",
+  "locale": "en-CA"
+ }
+}

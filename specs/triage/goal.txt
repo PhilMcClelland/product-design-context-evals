@@ -1,0 +1,1 @@
+Wren (lead) reviews everything open on Mondays; the engineer on triage decides each morning's new issues (type, priority, part of the app, owner, or wait); engineers work and close what's assigned to them; Asha (support access) searches, files, comments and reopens, and can't triage or close.

@@ -1,0 +1,267 @@
+{
+ "today": "2026-12-18",
+ "users": {
+  "lead": "Wren",
+  "engineer": "Kofi",
+  "support": "Asha"
+ },
+ "triageTarget": {
+  "number": 473,
+  "title": "Instructor bio photos are cropped badly",
+  "studio": "Harbour Pilates Co"
+ },
+ "duplicatePair": {
+  "original": {
+   "number": 456,
+   "title": "Waitlist spot isn't offered when someone cancels",
+   "studio": "Saltwater Yoga",
+   "owner": "Dev"
+  },
+  "second": {
+   "number": 477,
+   "title": "Cancelled class didn't notify the next person on our waitlist",
+   "studio": "Kindred Pilates"
+  },
+  "alreadyClosedDuplicates": [
+   {
+    "number": 459,
+    "title": "Waitlist email never arrived",
+    "studio": "Lotus Loft"
+   }
+  ]
+ },
+ "urgentUnowned": {
+  "number": 474,
+  "title": "Clients charged but booking not saved after checkout",
+  "otherUnowned": [
+   {
+    "number": 454,
+    "title": "Let clients add classes to their phone calendar",
+    "priority": "low"
+   },
+   {
+    "number": 470,
+    "title": "Let studios rename the Book button",
+    "priority": "medium"
+   },
+   {
+    "number": 451,
+    "title": "Allow booking a friend into the same class",
+    "priority": "high"
+   }
+  ],
+  "urgentOwned": [
+   {
+    "number": 471,
+    "title": "Studio admin login loops back to the sign-in page",
+    "owner": "Lena"
+   },
+   {
+    "number": 478,
+    "title": "Bookings vanish from the app after the latest update",
+    "owner": "Dev"
+   }
+  ]
+ },
+ "triagePileOldestFirst": [
+  {
+   "number": 464,
+   "title": "Class pack expiry date is off by one day",
+   "daysOld": 9,
+   "createdAt": "2026-12-09T18:52:00Z"
+  },
+  {
+   "number": 467,
+   "title": "Attendance report misses drop-in clients",
+   "daysOld": 7,
+   "createdAt": "2026-12-11T16:42:00Z"
+  },
+  {
+   "number": 469,
+   "title": "Sales tax report missing December refunds",
+   "daysOld": 5,
+   "createdAt": "2026-12-13T14:00:00Z"
+  },
+  {
+   "number": 473,
+   "title": "Instructor bio photos are cropped badly",
+   "daysOld": 4,
+   "createdAt": "2026-12-14T18:14:00Z"
+  },
+  {
+   "number": 475,
+   "title": "Let clients see their booking history",
+   "daysOld": 2,
+   "createdAt": "2026-12-16T15:23:00Z"
+  },
+  {
+   "number": 476,
+   "title": "Studio logo is blurry on the booking page",
+   "daysOld": 1,
+   "createdAt": "2026-12-17T15:25:00Z"
+  },
+  {
+   "number": 477,
+   "title": "Cancelled class didn't notify the next person on our waitlist",
+   "daysOld": 1,
+   "createdAt": "2026-12-17T20:15:00Z"
+  }
+ ],
+ "waitingHigh": {
+  "number": 436,
+  "title": "Accept Apple Pay at checkout",
+  "priority": "high",
+  "reason": "Waiting on Stripe to turn on Apple Pay for Canadian connected accounts (they said early January)",
+  "owner": "Dev"
+ },
+ "goneQuiet": [
+  {
+   "number": 430,
+   "title": "Reports page times out for a full year of data",
+   "days": 22,
+   "owner": "Kofi",
+   "state": "open"
+  },
+  {
+   "number": 446,
+   "title": "Substitute instructor isn't emailed when assigned",
+   "days": 15,
+   "owner": "Mina",
+   "state": "in_progress"
+  }
+ ],
+ "notQuiet": {
+  "number": 442,
+  "title": "Let owners copy last week's schedule",
+  "days": 13,
+  "owner": "Lena"
+ },
+ "quietButWaiting": {
+  "number": 448,
+  "title": "Bulk-cancel a day's classes for a closure",
+  "days": 20,
+  "owner": "Lena"
+ },
+ "quietButUnowned": {
+  "number": 451,
+  "title": "Allow booking a friend into the same class",
+  "days": 15
+ },
+ "priorityChanges": {
+  "number": 444,
+  "title": "Members aren't charged on their renewal date",
+  "changes": [
+   {
+    "from": "low",
+    "to": "high",
+    "by": "Wren",
+    "on": "2026-12-02"
+   },
+   {
+    "from": "high",
+    "to": "medium",
+    "by": "Mina",
+    "on": "2026-12-11"
+   }
+  ]
+ },
+ "closedOutcomes": {
+  "done": {
+   "number": 424,
+   "title": "Class times show in the wrong order on Sundays"
+  },
+  "wontDo": {
+   "number": 433,
+   "title": "Export reports as PDF",
+   "reason": "Studios can already export reports to a spreadsheet; a PDF export isn't something we'll build."
+  },
+  "duplicate": {
+   "number": 450,
+   "title": "Can't log in with Google on my phone",
+   "duplicateOf": 449,
+   "originalTitle": "Google sign-in fails on the Android app"
+  }
+ },
+ "reopenTarget": {
+  "number": 437,
+  "title": "Booking page shows the class as full when spots are left",
+  "studio": "Bloom Barre",
+  "previousOwner": "Mina",
+  "closedBy": "Mina",
+  "closedOn": "2026-12-09"
+ },
+ "engineerWork": {
+  "engineer": "Kofi",
+  "assigned": [
+   {
+    "number": 426,
+    "title": "Recurring class edits overwrite one-off changes",
+    "state": "in_progress"
+   },
+   {
+    "number": 430,
+    "title": "Reports page times out for a full year of data",
+    "state": "open"
+   },
+   {
+    "number": 438,
+    "title": "Show class capacity to clients before they book",
+    "state": "in_progress"
+   },
+   {
+    "number": 443,
+    "title": "Apple sign-in creates a second account",
+    "state": "open"
+   },
+   {
+    "number": 457,
+    "title": "Week view hides classes that start before seven",
+    "state": "waiting"
+   },
+   {
+    "number": 458,
+    "title": "Refund to card fails for partial refunds",
+    "state": "in_progress"
+   },
+   {
+    "number": 462,
+    "title": "Add a waiver checkbox at first booking",
+    "state": "in_progress"
+   },
+   {
+    "number": 466,
+    "title": "Let clients choose a playlist for the class",
+    "state": "open"
+   },
+   {
+    "number": 468,
+    "title": "Show remaining class credits on the home screen",
+    "state": "open"
+   }
+  ],
+  "moveAlong": {
+   "number": 468,
+   "title": "Show remaining class credits on the home screen",
+   "state": "open"
+  },
+  "closeDone": {
+   "number": 462,
+   "title": "Add a waiver checkbox at first booking"
+  },
+  "closeWontDo": {
+   "number": 466,
+   "title": "Let clients choose a playlist for the class"
+  }
+ },
+ "search": {
+  "word": "Mindbody",
+  "wordMatch": {
+   "number": 460,
+   "title": "Mindbody import drops clients' remaining class credits"
+  },
+  "byNumber": {
+   "number": 452,
+   "title": "Let members freeze their membership from the app"
+  }
+ }
+}

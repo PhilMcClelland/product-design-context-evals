@@ -71,7 +71,7 @@ try {
     const page = await ctx.newPage()
     page.setDefaultTimeout(8000)
     page.__dialogs = []; page.__dialogMode = 'accept'
-    page.on('dialog', async (d) => { page.__dialogs.push(d.message()); await (page.__dialogMode === 'dismiss' ? d.dismiss() : d.accept()).catch(() => {}) })
+    page.on('dialog', async (d) => { page.__dialogs.push(d.message()); await (page.__dialogMode === 'dismiss' ? d.dismiss() : d.type() === 'prompt' && page.__promptText ? d.accept(page.__promptText) : d.accept()).catch(() => {}) })
     const errors = []
     page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`) })
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`))

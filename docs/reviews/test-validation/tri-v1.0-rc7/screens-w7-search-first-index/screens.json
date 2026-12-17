@@ -1,0 +1,116 @@
+{
+ "states": {
+  "01-triage-pile": {
+   "reached": true,
+   "via": "button \"Triage 7\"",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-triage-deciding": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 1,
+    "rules": [
+     "page-has-heading-one"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "03-triage-after": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 1,
+    "rules": [
+     "page-has-heading-one"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "04-duplicate-before": {
+   "reached": true,
+   "via": "typed 456 into \"Original issue number\"",
+   "dialogs": [],
+   "axe": {
+    "moderate": 1,
+    "rules": [
+     "page-has-heading-one"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "05-mine": {
+   "reached": true,
+   "via": "button \"Assigned to me 9\"",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "06-issue-detail": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 1,
+    "rules": [
+     "page-has-heading-one"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "07-wont-do-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 1,
+    "rules": [
+     "page-has-heading-one"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "08-monday-review": {
+   "reached": true,
+   "via": "button \"Monday review\"",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "09-support-search": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-support-reopen": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 1,
+    "rules": [
+     "page-has-heading-one"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  }
+ }
+}

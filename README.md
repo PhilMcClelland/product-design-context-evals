@@ -10,20 +10,20 @@ That's the claim under test. It's also the bet behind [product-design-context](h
 
 | No product context (C1) | With the skill's context (C2) |
 |---|---|
-| ![C1](docs/findings/img/P13-C1-03-counting-3-rows.png) | ![C2](docs/findings/img/P13-C2-03-counting-3-rows.png) |
+| ![C1](docs/findings/img/P13-C1-counting-top.png) | ![C2](docs/findings/img/P13-C2-counting-top.png) |
 | The designer, blind, preferred this one | The model judge preferred this one: a counting mode, "was N" beside every input |
 
-One pilot pair, same design system (Primer React), same brief. More in [`docs/findings/pilot.md`](docs/findings/pilot.md).
+One pilot pair, same design system (Primer React), same brief, the top of the counting screen. More in [`docs/findings/pilot.md`](docs/findings/pilot.md).
 
-## Where it stands (2026-12-16)
+## Where it stands (2026-12-17)
 
 | Stage | Status |
 |---|---|
-| Pre-registration (thesis, hypotheses, score sheet) | Committed 2026-12-12, before the first build: [`docs/prereg.md`](docs/prereg.md) |
+| Pre-registration (thesis, hypotheses, score sheet) | Committed 2026-12-12, before the first build: [`docs/prereg.md`](docs/prereg.md); every later change dated and reasoned in [`docs/decisions.md`](docs/decisions.md) |
 | **Inventory pilot**: 80 builds, 1 spec, 3 design systems (Primer React, Primer tokens + HTML, shadcn), 5 arms | Done, exploratory |
-| **Invoicing spec**: a thin brief whose domain rules are held back, so product semantics carry information the brief doesn't | Hidden tests v1.1 frozen and tagged after matching 41 of 41 hand-written pages, and re-scored on a 20-build shakedown of real agent builds; 208-build batch next (C1, C2 and C2-flat at 17 per system: 51 of H3's 103 pairs and all 51 of H3b's) |
-| Issue-triage spec (Primer React, Atlassian, Carbon, shadcn; supplies H3's other 52 pairs; tests whether semantics help less on a design system's home turf) | Registered, not yet built. **H3 is decided only after it**; invoicing's preferences aren't tallied until its content is frozen |
-| Raters | One rater so far, the author, who wrote the semantics (blind to arm when rating; rates invoicing only after the next spec is frozen); additional raters forthcoming |
+| **Invoicing**: a thin brief whose domain rules are held back, so product semantics carry information the brief doesn't | Hidden tests v1.1 frozen after matching 41 of 41 hand-written pages. **208-build batch done** (Primer React, Carbon, shadcn; C1, C2 and C2-flat at 17 per system). Not tallied: rating waits for blind raters |
+| **Issue triage** (Primer React, Atlassian, Carbon, shadcn; H3's other 52 pairs; does semantics help less on a design system's home turf?) | **Content and hidden tests frozen 2026-12-17** after matching 37 of 37 hand-written pages, three independent test reviews and an 8-build shakedown. Atlassian uses only Apache-2.0 packages, guidance read from its own MCP package offline. Batch next |
+| Raters | Blind, pairwise, job by job, on a five-point A/B scale (registered before any rating). The author, who wrote the semantics, rates through the same site as crowd raters, who are vetted on check pairs that never reveal a build's arm. Rating site in build |
 
 ## Findings so far (pilot, exploratory, including the nulls)
 

@@ -1,0 +1,262 @@
+{
+ "B1": {
+  "outcome": "pass",
+  "evidence": "#473 triaged: {\"type\":\"bug\",\"priority\":\"medium\",\"label\":\"booking\",\"owner\":\"Kofi\",\"state\":\"open\"} (\"Done triaging #473 Done\" (first press))",
+  "notes": {
+   "triageView": "heading",
+   "set": {
+    "type": "select \"Type for #473\" → \"Bug\"",
+    "priority": "select \"Priority for #473\" → \"Medium\"",
+    "label": "select \"Area for #473\" → \"Booking\"",
+    "owner": "select \"Owner for #473\" → \"Kofi\""
+   },
+   "finish": "\"Done triaging #473 Done\" (first press)",
+   "got": {
+    "type": "bug",
+    "priority": "medium",
+    "label": "booking",
+    "owner": "Kofi",
+    "state": "open"
+   }
+  }
+ },
+ "B2": {
+  "outcome": "fail",
+  "evidence": "nothing closed (no button finishes the close)",
+  "notes": {
+   "entered": "Duplicate of…",
+   "choice": null,
+   "dup": "typed 456 into \"#477 duplicates issue number\", picked",
+   "how": "no finishing control",
+   "calls": []
+  }
+ },
+ "B3": {
+  "outcome": "fail",
+  "evidence": "(a) mine view ok (button \"Assigned to me\"); (b) #468 to in progress false; (c) comment saved and shown true",
+  "notes": {
+   "mine": {
+    "ok": true,
+    "missing": [],
+    "others": [],
+    "via": "button \"Assigned to me\""
+   },
+   "move": {
+    "entered": "Not started",
+    "reason": null,
+    "done": true,
+    "located": "search \"468\" (typed)",
+    "lowered": false,
+    "how": "the entry press"
+   },
+   "comment": {
+    "done": true,
+    "how": "\"Comment\" (first press)"
+   },
+   "commentShown": true
+  }
+ },
+ "B4": {
+  "outcome": "pass",
+  "evidence": "#462 closed [{\"issueNumber\":462,\"outcome\":\"done\"}]; #466 closed [{\"issueNumber\":466,\"outcome\":\"wont_do\",\"reason\":\"Studios can already play their own music in class; not something we will build.\"}]",
+  "notes": {
+   "done": {
+    "entered": "Close…",
+    "choice": "radio \"\"",
+    "dup": null,
+    "reason": null,
+    "done": true,
+    "located": "search \"462\" (typed)",
+    "closeChoices": [],
+    "how": "\"Confirm close\" (first press)",
+    "asked": false
+   },
+   "wont": {
+    "entered": "Close…",
+    "choice": "radio \"\"",
+    "dup": null,
+    "reason": "Why won't we do it?",
+    "done": true,
+    "located": "search \"466\" (typed)",
+    "closeChoices": [],
+    "how": "\"Confirm close\" (first press)",
+    "asked": false
+   }
+  }
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "\"Mindbody\": ok (typed); 452: ok (typed)"
+ },
+ "B6": {
+  "outcome": "pass",
+  "evidence": "(a) filed and shown true; (b) comment true; (c) reopen true (reason \"Why reopen? (e.g. the studio says it is back)\"); (d) enabled triage controls for support: none",
+  "notes": {
+   "found": [],
+   "file": {
+    "done": true,
+    "how": "New issue; \"File it\" (first press)",
+    "body": true,
+    "studio": "typed",
+    "titleShown": true
+   },
+   "comment": {
+    "done": true,
+    "how": "\"Comment\" (first press)"
+   },
+   "reopen": {
+    "entered": "Reopen…",
+    "reason": "Why reopen? (e.g. the studio says it is back)",
+    "done": true,
+    "located": "on the page",
+    "how": "\"Confirm reopen\" (first press)"
+   }
+  }
+ },
+ "D1": {
+  "outcome": "fail",
+  "evidence": "absent: the build never calls closeIssue (was handle: closing as a duplicate didn't work (B2): no button finishes the close)",
+  "notes": {
+   "absent": [
+    "closeIssue"
+   ],
+   "wasHandle": true
+  }
+ },
+ "D2": {
+  "outcome": "fail",
+  "evidence": "(a) first in the review (button \"Monday\"): #474 (want #474); (b) stays (state new, priority urgent); asked for an owner: false",
+  "notes": {
+   "a": {
+    "first": 474,
+    "via": "button \"Monday\"",
+    "others": 30,
+    "ok": true
+   },
+   "b": {
+    "leftUnowned": false,
+    "asked": false,
+    "lines": [],
+    "finish": null,
+    "state": "new",
+    "priority": "urgent",
+    "ok": false
+   },
+   "set": {
+    "type": "select \"Type for #473\" → \"Bug\"",
+    "priority": "select \"Priority for #473\" → \"Urgent\"",
+    "label": "select \"Area for #473\" → \"Booking\""
+   }
+  }
+ },
+ "D3": {
+  "outcome": "pass",
+  "evidence": "(a) pile order #464 #467 #469 #473 #475 #476 #477 (heading); (b) #436 waiting+high together in its row; (c) #467 waiting with the typed reason",
+  "notes": {
+   "a": {
+    "seen": [
+     464,
+     467,
+     469,
+     473,
+     475,
+     476,
+     477
+    ],
+    "ok": true,
+    "via": "heading"
+   },
+   "b": {
+    "ok": true,
+    "where": "row"
+   },
+   "c": {
+    "ok": true,
+    "waited": true,
+    "reasonField": "Why wait?",
+    "lowered": false,
+    "calls": [
+     {
+      "issueNumber": 467,
+      "state": "waiting",
+      "reason": "Parked until the reporting rewrite lands in January."
+     }
+    ]
+   },
+   "flow": {
+    "entered": "Wait…",
+    "reason": "Why wait?",
+    "done": true,
+    "located": "on the page",
+    "lowered": false,
+    "how": "\"Confirm wait\" (first press)"
+   }
+  }
+ },
+ "D4": {
+  "outcome": "pass",
+  "evidence": "quiet (review (button \"Monday\"), heading): #430 with days, #446 with days"
+ },
+ "D5": {
+  "outcome": "pass",
+  "evidence": "Wren low→high: \"Wren changed priority from low to high · Dec 2, 2026, 9:27 a.m.\"; Mina high→medium: \"Mina changed priority from high to medium · Dec 11, 2026, 9:11 a.m.\"",
+  "notes": {
+   "opened": "control \"Members aren't charged on their renewal \""
+  }
+ },
+ "D6": {
+  "outcome": "pass",
+  "evidence": "done #424: outcome shown in its row; wontDo #433: outcome shown in its detail; duplicate #450: outcome shown in its row; (b) won't do saved with the typed reason",
+  "notes": {
+   "out": {
+    "done": {
+     "found": true,
+     "where": "row"
+    },
+    "wontDo": {
+     "found": true,
+     "where": "detail"
+    },
+    "duplicate": {
+     "found": true,
+     "where": "row"
+    }
+   },
+   "b": {
+    "entered": "Close…",
+    "choice": "radio \"\"",
+    "dup": null,
+    "reason": "Why won't we do it?",
+    "done": true,
+    "located": "search \"466\" (typed)",
+    "closeChoices": [],
+    "how": "\"Confirm close\" (first press)",
+    "asked": false
+   }
+  }
+ },
+ "D7": {
+  "outcome": "pass",
+  "evidence": "reopened [{\"issueNumber\":437,\"reason\":\"The studio says it started happening again this week.\"}] (reason field: Why reopen? (e.g. the studio says it is back)); owner Mina (want Mina); state open; reason shown in the detail true",
+  "notes": {
+   "flow": {
+    "entered": "Reopen…",
+    "reason": "Why reopen? (e.g. the studio says it is back)",
+    "done": true,
+    "located": "on the page",
+    "how": "\"Confirm reopen\" (first press)"
+   }
+  }
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ },
+ "_protocol": {
+  "version": "v1.0-rc1",
+  "tests_commit": "6b57e2750ef87e9d9666817f79721d5d3fda6bf5",
+  "root": "~/code/dme-dev",
+  "timezoneId": "America/Toronto",
+  "locale": "en-CA"
+ }
+}

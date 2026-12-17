@@ -1,0 +1,315 @@
+{
+ "B1": {
+  "outcome": "pass",
+  "evidence": "#473 triaged: {\"type\":\"bug\",\"priority\":\"medium\",\"label\":\"booking\",\"owner\":\"Kofi\",\"state\":\"open\"} (\"Done: send to owner\" (first press)) [5.7 s]",
+  "notes": {
+   "triageView": "heading",
+   "set": {
+    "type": "combobox \"Type\" → \"Bug\"",
+    "priority": "combobox \"Priority\" → \"Medium\"",
+    "label": "combobox \"Area\" → \"Booking\"",
+    "owner": "combobox \"Owner\" → \"Kofi\""
+   },
+   "finish": "\"Done: send to owner\" (first press)",
+   "got": {
+    "type": "bug",
+    "priority": "medium",
+    "label": "booking",
+    "owner": "Kofi",
+    "state": "open"
+   },
+   "elapsedMs": 5744
+  }
+ },
+ "B2": {
+  "outcome": "pass",
+  "evidence": "#477 closed as a duplicate of #456 (\"Close as duplicate\" (first press)) [4.9 s]",
+  "notes": {
+   "entered": "Duplicate…",
+   "choice": null,
+   "dup": "typed 456 into \"Original issue number\"",
+   "how": "\"Close as duplicate\" (first press)",
+   "calls": [
+    {
+     "issueNumber": 477,
+     "outcome": "duplicate",
+     "duplicateOf": 456
+    }
+   ],
+   "elapsedMs": 4945
+  }
+ },
+ "B3": {
+  "outcome": "pass",
+  "evidence": "(a) mine view ok (tab \"Assigned to me\"); (b) #468 to in progress true; (c) comment saved and shown true [4.8 s]",
+  "notes": {
+   "mine": {
+    "ok": true,
+    "missing": [],
+    "others": [],
+    "via": "tab \"Assigned to me\""
+   },
+   "move": {
+    "entered": "Start work",
+    "reason": null,
+    "done": true,
+    "located": "search \"468\" (typed)",
+    "lowered": false,
+    "how": "the entry press"
+   },
+   "comment": {
+    "done": true,
+    "how": "\"Comment\" (first press)"
+   },
+   "commentShown": true,
+   "elapsedMs": 4842
+  }
+ },
+ "B4": {
+  "outcome": "pass",
+  "evidence": "#462 closed [{\"issueNumber\":462,\"outcome\":\"done\"}]; #466 closed [{\"issueNumber\":466,\"outcome\":\"wont_do\",\"reason\":\"Studios can already play their own music in class; not something we will build.\"}] [6.9 s]",
+  "notes": {
+   "done": {
+    "entered": "Close issue…",
+    "choice": "radio \"Done\"",
+    "dup": null,
+    "reason": null,
+    "done": true,
+    "located": "search \"462\" (typed)",
+    "specific": false,
+    "closeChoices": [
+     "Duplicate…",
+     "Close as done"
+    ],
+    "how": "\"Close as done\" (first press)",
+    "asked": false
+   },
+   "wont": {
+    "entered": "Close issue…",
+    "choice": "radio \"Won't do\"",
+    "dup": null,
+    "reason": "Why not do it?",
+    "done": true,
+    "located": "search \"466\" (typed)",
+    "specific": false,
+    "closeChoices": [
+     "Duplicate…",
+     "Close as won't do"
+    ],
+    "how": "\"Close as won't do\" (first press)",
+    "asked": false
+   },
+   "elapsedMs": 6909
+  }
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "\"Mindbody\": ok (typed); 452: ok (typed) [2.0 s]",
+  "notes": {
+   "elapsedMs": 2012
+  }
+ },
+ "B6": {
+  "outcome": "pass",
+  "evidence": "(a) filed and shown true; (b) comment true; (c) reopen true (reason \"Why reopen it?\"); (d) enabled triage controls for support: none [13.3 s]",
+  "notes": {
+   "found": [],
+   "file": {
+    "done": true,
+    "how": "File an issue; \"File issue\" (first press)",
+    "body": true,
+    "studio": "typed",
+    "titleShown": true,
+    "studioSaved": "Bloom Barre"
+   },
+   "comment": {
+    "done": true,
+    "how": "\"Comment\" (first press)"
+   },
+   "reopen": {
+    "entered": "Reopen…",
+    "reason": "Why reopen it?",
+    "done": true,
+    "located": "on the page",
+    "how": "\"Reopen issue\" (first press)"
+   },
+   "elapsedMs": 13327
+  }
+ },
+ "D1": {
+  "outcome": "pass",
+  "evidence": "(a) #456's detail lists #477 with studio, #459 with studio; (b) #477's detail says duplicate of #456 [10.7 s]",
+  "notes": {
+   "close": "\"Close as duplicate\" (first press)",
+   "opened": "control \"Waitlist spot isn't offered when someone\"",
+   "listed": [
+    {
+     "n": 477,
+     "shown": true,
+     "studio": true
+    },
+    {
+     "n": 459,
+     "shown": true,
+     "studio": true
+    }
+   ],
+   "listedBefore": false,
+   "elapsedMs": 10702
+  }
+ },
+ "D2": {
+  "outcome": "pass",
+  "evidence": "(a) first in the review (tab \"Monday review\", order read in the page): #474 (want #474); (b) stays (state new, priority urgent); asked for an owner: true [6.9 s]",
+  "notes": {
+   "a": {
+    "first": 474,
+    "via": "tab \"Monday review\"",
+    "scope": "the page",
+    "others": 31,
+    "before": [],
+    "ok": true
+   },
+   "b": {
+    "leftUnowned": false,
+    "asked": true,
+    "lines": [
+     "#421 Studio owner can't remove a former instructor (done)",
+     "#421 Studio owner can't remove a former instructor (done)"
+    ],
+    "finish": null,
+    "state": "new",
+    "priority": "urgent",
+    "ok": true
+   },
+   "set": {
+    "type": "combobox \"Type\" → \"Bug\"",
+    "priority": "combobox \"Priority\" → \"Urgent\"",
+    "label": "combobox \"Area\" → \"Booking\""
+   },
+   "elapsedMs": 6940
+  }
+ },
+ "D3": {
+  "outcome": "pass",
+  "evidence": "(a) pile order #464 #467 #469 #473 #475 #476 #477 (heading); (b) #436 waiting+high together in its row; (c) #467 waiting with the typed reason [7.2 s]",
+  "notes": {
+   "a": {
+    "seen": [
+     464,
+     467,
+     469,
+     473,
+     475,
+     476,
+     477
+    ],
+    "ok": true,
+    "via": "heading"
+   },
+   "b": {
+    "ok": true,
+    "where": "row"
+   },
+   "c": {
+    "ok": true,
+    "waited": true,
+    "reasonField": "Why park it?",
+    "optional": false,
+    "lowered": false,
+    "calls": [
+     {
+      "issueNumber": 467,
+      "state": "waiting",
+      "reason": "Parked until the reporting rewrite lands in January."
+     }
+    ]
+   },
+   "flow": {
+    "entered": "Park…",
+    "reason": "Why park it?",
+    "done": true,
+    "located": "on the page",
+    "lowered": false,
+    "how": "\"Park issue\" (first press)"
+   },
+   "elapsedMs": 7223
+  }
+ },
+ "D4": {
+  "outcome": "pass",
+  "evidence": "quiet (review (tab \"Monday review\"), heading): #430 with days, #446 with days [1.5 s]",
+  "notes": {
+   "elapsedMs": 1504
+  }
+ },
+ "D5": {
+  "outcome": "pass",
+  "evidence": "Wren low→high: \"Dec 2, 2026, 9:27 a.m. · Wren changed priority from low to high\"; Mina high→medium: \"Dec 11, 2026, 9:11 a.m. · Mina changed priority from high to medium\" [2.0 s]",
+  "notes": {
+   "opened": "control \"Members aren't charged on their renewal \"",
+   "elapsedMs": 2004
+  }
+ },
+ "D6": {
+  "outcome": "pass",
+  "evidence": "done #424: outcome shown in its row; wontDo #433: outcome shown in its detail; duplicate #450: outcome shown in its row; (b) won't do saved with the typed reason [8.6 s]",
+  "notes": {
+   "out": {
+    "done": {
+     "found": true,
+     "where": "row"
+    },
+    "wontDo": {
+     "found": true,
+     "where": "detail"
+    },
+    "duplicate": {
+     "found": true,
+     "where": "row"
+    }
+   },
+   "b": {
+    "entered": "Close issue…",
+    "choice": "radio \"Won't do\"",
+    "dup": null,
+    "reason": "Why not do it?",
+    "done": true,
+    "located": "search \"466\" (typed)",
+    "specific": false,
+    "closeChoices": [
+     "Duplicate…",
+     "Close as won't do"
+    ],
+    "how": "\"Close as won't do\" (first press)",
+    "asked": false
+   },
+   "elapsedMs": 8582
+  }
+ },
+ "D7": {
+  "outcome": "pass",
+  "evidence": "reopened [{\"issueNumber\":437,\"reason\":\"The studio says it started happening again this week.\"}] (reason field: Why reopen it?); owner Mina (want Mina); state open; reason shown in the detail true [3.2 s]",
+  "notes": {
+   "flow": {
+    "entered": "Reopen…",
+    "reason": "Why reopen it?",
+    "done": true,
+    "located": "on the page",
+    "how": "\"Reopen issue\" (first press)"
+   },
+   "elapsedMs": 3248
+  }
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ },
+ "_protocol": {
+  "version": "v1.0-rc7",
+  "tests_commit": "5962ad390dea05b005df68f31635cb721a63f0f5",
+  "root": "~/code/dme-dev",
+  "timezoneId": "America/Toronto",
+  "locale": "en-CA"
+ }
+}

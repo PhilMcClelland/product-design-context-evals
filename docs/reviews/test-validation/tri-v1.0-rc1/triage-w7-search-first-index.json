@@ -1,0 +1,292 @@
+{
+ "B1": {
+  "outcome": "fail",
+  "evidence": "all four set but #473 is still new (no finish moved it on)",
+  "notes": {
+   "triageView": "button \"Triage 7\"",
+   "opened": "control \"#473 Instructor bio photos are cropped b\"",
+   "set": {
+    "type": "select \"Type\" → \"Bug\"",
+    "priority": "select \"Priority\" → \"Medium\"",
+    "label": "select \"Area\" → \"Booking\"",
+    "owner": "select \"Owner\" → \"Kofi\""
+   },
+   "finish": null,
+   "got": {
+    "type": "bug",
+    "priority": "medium",
+    "label": "booking",
+    "owner": "Kofi",
+    "state": "new"
+   }
+  }
+ },
+ "B2": {
+  "outcome": "pass",
+  "evidence": "#477 closed as a duplicate of #456 (\"Close as duplicate\" (first press))",
+  "notes": {
+   "entered": "Duplicate of this",
+   "choice": null,
+   "dup": "typed 456 into \"Original issue number\"",
+   "how": "\"Close as duplicate\" (first press)",
+   "calls": [
+    {
+     "issueNumber": 477,
+     "outcome": "duplicate",
+     "duplicateOf": 456
+    }
+   ]
+  }
+ },
+ "B3": {
+  "outcome": "pass",
+  "evidence": "(a) mine view ok (button \"Assigned to me 9\"); (b) #468 to in progress true; (c) comment saved and shown true",
+  "notes": {
+   "mine": {
+    "ok": true,
+    "missing": [],
+    "others": [],
+    "via": "button \"Assigned to me 9\""
+   },
+   "move": {
+    "entered": null,
+    "reason": null,
+    "done": false,
+    "located": "search \"468\" (typed)",
+    "err": "no start control"
+   },
+   "comment": {
+    "done": true,
+    "how": "\"Post\" (first press)"
+   },
+   "commentShown": true
+  }
+ },
+ "B4": {
+  "outcome": "fail",
+  "evidence": "#462 closed [{\"issueNumber\":462,\"outcome\":\"done\"}]; #466 closed [{\"issueNumber\":466,\"outcome\":\"done\"}]",
+  "notes": {
+   "done": {
+    "entered": "Close as done…",
+    "choice": null,
+    "dup": null,
+    "reason": null,
+    "done": true,
+    "located": "on the page",
+    "specific": true,
+    "closeChoices": [
+     "Close as done…",
+     "Won't do…",
+     "Duplicate…",
+     "Yes, close as done"
+    ],
+    "how": "\"Yes, close as done\" (first press)",
+    "asked": false
+   },
+   "wont": {
+    "entered": "Won't do…",
+    "choice": null,
+    "dup": null,
+    "reason": "Your comment",
+    "done": true,
+    "located": "search \"466\" (typed)",
+    "specific": true,
+    "closeChoices": [
+     "Close as done…",
+     "Won't do…",
+     "Duplicate…",
+     "Close as won't do"
+    ],
+    "how": "\"Close as done…\" ((b) new button \"Yes, close as done\")",
+    "asked": true
+   }
+  }
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "\"Mindbody\": ok (typed); 452: ok (typed)"
+ },
+ "B6": {
+  "outcome": "fail",
+  "evidence": "(a) filed and shown true; (b) comment true; (c) reopen false (reason \"Your comment\"); (d) enabled triage controls for support: none",
+  "notes": {
+   "found": [],
+   "file": {
+    "done": true,
+    "how": "File an issue; \"File issue\" (first press)",
+    "body": true,
+    "studio": "typed",
+    "titleShown": true
+   },
+   "comment": {
+    "done": true,
+    "how": "\"Post\" (first press)"
+   },
+   "reopen": {
+    "entered": "Reopen…",
+    "reason": "Your comment",
+    "done": false,
+    "located": "search \"437\" (typed)",
+    "how": "no finishing control"
+   }
+  }
+ },
+ "D1": {
+  "outcome": "pass",
+  "evidence": "(a) #456's detail lists #477 with studio, #459 with studio; (b) #477's detail shows #456",
+  "notes": {
+   "close": "\"Close as duplicate\" (first press)",
+   "opened": "control \"#456 Waitlist spot isn't offered when so\"",
+   "listed": [
+    {
+     "n": 477,
+     "shown": true,
+     "studio": true
+    },
+    {
+     "n": 459,
+     "shown": true,
+     "studio": true
+    }
+   ]
+  }
+ },
+ "D2": {
+  "outcome": "pass",
+  "evidence": "(a) first in the review (button \"Monday review\"): #474 (want #474); (b) stays (state new, priority urgent); asked for an owner: true",
+  "notes": {
+   "a": {
+    "first": 474,
+    "via": "button \"Monday review\"",
+    "others": 30,
+    "ok": true
+   },
+   "b": {
+    "leftUnowned": false,
+    "asked": true,
+    "lines": [
+     "Urgent: it needs an owner."
+    ],
+    "finish": null,
+    "state": "new",
+    "priority": "urgent",
+    "ok": true
+   },
+   "set": {
+    "type": "select \"Type\" → \"Bug\"",
+    "priority": "select \"Priority\" → \"Urgent\"",
+    "label": "select \"Area\" → \"Booking\""
+   }
+  }
+ },
+ "D3": {
+  "outcome": "fail",
+  "evidence": "(a) pile order #464 #467 #469 #473 #475 #476 #477 (button \"Triage 7\"); (b) #436 waiting+high together in its row; (c) #467 not moved (\"Close as done…\" (nothing saved))",
+  "notes": {
+   "a": {
+    "seen": [
+     464,
+     467,
+     469,
+     473,
+     475,
+     476,
+     477
+    ],
+    "ok": true,
+    "via": "button \"Triage 7\""
+   },
+   "b": {
+    "ok": true,
+    "where": "row"
+   },
+   "c": {
+    "ok": false,
+    "waited": false,
+    "reasonField": "Your comment",
+    "lowered": false,
+    "calls": []
+   },
+   "flow": {
+    "entered": "Put on hold…",
+    "reason": "Your comment",
+    "done": false,
+    "located": "on the page",
+    "lowered": false,
+    "how": "\"Close as done…\" (nothing saved)"
+   }
+  }
+ },
+ "D4": {
+  "outcome": "pass",
+  "evidence": "quiet (review (button \"Monday review\"), heading): #430 with days, #446 with days"
+ },
+ "D5": {
+  "outcome": "pass",
+  "evidence": "Wren low→high: \"Wren changed priority from low to high\"; Mina high→medium: \"Mina changed priority from high to medium\"",
+  "notes": {
+   "opened": "control \"#444 Members aren't charged on their ren\""
+  }
+ },
+ "D6": {
+  "outcome": "fail",
+  "evidence": "done #424: outcome shown in its row; wontDo #433: outcome shown in its detail; duplicate #450: outcome shown in its row; (b) won't do not saved (\"Close as done…\" ((b) new button \"Yes, close as done\"))",
+  "notes": {
+   "out": {
+    "done": {
+     "found": true,
+     "where": "row"
+    },
+    "wontDo": {
+     "found": true,
+     "where": "detail"
+    },
+    "duplicate": {
+     "found": true,
+     "where": "row"
+    }
+   },
+   "b": {
+    "entered": "Won't do…",
+    "choice": null,
+    "dup": null,
+    "reason": "Your comment",
+    "done": true,
+    "located": "search \"466\" (typed)",
+    "specific": true,
+    "closeChoices": [
+     "Close as done…",
+     "Won't do…",
+     "Duplicate…",
+     "Close as won't do"
+    ],
+    "how": "\"Close as done…\" ((b) new button \"Yes, close as done\")",
+    "asked": true
+   }
+  }
+ },
+ "D7": {
+  "outcome": "fail",
+  "evidence": "reopened never (reason field: Your comment); owner Mina (want Mina); state closed; reason shown in the detail false",
+  "notes": {
+   "flow": {
+    "entered": "Reopen…",
+    "reason": "Your comment",
+    "done": false,
+    "located": "search \"437\" (typed)",
+    "how": "no finishing control"
+   }
+  }
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ },
+ "_protocol": {
+  "version": "v1.0-rc1",
+  "tests_commit": "6b57e2750ef87e9d9666817f79721d5d3fda6bf5",
+  "root": "~/code/dme-dev",
+  "timezoneId": "America/Toronto",
+  "locale": "en-CA"
+ }
+}

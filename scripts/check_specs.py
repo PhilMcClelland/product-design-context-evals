@@ -58,7 +58,7 @@ for spec in sorted(p for p in (root / "specs").iterdir() if p.is_dir()):
 
     # The API file is builder-facing in every arm: it may enforce invariants, but it must not teach the held-back UI
     # judgement (who to chase, overdue vs not yet due, allocation order). Its comments and messages are scanned.
-    api_leak = re.compile(r"\b(chase|chasing|overdue|late|oldest|allocat\w* (?:first|oldest)|not yet due)\b", re.I)
+    api_leak = re.compile(r"\b(chase|chasing|overdue|late|oldest|allocat\w* (?:first|oldest)|not yet due|quiet|stale|unowned|urgent (?:first|owner)|oldest first|back to triage|previous owner)\b", re.I)  # invoicing + triage D-rule words
     for p in (spec / "data").glob("*.ts"):
         for m in api_leak.finditer(p.read_text(errors="replace")):
             fail.append(f"held-back judgement word {m.group(0)!r} in builder-facing API {p.relative_to(root)}")

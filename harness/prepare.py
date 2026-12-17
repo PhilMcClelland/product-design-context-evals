@@ -20,6 +20,7 @@ CONDITIONS = {"C0", "C1", "C1-api", "C2", "C2-flat", "C2-struct", "C3", "C4"}
 # C1-api (2026-12-15, Phil: layers present or absent by design): C1 minus the system's published usage guidance, i.e.
 # only what the package ships to agents. An ablation, offered only where a spec gives C1 the guidance.
 GUIDANCE_POINTER = {
+    "atlassian": "\n## Usage guidance\n\nBefore choosing components or a layout pattern, read `docs/atlassian-guidelines/index.md`: Atlassian's published guidance on when to use each component and how its foundations (writing, messages, colour, spacing, typography, tokens) work. Read only the pages your task needs.\n",
     "carbon": "\n## Usage guidance\n\nBefore choosing components or a layout pattern, read `docs/carbon-guidelines/index.md`: Carbon's published guidance on when to use each component and how its UI patterns work. Read only the pages your task needs.\n",
     "primer-react": "\n## Usage guidance\n\nBefore choosing components or a layout pattern, read `docs/primer-guidelines/index.md`: Primer's published guidance on when to use each component and how its UI patterns work. Read only the pages your task needs.\n",
     "primer-tokens-html": "\n## Usage guidance\n\nBefore choosing elements or a layout pattern, read `docs/primer-guidelines/index.md`: Primer's published guidance on when to use each component and how its UI patterns work. It describes Primer's components; with plain HTML, apply it to the equivalent elements you build. Read only the pages your task needs.\n",

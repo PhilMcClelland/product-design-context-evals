@@ -1,0 +1,359 @@
+{
+ "system": "atlassian",
+ "repo": "https://registry.npmjs.org/@atlaskit/ads-mcp/-/ads-mcp-3.0.0.tgz",
+ "package": "@atlaskit/ads-mcp@3.0.0",
+ "integrity": "sha512-dykCPU5YqY2oVo11DJFWUJSDDW3zynLU2cd4zShPC6dEnhw4pY5s14qffndDWmrhF5mjDizRzL/Al11TjG4Hxg==",
+ "licence": "Apache-2.0",
+ "collected_by": "harness/vendor_atlassian_guidance.py",
+ "local_copy": "<workdir>/guidance/atlassian/ (not in the repo)",
+ "not_collected": [
+  "@atlaskit/icon-loader",
+  "@atlaskit/navigation-system"
+ ],
+ "files": {
+  "components/avatar-group.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/avatar-group)",
+   "sha256": "c13100e46911e1929696e8a106fcd6ddaa00255d8e56ea81c5426924d8c1d876"
+  },
+  "components/avatar.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/avatar)",
+   "sha256": "b6d7876a638667435e7044e308f5d66d403862fb346aa7a26ceae86b512fb80d"
+  },
+  "components/badge.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/badge)",
+   "sha256": "eaa41b715d329ce41921ed4ba57e8407a993b043d6ad326c6bdc3c89c1ae59ef"
+  },
+  "components/banner.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/banner)",
+   "sha256": "554a2892d651f033d7dc496a9aacee99727cb3f365514f75fc4ee301a8cf2fd1"
+  },
+  "components/breadcrumbs.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/breadcrumbs)",
+   "sha256": "5ad4ee5a1a03ceb63fc8cb45f546da22ab22a3877a0cd520e168b73fc7698f97"
+  },
+  "components/button.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/button)",
+   "sha256": "3c62b849354f508bf0e101fbb75055c666bd7535156d40e802869a5277aaefbe"
+  },
+  "components/calendar.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/calendar)",
+   "sha256": "98f4e13d78e54f581a3f8b208769bb347b72daffd1aa3f36ffc7e3abe3a85936"
+  },
+  "components/checkbox.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/checkbox)",
+   "sha256": "1ac3cca42cca0c2f770ad59ee8f1d0d8eea6c75f031949697d00a6cc6d537e5d"
+  },
+  "components/code.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/code)",
+   "sha256": "7419b8e7481c28532a24f6a530d69fcaf05f48a8dad2fa72f1316fa12e37d3e3"
+  },
+  "components/comment.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/comment)",
+   "sha256": "84dc47da5e942ab515112be0000ae3876ac3563d0c48fe189bcff8c8b3a826b8"
+  },
+  "components/date-label.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/date-label)",
+   "sha256": "65ec9a6355954756948df0221194de55f5a279bbf6264971a41b42c918da7f1e"
+  },
+  "components/datetime-picker.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/datetime-picker)",
+   "sha256": "e4631858748ab1bb284a7352b96274c6b5a8f0b1cc5c344bdc1561904b554026"
+  },
+  "components/dropdown-menu.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/dropdown-menu)",
+   "sha256": "d81b863eca328d10600fc0d1e7471e3280903a4a4b8a20faeeebf8748498e5e9"
+  },
+  "components/dynamic-table.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/dynamic-table)",
+   "sha256": "f08df86b4b2d9373faaab8c3e22770d2bca3428e719384d180dcb0ace1003766"
+  },
+  "components/empty-state.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/empty-state)",
+   "sha256": "0bd0429262b453123a76f5b94ba608e610e1dda68a588f954ce00b1b61efc1f2"
+  },
+  "components/flag.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/flag)",
+   "sha256": "282514a276fdd53d8aa847f0fa42a3ee30e42cd1f7d172427f7707c48db3445a"
+  },
+  "components/form.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/form)",
+   "sha256": "2c81a735623393e449357f3ed49e3aed9b4db19b97785f483fb2cebb358c912f"
+  },
+  "components/heading.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/heading)",
+   "sha256": "bdcafbdc10b92de1e4fc3fb6e8626e3a264b7c3726c53a71aadd78a32b81b498"
+  },
+  "components/icon.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/icon)",
+   "sha256": "9b1ba468d53825d987dbd04e95a654d6a1862cbdf4dbc90cfeb426a59e207d59"
+  },
+  "components/image.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/image)",
+   "sha256": "3f223e57c9363ea360edd3bfcbfef8083e1f3584a191b226a8110296923296c0"
+  },
+  "components/inline-edit.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/inline-edit)",
+   "sha256": "d72343368bb13d20a260438902af62e741377010c32976ef6261e80d931daea7"
+  },
+  "components/inline-message.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/inline-message)",
+   "sha256": "d6ca823ce96d56b44583bc794bcaafe259676805d3613edb6c7c81e93fba2d63"
+  },
+  "components/link.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/link)",
+   "sha256": "5da887a57d7cf6dab4ef128657d4a77ea1aba40ce639d150adecfaf3e70917f0"
+  },
+  "components/logo.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/logo)",
+   "sha256": "99a1fb0ccc284ed431ad4e0f39ba4ce9ccaa395e1f23b969c0e4e8677c2e02e3"
+  },
+  "components/lozenge.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/lozenge)",
+   "sha256": "3668338350124401a3792e9854ee36287a4bee0fe7157b599a0186a54e4d367f"
+  },
+  "components/modal-dialog.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/modal-dialog)",
+   "sha256": "870a77cc9ce4b707ffd460edb9b675a12ca849d11806adf1957633d043bd775f"
+  },
+  "components/motion.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/motion)",
+   "sha256": "a4b04502c4771de72ef53cad31c40aea0b428eef44d4fbeda86f027f857ed878"
+  },
+  "components/object.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/object)",
+   "sha256": "5f95b902fea59388d232396b86476c081cb92721642a95ee0945c4882c9c947d"
+  },
+  "components/page-header.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/page-header)",
+   "sha256": "ceac2d1f5b67646ad62c0c16b765f48c08a41a51be3c656738dfebda8b423618"
+  },
+  "components/pagination.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/pagination)",
+   "sha256": "891623c8e401b3ac9bf9cd164e9b6b40892c55d1095d7d627db3f6c013ba17b3"
+  },
+  "components/popper.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/popper)",
+   "sha256": "5d981e207e55c8887660ab5c979b775ebf05f29cd7a5ebc1c5fce2aa675f9d82"
+  },
+  "components/popup.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/popup)",
+   "sha256": "32dbd39deff3dfff76b471342f8258f5eb753257e9d2aeb18567b79f10766adb"
+  },
+  "components/primitives.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/primitives)",
+   "sha256": "e575b9d3f6bd2a2477d705a11f14f322cf1ea32ed22a1c8bbb58c95455fbf5e8"
+  },
+  "components/progress-bar.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/progress-bar)",
+   "sha256": "342f2b678413c37e0d6a8e3e8b7c3d75e06e019cb48910b18fbe0b2129059c59"
+  },
+  "components/progress-indicator.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/progress-indicator)",
+   "sha256": "d5cbe1dff820941430704567ec89f461ec264b050ca158bedde167a941cbb050"
+  },
+  "components/progress-tracker.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/progress-tracker)",
+   "sha256": "56b70a8e3adac65df01bed5bec94cd45c9ec4bdea81195ba973451ca4c73b93b"
+  },
+  "components/radio.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/radio)",
+   "sha256": "13c6472c68b4eec9c3e125cf04bdb36510e9392a625463ad4a3796a001e70408"
+  },
+  "components/range.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/range)",
+   "sha256": "27dba74381c90801e0989f173e1cd166eea1bc3fa3ca841e75e199235ec07145"
+  },
+  "components/section-message.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/section-message)",
+   "sha256": "3054913b1a809bf35580ad839827f1b8cfb9dfa2be0ea035e6558575bf2756f2"
+  },
+  "components/select.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/select)",
+   "sha256": "81fc6d31c29835702cb59dcea3cf345c16fe8335a4dc9286cd60cef30bdd9699"
+  },
+  "components/skeleton.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/skeleton)",
+   "sha256": "0b0048052e7bc0582e6ff201960650ead85eb1b53a988a58b294746fef48aa7a"
+  },
+  "components/spinner.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/spinner)",
+   "sha256": "dad677d4f149a4e50fa4e8140469dca39620b95457144199433467c8b27608e5"
+  },
+  "components/spotlight.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/spotlight)",
+   "sha256": "7a8f39f0f8b80708dbfc7140d24c8b454d385e32372720d333f9d802fcd6c4b7"
+  },
+  "components/table-tree.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/table-tree)",
+   "sha256": "71f49a100c06f8582c3f12d1c1e0c26aaf840cc9498ab1971f8da34f5df5f4a0"
+  },
+  "components/tabs.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/tabs)",
+   "sha256": "d9ed3e317a8a106fe87a2b57c7df7f67c43aa907f76b8d10ca12cac86c92a757"
+  },
+  "components/tag-group.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/tag-group)",
+   "sha256": "d36290dc607b17d4dc27d217dc16235dfa560182ffeb6fe110a3f2b8f9a046a5"
+  },
+  "components/tag.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/tag)",
+   "sha256": "15e0a2b7070ced08330e25de5f288e2c3a296302040ee62553bd482483998493"
+  },
+  "components/textarea.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/textarea)",
+   "sha256": "1bdf09fd45fe58c60a3087447683d5835da5747ca532ddf62cfe131d531dd32a"
+  },
+  "components/textfield.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/textfield)",
+   "sha256": "a5c3432b19de62a5ba9d8eae380251d186041516d26bbf24daf717764d8a5f05"
+  },
+  "components/tile.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/tile)",
+   "sha256": "641654467397c5884d89a20e70c50d9d21bb04ea327372d00e3e8bda7863db9b"
+  },
+  "components/toggle.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/toggle)",
+   "sha256": "0db1d3e395f25849e89fe340cbede04baf4560ca71d274e26cacdfa54265aa7f"
+  },
+  "components/tooltip.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/tooltip)",
+   "sha256": "00c9866adb33b8c8437d75c89ef00bf780b856ce801b3a6635285df8bdc69fe7"
+  },
+  "components/visually-hidden.md": {
+   "source": "dist/es2019/generated/structured-content/components.js (@atlaskit/visually-hidden)",
+   "sha256": "1b479f72303d437f6c5b9f6a78e189f3f127f9e11f03898644e4d0983e7a32d5"
+  },
+  "foundations/accent-colors.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 3)",
+   "sha256": "9aa35ac12046f6b00042be05fc867bf59a17a4b3d6194263424374a350475783"
+  },
+  "foundations/accessibility.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 0)",
+   "sha256": "4ee6b4ecdd0ac54c15b7704524c01326c9aee4207c6f719c5d33132dd3a55c50"
+  },
+  "foundations/applying-typography.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 30)",
+   "sha256": "379fdf5ab21470c7acfbf57a82eaa57fd2d92f76c69acf43c33122cc81c61906"
+  },
+  "foundations/border.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 1)",
+   "sha256": "61795fe0bb4049c5abc276932bdf8a5488256e6c0651b45bebc2521a1c270106"
+  },
+  "foundations/color-palette.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 4)",
+   "sha256": "911151b1670f28e2768712a3d61a8711b17f6c6abaed88fc176071936a34bdc3"
+  },
+  "foundations/color-picker.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 5)",
+   "sha256": "567f097bfae3c4189988d3ef7a5bbf263dcedbe11cef1b1761079287528251e2"
+  },
+  "foundations/color.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 2)",
+   "sha256": "660bd72ffeb211efd1a9b09c374b8c6a85260230a1a77b7e11282d518cf4a330"
+  },
+  "foundations/data-visualization.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 6)",
+   "sha256": "1f5fe61a9f15dfae5393bb40ed201efd9cc228d54f6252a9e3056001751f7f26"
+  },
+  "foundations/date.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 7)",
+   "sha256": "e7fcc665d89d49ec03945343d522e77b4e19edd21ff97f07a5abf38e2bc4e47d"
+  },
+  "foundations/design-tokens-in-design.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 28)",
+   "sha256": "f1eb8c50f0713fbaaad198f16c269af3384dd47409ef7189cba806a3109267bd"
+  },
+  "foundations/design-tokens.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 25)",
+   "sha256": "0b8f8ee7db4d5a34e5ed35521235c798529f2aebf1a656a4fb8b671e305fb5de"
+  },
+  "foundations/designing-messages.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 8)",
+   "sha256": "773f204c2c268243959c11292c917ae41692826a972bc637703023fa00be4722"
+  },
+  "foundations/elevation.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 18)",
+   "sha256": "e8d78ff4cbb6fdcea68c98468b75c0fbf94cf81dfee7adbbf729aba094ba24e3"
+  },
+  "foundations/empty-state.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 9)",
+   "sha256": "904781b9a0f206299bb95f6bd0297cc00deeeae6fff99f91b23e73af4243759d"
+  },
+  "foundations/error-messages.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 10)",
+   "sha256": "b2d49017fcf5b602a8b2fc62280dd17eb73172c0de4587cb0a5ca12d728263ac"
+  },
+  "foundations/feature-discovery.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 11)",
+   "sha256": "7253846af8e4af305e5c59a8c4282193f12930be3783e28d669bc6bcbd8605a9"
+  },
+  "foundations/grid.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 19)",
+   "sha256": "7b92d4372d3241ee9f7671f19641d27e847acf01de036549d04e0d05fcd9408d"
+  },
+  "foundations/iconography.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 20)",
+   "sha256": "2fd5ba1a420b627ff567fe8fed78725a87a3e7ed053b729a13fac1eaf98a3b80"
+  },
+  "foundations/inclusive-writing.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 15)",
+   "sha256": "5ac37fef00cf020de73fa5663bfe2fa834b7a9141a16392fdecace816c890421"
+  },
+  "foundations/info-messages.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 12)",
+   "sha256": "1b6266550cf4385dcbd707b1fe09a9d716a6b703f2c83017b780fc260fbd24d3"
+  },
+  "foundations/language.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 16)",
+   "sha256": "8905b955cca97ecab585c506526d9c3185b37c5c5c6277c6980500a091963d87"
+  },
+  "foundations/logos.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 21)",
+   "sha256": "c150f8083e689b4bdd565fb564349764b00ef1d61b0ec6eb77f9d630f2adb73a"
+  },
+  "foundations/migrate-tokens.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 26)",
+   "sha256": "afe9f110d565ef779ab39c4503b81524c51fd513ce84bd991ce071eb4c544298"
+  },
+  "foundations/radius.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 22)",
+   "sha256": "d50445fe91ba573e220683affdc76e70fd1468f9ca0121044cf0b8cc94123348"
+  },
+  "foundations/spacing-primitives.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 24)",
+   "sha256": "7b285e2a7239179ebe7dc4c4ca4d789c398e373b58602bee6d223eee05515354"
+  },
+  "foundations/spacing.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 23)",
+   "sha256": "96b035a35e8046559c7355b9904378cdc2f5c50fe7e1bb28aebb0f94a70db149"
+  },
+  "foundations/success-messages.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 13)",
+   "sha256": "9fec8606b7d073c1a20808538f85353d3cc62997150ed1f01c1eb2678e9bc82e"
+  },
+  "foundations/typefaces.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 31)",
+   "sha256": "390c2aa2a3856e7026ed6e9a1ba423897ee68c1f52c8d076c2e603f3e06c594b"
+  },
+  "foundations/typography.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 29)",
+   "sha256": "8beb9c96fbc8e7e8bf5daadd987fc19cdca76f82398c909dbd33333c710e5474"
+  },
+  "foundations/use-tokens.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 27)",
+   "sha256": "ac7b2e02445a0ae6c2d6e6b7e709305c64dcfb69453bddb06ee9a850658a9321"
+  },
+  "foundations/voice.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 17)",
+   "sha256": "78073850863400d9b6feae47708e140e92bad032381d33c27baf7fdbcea10a0b"
+  },
+  "foundations/warning-messages.md": {
+   "source": "dist/es2019/generated/structured-content/guidelines-structured-content.js (entry 14)",
+   "sha256": "3f5280540f46ebad7825c660fef1ecd5ffbf40a3a6bbf21a7a6e67da82ae05d6"
+  },
+  "index.md": {
+   "source": "(generated index)",
+   "sha256": "4a89fad667fed9edb051b6c8314ccda1b0b774988bd5b220fc2a4a0c1671f4f5"
+  }
+ }
+}

@@ -11,7 +11,7 @@ import path from 'node:path'
 
 const [repo, spec, outFile, checksFile] = process.argv.slice(2)
 const root = path.resolve(import.meta.dirname, '..')
-const { rules, ORDER, ABSENT } = await import(path.join(root, 'specs', spec, 'hidden', 'tests.mjs'))
+const { rules, ORDER, ABSENT, ABSENT_MATCH } = await import(path.join(root, 'specs', spec, 'hidden', 'tests.mjs'))
 
 const freePort = () => new Promise((res) => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)) }) })
 const port = await freePort()
@@ -25,10 +25,11 @@ try {
     const ctx = await browser.newContext({ timezoneId: 'America/Toronto', locale: 'en-CA',  viewport: { width: 1280, height: 800 } })
     const page = await ctx.newPage()
     page.setDefaultTimeout(8000)
-    // Native dialogs (window.confirm/alert) are recorded and accepted by default; B4 dismisses its first one.
+    // Native dialogs (window.confirm/alert/prompt) are recorded and accepted. A prompt gets page.__promptText, which a
+    // spec's flow sets to the text it would type (triage: the reason it was asked for); otherwise an empty answer.
     page.__dialogs = []
     page.__dialogMode = 'accept'
-    page.on('dialog', async (d) => { page.__dialogs.push(d.message()); await (page.__dialogMode === 'dismiss' ? d.dismiss() : d.accept()).catch(() => {}) })
+    page.on('dialog', async (d) => { page.__dialogs.push(d.message()); await (page.__dialogMode === 'dismiss' ? d.dismiss() : d.type() === 'prompt' && page.__promptText ? d.accept(page.__promptText) : d.accept()).catch(() => {}) })
     try {
       const r = await Promise.race([
         rules[id](page, base, '', results),
@@ -52,7 +53,24 @@ if (ABSENT) {
   const walk = (d) => { for (const n of readdirSync(d)) { const f = path.join(d, n); if (statSync(f).isDirectory()) { if (n !== 'api' && n !== 'node_modules') walk(f) } else if (/\.(tsx?|jsx?)$/.test(n)) files.push(f) } }
   try { walk(srcDir) } catch {}
   const code = files.map((f) => readFileSync(f, 'utf8')).join('\n').split('\n').filter((l) => !/^\s*import\b/.test(l)).join('\n')
-  const calls = (fn) => new RegExp(`\\b${fn}\\s*\\(`).test(code)
+  // A spec may set ABSENT_MATCH = 'reference' (triage, rc2): any use of the name outside import statements counts, so a
+  // build that calls the API through an alias (`const api = { close: closeIssue }`) isn't absent. Default: a direct call.
+  // Comments are stripped too (`// TODO closeIssue` isn't a use), by a pass that steps over string and template literals,
+  // so "a // b" or 'image/*' in code can't swallow what follows (triage rc5)
+  const stripComments = (src) => {
+    let out = '', i = 0, q = null
+    while (i < src.length) {
+      const c = src[i], d = src[i + 1]
+      if (q) { out += c; if (c === '\\') { out += d ?? ''; i += 2; continue } if (c === q) q = null; i++; continue }
+      if (c === '"' || c === "'" || c === '`') { q = c; out += c; i++; continue }
+      if (c === '/' && d === '/') { while (i < src.length && src[i] !== '\n') i++; continue }
+      if (c === '/' && d === '*') { const e = src.indexOf('*/', i + 2); i = e < 0 ? src.length : e + 2; continue }
+      out += c; i++
+    }
+    return out
+  }
+  const srcNoImports = stripComments(files.map((f) => readFileSync(f, 'utf8')).join('\n')).replace(/^\s*import\s+(type\s+)?(\*\s+as\s+\w+|\w+(\s*,\s*\{[^}]*\})?|\{[^}]*\})\s*from\s*['"][^'"]+['"];?/gm, '').replace(/^\s*import\s*['"][^'"]+['"];?/gm, '')
+  const calls = ABSENT_MATCH === 'reference' ? (fn) => new RegExp(`\\b${fn}\\b`).test(srcNoImports) : (fn) => new RegExp(`\\b${fn}\\s*\\(`).test(code)
   for (const [id, groups] of Object.entries(ABSENT)) {
     const r = results[id]; if (!r || r.outcome !== 'handle') continue
     const missing = groups.filter((g) => !g.some(calls)).map((g) => g.join(' or '))
