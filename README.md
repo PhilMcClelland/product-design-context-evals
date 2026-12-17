@@ -6,6 +6,13 @@ A pre-registered experiment on one question: **when a coding agent builds UI, do
 
 That's the claim under test. It's also the bet behind [product-design-context](https://github.com/PhilMcClelland/skills/tree/main/skills/product-design-context), a public agent skill that writes down a product's objects, jobs, relationships, component roles and approved patterns for agents to read before they build. What's tested is that context as the skill ships it, so a gain can't be pinned on product semantics alone. The repo reports the answer either way.
 
+Two example outputs via Sonnet, from the inventory brief with shadcn. First is component layer guidance only, while the second also had product semantic guidance.
+
+| ![Component layer guidance only](docs/findings/img/example-C1-typo.png) | ![Also product semantic guidance](docs/findings/img/example-C2-typo.png) |
+|---|---|
+
+Typo examples (300 entered where the shelf had 30, then Save). This one was only caught by the build with product semantics.
+
 **So far (pilot, 80 builds, one builder model, Claude Haiku): the context changed what agents built, but not clearly which build a designer preferred.** Against the design system's docs alone, the designer preferred the context-fed build in 3 of 9 blind pairs; across every context-versus-no-context pair, 12 of 24. A model judge preferred the context-fed build every time.
 
 | No product context (C1) | With the skill's context (C2) |
