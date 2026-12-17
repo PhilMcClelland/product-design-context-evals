@@ -27,7 +27,7 @@ https://samrose.me/blog/ds-harness/ · repo https://github.com/sam-b-rose/design
 ## Aaron Sagray, "A Design Stack That Produces Repeatable Results" (2026-11-10)
 https://sagray.com/articles/a-design-stack-that-produces-repeatable-results. Reposted by Kaelig.
 
-- An essay and checklist, not an experiment. Its thesis, in Sagray's LinkedIn post sharing it: "inconsistent output isn’t a tool problem. It’s a harness problem. … Agents read literally". Kaelig re-shared it ("Aaron is on point"). The article itself says "Inconsistent output is a harness problem."
+- An essay and checklist; it reports no experiment of its own. Its thesis, in Sagray's LinkedIn post sharing it: "inconsistent output isn’t a tool problem. It’s a harness problem. … Agents read literally". Kaelig re-shared it ("Aaron is on point"). The article itself says "Inconsistent output is a harness problem."
 - **Atlassian's login-screen benchmark, as cited.** Sagray drops Atlassian's "context available" column; it's restored here from Atlassian's post.
 
   | Setup | Context available (Atlassian) | Avg tokens | Avg time | Avg turns |
