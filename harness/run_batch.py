@@ -4,7 +4,7 @@
 Usage: python3 -I harness/run_batch.py <batch> <spec> <plan> [--max-minutes N] [--shard k/n]
   --max-minutes: don't START a build after N minutes; stop cleanly so a supervisor's time limit never kills one
   mid-build. Re-running the same command resumes (finished builds are skipped).
-  plan: "inv-shakedown" (20) / "inv-batch" (208) for invoicing; "shakedown" = C0 once + each pilot system × C1, C2, C2-flat, C3, C4 once (16 builds)
+  plan: "inv-shakedown" (20) / "inv-batch" (208) / "inv-shakedown-v2" (29) for invoicing; "shakedown" = C0 once + each pilot system × C1, C2, C2-flat, C3, C4 once (16 builds)
 Writes runs/<batch>/batch.md (purpose, plan, start/end, per-run line) and appends as builds finish.
 A failing build is recorded and the batch continues; nothing is retried here (score-sheet rule 8).
 """
@@ -32,8 +32,18 @@ PLANS = {
                   ([("none", "C0", rep), ("primer-react", "C1-api", rep)] if rep <= 5 else []) +
                   [(s, c, rep) for s in INV_SYSTEMS for c in INV_CONDS if rep <= 5 or c in ("C1", "C2", "C2-flat")]],    # Issue triage shakedown (2026-12-17): the four registered systems x the two registered arms, one build each.
     "tri-shakedown": [(s, c, 1) for s in ["primer-react", "atlassian", "carbon", "shadcn"] for c in ["C1", "C2"]],
+    # 2026-12-18: the reworded brief + the staged pipeline with the API-coverage gate. 3 systems x {C1, C2, C2-flat} x n=3,
+    # ordered by repetition, then one Primer React C3 and C4 so the gate's overlap with the review loop is seen. 29 builds.
+    "inv-shakedown-v2": [(s, c, rep) for rep in range(1, 4) for s in INV_SYSTEMS for c in ["C1", "C2", "C2-flat"]]
+                        + [("primer-react", "C3", 1), ("primer-react", "C4", 1)],
 }
-PURPOSE = {"tri-shakedown": "Protocol development, not evidence. Issue triage, one build per registered cell (8: four systems x C1, C2), "
+PURPOSE = {"inv-shakedown-v2": "Protocol development, not evidence. Invoicing, {Primer React, Carbon, shadcn} x {C1, C2, C2-flat} x n=3 "
+                               "plus Primer React C3 x1 and C4 x1 (29 builds), to test two base-pipeline fixes applied to every arm: "
+                               "the brief's reworded build line ('Build the app ... covers every job above') and the API-coverage gate "
+                               "(harness/checks/api_gate.py; one resume if a job's API function is never referenced), on the staged "
+                               "pipeline (conditions/*.json). Expectations go in the notebook before results are read. Excluded from all "
+                               "hypothesis results.",
+           "tri-shakedown": "Protocol development, not evidence. Issue triage, one build per registered cell (8: four systems x C1, C2), "
                             "on tests v1.0-rc5 (validated 31/31), with the IssueStatus canonical still awaiting approval; to find test and "
                             "harness gaps on real builds before freezing. Excluded from all hypothesis results.",
            "shakedown": "Protocol development, not evidence. One build per cell, to find test gaps on real builds before "

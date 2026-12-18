@@ -3,7 +3,7 @@
 
 Usage: python3 -I harness/export_rating_set.py runs/<batch> --out <dir> --set <set-id>
            [--question "Overall, which build serves Juniper & Rye's team better?"]
-           [--repeats N|all] [--screens <folder>] [--catch W:Y:JOB[,JOB] ...] [--catch-dir <dir>] [--no-catch]
+           [--repeats N|all] [--screens <folder>] [--catch W:Y:JOB[,JOB] ...] [--catch-dir <dir>] [--no-catch] [--no-gate]
 
 Writes <dir>/manifest.json and <dir>/img/<24 hex>.png. The site must never learn run names, conditions, systems or
 which side was the treatment, so this script:
@@ -89,6 +89,9 @@ def parse_args(argv):
         elif k == "--no-catch":
             a["no_catch"] = True
             i += 1
+        elif k == "--no-gate":  # tests and already-rated batches only; never for a set raters will see
+            a["no_gate"] = True
+            i += 1
         elif k.startswith("--"):
             fail(f"unknown option {k}")
         else:
@@ -98,6 +101,47 @@ def parse_args(argv):
         raise SystemExit(__doc__)
     a["batch"] = pos[0]
     return a
+
+
+# Which rule's flow reaches each screen state (the STATES helpers are the rules' own). Used by the coverage gate.
+STATE_RULE = {"invoicing": {"01-compose-empty": "B1", "02-compose-filled": "B1", "03-before-send": "B1", "04-after-send": "B1",
+                            "05-payment-before": "B2", "06-payment-after": "B2", "07-chase-before": "B4", "08-chase-view": "B4",
+                            "09-viewer-lookup-number": "B5", "10-viewer-lookup-client": "B5"}}
+
+
+def coverage_gate(spec, batch, runs, folder):
+    """Refuse a rating set that would show raters a gap our pipeline caused (2026-12-17, Phil: "we shouldn't be asking
+    people to rate something against nothing"). A screen may be missing only when the build genuinely can't do it:
+    its rule failed, or a person checked it by eye and recorded `cannot` in <folder>/resolved.json. Missing screens on a
+    build whose rule passed are capture misses; on a rule that was a handle and wasn't resolved by eye, unknown. Both fail
+    the export. Prints counts only (run names never)."""
+    rules = STATE_RULE.get(spec)
+    if rules is None:
+        fail(f"coverage gate: no state→rule map for spec {spec}")
+    capture, unresolved = 0, 0
+    for run in sorted(set(runs)):
+        states = read_states(batch / run / folder) or {}
+        tests = json.loads((batch / run / "tests.json").read_text())
+        rf = batch / run / folder / "resolved.json"
+        resolved = json.loads(rf.read_text()) if rf.exists() else {}
+        for sid, rule in rules.items():
+            if states.get(sid, {}).get("reached") and (batch / run / folder / f"{sid}.png").exists():
+                continue
+            outcome = tests.get(rule, {}).get("outcome")
+            if outcome == "pass":
+                capture += 1
+            elif outcome == "handle" and resolved.get(sid, {}).get("verdict") != "cannot":
+                unresolved += 1
+    if capture or unresolved:
+        fail(f"coverage gate: {capture} screens missing on builds whose rule passed (capture misses) and {unresolved} "
+             f"missing where the test couldn't drive the build and nobody checked by eye; fix capture or resolve by eye "
+             f"(<run>/{folder}/resolved.json) before raters see this set")
+    print("coverage gate: every missing screen is a build that can't do that step")
+
+
+def comparable(sides, jobs):
+    """Jobs with every screen present on both sides: only these are asked (nothing is rated against nothing)."""
+    return [j["id"] for j in jobs if all(e is not None for s in ("A", "B") for e in sides[s][j["id"]])]
 
 
 def read_states(folder):
@@ -228,7 +272,9 @@ def build(a):
     try:
         wr, used, items, missing = Writer(tmp / "img"), set(), [], 0
         folder = a["screens"]
-        pair_items = []
+        if not a.get("no_gate"):
+            coverage_gate(spec, batch, [r for p in pairs for r in (p["left"], p["right"])], folder)
+        pair_items, dropped = [], 0
         for p in pairs:
             sides = {}
             for s, run in (("A", p["left"]), ("B", p["right"])):
@@ -237,7 +283,11 @@ def build(a):
                     fail(f"{p['id']} side {s}: no {folder}/screens.json")
                 sides[s], m = wr.side(f, jobs, dialog_state)
                 missing += m
-            it = {"id": item_id(used), "kind": "pair", "pair": p["id"], "sides": sides}
+            js = comparable(sides, jobs)
+            if not js:
+                dropped += 1  # no job both builds can show: nothing to compare (reported, never rated)
+                continue
+            it = {"id": item_id(used), "kind": "pair", "pair": p["id"], "jobs": js, "sides": sides}
             items.append(it)
             pair_items.append((it, p))
         n = len(pair_items) if a["repeats"] == "all" else int(a["repeats"])
@@ -248,7 +298,7 @@ def build(a):
             for s, run in (("A", p["right"]), ("B", p["left"])):  # swapped
                 sides[s], m = wr.side(batch / run / folder, jobs, dialog_state)
                 missing += m
-            items.append({"id": item_id(used), "kind": "repeat", "repeat_of": it["id"], "sides": sides})
+            items.append({"id": item_id(used), "kind": "repeat", "repeat_of": it["id"], "jobs": it["jobs"], "sides": sides})
         for w, y, cj in catches:
             w_side = rng.choice(["A", "B"])
             y_side = "B" if w_side == "A" else "A"
@@ -257,7 +307,10 @@ def build(a):
                 sides[s], m = wr.side(cdir / f"screens-{page}", jobs, dialog_state)
                 missing += m
             correct = {j: ("left" if w_side == "A" else "right") for j in cj}
-            items.append({"id": item_id(used), "kind": "catch", "correct": correct, "sides": {"A": sides["A"], "B": sides["B"]}})
+            js = comparable(sides, jobs)
+            if not set(cj) <= set(js):
+                fail(f"catch {y}: its defect's job isn't showable on both sides")
+            items.append({"id": item_id(used), "kind": "catch", "correct": correct, "jobs": js, "sides": {"A": sides["A"], "B": sides["B"]}})
         rng.shuffle(items)
         manifest = {"format": FORMAT, "set": a["set"],
                     "title": re.sub(r"^Design critique:\s*", "", cfg["title"])}
@@ -275,7 +328,7 @@ def build(a):
         raise
     kinds = {k: sum(1 for i in items if i["kind"] == k) for k in ("pair", "repeat", "catch")}
     print(f"wrote {out}: {kinds['pair']} pairs, {kinds['repeat']} repeats, {kinds['catch']} catch pairs, "
-          f"{wr.count} images, {missing} screens not reached")
+          f"{wr.count} images, {missing} screens not reached, {dropped} pairs with no job showable on both sides (not rated)")
     return out
 
 

@@ -7,7 +7,7 @@
 import { chromium } from 'playwright'
 import AxeBuilder from '@axe-core/playwright'
 import { spawn } from 'node:child_process'
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs'
 import net from 'node:net'
 import path from 'node:path'
 
@@ -15,14 +15,18 @@ const args = process.argv.slice(2)
 const WALK = args.includes('--walkthrough')  // record each click on a state's path: a frame before it, control outlined
 const [repo, outDir, spec = 'inventory'] = args.filter((a) => a !== '--walkthrough')
 const root = path.resolve(import.meta.dirname, '..')
-const { STATES } = await import(path.join(root, 'specs', spec, 'hidden', 'tests.mjs'))
+// Screen capture v1.2 (2026-12-17): a spec may keep its capture states in hidden/capture.mjs, so they can change without
+// editing the frozen tests.mjs (whose rules must stay byte-identical). Preferred when present; else tests.mjs's STATES.
+const hidden = path.join(root, 'specs', spec, 'hidden')
+const captureFile = existsSync(path.join(hidden, 'capture.mjs')) ? 'capture.mjs' : 'tests.mjs'
+const { STATES, CAPTURE_VERSION } = await import(path.join(hidden, captureFile))
 mkdirSync(path.resolve(outDir), { recursive: true })
 
 const freePort = () => new Promise((res) => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)) }) })
 const port = await freePort()
 const srv = spawn(path.join(path.resolve(repo), 'node_modules/.bin/vite'), ['preview', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: path.resolve(repo), stdio: 'ignore' })
 const base = `http://127.0.0.1:${port}`
-const report = { states: {} }
+const report = { capture: { file: captureFile, version: CAPTURE_VERSION ?? null }, states: {} }
 const browser = await chromium.launch()
 
 // --walkthrough (task-based critique, 2026-12-15): wrap Playwright's click/check so that, while a state is being
@@ -88,7 +92,7 @@ try {
       }
     }
     try {
-      reached = await Promise.race([s.reach(page, base), new Promise((_, rej) => setTimeout(() => rej(new Error('state timed out')), 60000))])
+      reached = await Promise.race([s.reach(page, base), new Promise((_, rej) => setTimeout(() => rej(new Error('state timed out')), s.timeoutMs ?? 60000))])
       if (reached) {
         await page.screenshot({ path: path.join(outDir, `${s.id}.png`), fullPage: true })
         // Judge-results review (2026-12-14): a full-page capture can't show content inside a scrolling panel. Record each

@@ -22,15 +22,35 @@ Typo examples (300 entered where the shelf had 30, then Save). This one was only
 
 One pilot pair, same design system (Primer React), same brief, the top of the counting screen. More in [`docs/findings/pilot.md`](docs/findings/pilot.md).
 
-## Where it stands (2026-12-17)
+## The bigger question: which practices make agent UI better
+
+Today most teams hand an agent a repo with a design system in it and ask for a UI. The results are generic. This experiment tests the practices that are emerging to fix that, one rung at a time, each added to the one below and measured against it with numbers (hidden tests, blind human preference with intervals, run-to-run spread, cost) and with matched screens.
+
+| Rung | Practice | Condition |
+|---|---|---|
+| 0 | Components only | C1-api |
+| 1 | + the system's usage guidance | C1 |
+| 2 | + the rationale behind that guidance | not yet built |
+| 3 | + examples (shipped canonical code) | not yet built |
+| 4 | + the product's domain model | C2 (C2-flat and C2-struct test how it's written) |
+| 5 | + the new design described in the domain model's language before building | not yet built |
+| 6 | + checks that feed back into the build | C3, C4 |
+
+Deterministic checks (API coverage, types, lint, tokens) run under every rung, as base practice.
+
+Every recommendation is labelled by its evidence: **confirmed** (a registered test passed), **supported** (an exploratory result with a clear interval) or **suggested** (a direction we haven't tested). Once the rungs that matter most are clear, the next step is how best to author each one, for example which way of writing a domain model works.
+
+The whole process is logged: the plan and its dated amendments, every decision, the notebook, independent reviews, frozen tests with their validation, and for every build each stage's inputs, prompts and outputs.
+
+## Where it stands (2026-12-18)
 
 | Stage | Status |
 |---|---|
 | Pre-registration (thesis, hypotheses, score sheet) | Committed 2026-12-12, before the first build: [`docs/prereg.md`](docs/prereg.md); every later change dated and reasoned in [`docs/decisions.md`](docs/decisions.md) |
 | **Inventory pilot**: 80 builds, 1 spec, 3 design systems (Primer React, Primer tokens + HTML, shadcn), 5 arms | Done, exploratory |
-| **Invoicing**: a thin brief whose domain rules are held back, so product semantics carry information the brief doesn't | Hidden tests v1.1 frozen after matching 41 of 41 hand-written pages. **208-build batch done** (Primer React, Carbon, shadcn; C1, C2 and C2-flat at 17 per system). Not tallied: rating waits for blind raters |
-| **Issue triage** (Primer React, Atlassian, Carbon, shadcn; H3's other 52 pairs; does semantics help less on a design system's home turf?) | **Content and hidden tests frozen 2026-12-17** after matching 37 of 37 hand-written pages, three independent test reviews and an 8-build shakedown. Atlassian uses only Apache-2.0 packages, guidance read from its own MCP package offline. Batch next |
-| Raters | Blind, pairwise, job by job, on a five-point A/B scale (registered before any rating). The author, who wrote the semantics, rates through the same site as crowd raters, who are vetted on check pairs that never reveal a build's arm. Rating site in build |
+| **Invoicing**: a thin brief whose domain rules are held back, so product semantics carry information the brief doesn't | Hidden tests frozen and validated. The first 208-build batch is kept as protocol development: 41% of its builds missed a job the brief names, mostly because our instruction "Build this page" read as one screen among several. Pipeline v2 (a clearer brief, an API-coverage gate, a staged pipeline) is registered; a shakedown, then a rebuild |
+| **Issue triage** (Primer React, Atlassian, Carbon, shadcn; H3's other 52 pairs; does semantics help less on a design system's home turf?) | Content and hidden tests frozen 2026-12-17 after matching 37 of 37 hand-written pages, three independent test reviews and an 8-build shakedown; the brief's scope sentence changed for pipeline v2. Built on v2 |
+| Raters | Blind, pairwise, job by job, on a five-point A/B scale, asked only about jobs both builds can show. The author, who wrote the semantics, rates through the same site as crowd raters, who are vetted on check pairs that never reveal a build's condition. The rating site is live; rating starts after the rebuild |
 
 ## Findings so far (pilot, exploratory, including the nulls)
 

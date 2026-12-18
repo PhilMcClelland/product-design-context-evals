@@ -93,5 +93,26 @@
    "heading": "Who to chase this Friday (already on the page, no step needed)."
   }
  },
- "adversarial_check": true
+ "adversarial_check": true,
+ "gate_api": [
+  {
+   "job": "creating invoices",
+   "functions": [
+    "createDraft"
+   ]
+  },
+  {
+   "job": "sending invoices",
+   "functions": [
+    "sendInvoice"
+   ]
+  },
+  {
+   "job": "recording payments",
+   "functions": [
+    "recordPayment",
+    "recordTransfer"
+   ]
+  }
+ ]
 }

@@ -11,12 +11,15 @@ import uuid
 from pathlib import Path
 
 TOKEN_FILE = Path.home() / ".config" / "dme" / "claude-oauth-token"
-IMAGE = "dme-agent:2.1.333"
+IMAGE = "dme-agent:2.1.333-git"  # 2.1.333 + git (2026-12-18): builders ran `git status`/`git diff` and got "not found"
 DOCKER_CONFIG = Path.home() / "<workdir>" / ".docker"  # credential-free; the host's config needs a Windows helper
 MEMORY, CPUS = "3g", "2"
 
 BASE_TOOLS = ["Read", "Edit", "Write", "Glob", "Grep", "Skill",
-              "Bash(npm run typecheck)", "Bash(npm run lint)", "Bash(npm run build)"]  # Read/Glob cover ls/cat
+              "Bash(npm run typecheck)", "Bash(npm run lint)", "Bash(npm run build)",
+              # Both orders, explicitly (2026-12-18). Claude Code 2.1.333 already splits `&&` and checks each part, so these
+              # weren't denied before (0 of 65 tries in 2026-12-17-inv-batch); listed so the allowance doesn't hang on that.
+              "Bash(npm run typecheck && npm run lint)", "Bash(npm run lint && npm run typecheck)"]  # Read/Glob cover ls/cat
 EXTRA_TOOLS = {"shadcn": ["Bash(npx shadcn@latest:*)"]}  # shadcn's own skill drives its CLI (systems/README.md)
 DENIED_TOOLS = ["Task", "Agent", "WebSearch", "WebFetch"]
 

@@ -84,5 +84,43 @@
   "carbon": "carbon",
   "atlassian": "atlassian"
  },
- "adversarial_check": true
+ "adversarial_check": true,
+ "gate_api": [
+  {
+   "job": "triaging issues",
+   "functions": [
+    "updateIssue"
+   ]
+  },
+  {
+   "job": "moving an issue along",
+   "functions": [
+    "setState"
+   ]
+  },
+  {
+   "job": "closing issues",
+   "functions": [
+    "closeIssue"
+   ]
+  },
+  {
+   "job": "filing issues",
+   "functions": [
+    "fileIssue"
+   ]
+  },
+  {
+   "job": "commenting on issues",
+   "functions": [
+    "addComment"
+   ]
+  },
+  {
+   "job": "reopening a closed issue",
+   "functions": [
+    "reopenIssue"
+   ]
+  }
+ ]
 }

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Re-capture a batch's judged screenshots with the current STATES code, into a NEW folder (originals are kept).
 
-Usage: python3 -I harness/recapture.py runs/<batch> <label> [--tests <tests_label>] [--resume]
+Usage: python3 -I harness/recapture.py runs/<batch> <label> [--tests <tests_label>] [--resume] [--check-only]
   writes runs/<batch>/<run>/screens-<label>/ (PNGs + screens.json) and screens-<label>/consistency.json
   --tests   which tests-<tests_label>.json to check the screens against (default: the same label). Run rescore first.
+  --check-only  capture nothing; rewrite each consistency.json from the screens already in screens-<label>/
+  --tests-file <name>  check against this file in the run directory instead (e.g. tests.json, the build-time score)
 Why: the pilot's screenshots were taken at build time by the v1.1 STATES code, which missed states the later tests
 reach (docs/notebook/2026-12-14-judge-review.md). The judge must see what the tests saw.
 
@@ -11,6 +13,9 @@ consistency.json (judge.py refuses a run unless screens_consistent_with_tests is
   - a state the matching test passed but the screenshot didn't reach (02/B2, 03/B3, 04/B4, 05/B5) is a mismatch;
   - state 04's `asked` must equal B4's notes.asked (both latch "the press visibly asked something");
   - no tests file -> null (unknown), never true.
+Per spec (screen capture v1.2, 2026-12-17): invoicing's states map to B1 (01-04), B2 (05-06), B4 (08) and B5 (09-10);
+its 03 `asked` is checked against B1's notes.send.asked only when 03 was reached by B1's own path. A batch with a
+batch-key.json (a rated, blind batch) is logged by opaque id, never by run name.
 Safety (v1.3 gate crit, findings 7-8): a capture a judgment already rests on is never overwritten (use a new label);
 the workspace's current diff must match the build's diff_sha256 (score-sheet rule 9), or the run is skipped.
 """
@@ -19,6 +24,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE_TEST = {"02-search-tea-towel": "B2", "03-counting-3-rows": "B3", "04-typo-after-save": "B4", "05-reorder-view": "B5"}
+SPEC_STATE_TEST = {"invoicing": {"01-compose-empty": "B1", "02-compose-filled": "B1", "03-before-send": "B1", "04-after-send": "B1",
+                                 "05-payment-before": "B2", "06-payment-after": "B2", "08-chase-view": "B4",
+                                 "09-viewer-lookup-number": "B5", "10-viewer-lookup-client": "B5"}}
+
+
+def shown(batch: Path, run: Path) -> str:  # same opaque id as run_batch.py's blind log
+    return "b-" + hashlib.sha256(run.name.encode()).hexdigest()[:8] if (batch / "batch-key.json").exists() else run.name
 
 
 def workspace_digest(ws: Path) -> str:
@@ -44,47 +56,65 @@ def main():
     folder = f"screens-{label}"
     for run in sorted(p for p in batch.iterdir() if (p / "manifest.json").exists()):
         out = run / folder
-        if "--resume" in sys.argv and (out / "screens.json").exists():
+        if "--check-only" in sys.argv:  # recompute consistency.json from the screens already captured
+            if not (out / "screens.json").exists():
+                continue
+        elif "--resume" in sys.argv and (out / "screens.json").exists():
             continue
-        if out.exists():
+        if out.exists() and "--check-only" not in sys.argv:
             used = judged_on(run, folder)
             if used:
-                print(f"{run.name}: REFUSED: {folder} is what {used} judged; capture under a new label", flush=True)
+                print(f"{shown(batch, run)}: REFUSED: {folder} is what {used} judged; capture under a new label", flush=True)
                 continue
             shutil.rmtree(out)  # our own derived folder for this label only, not yet judged; screens/ is never touched
         m = json.loads((run / "manifest.json").read_text())
         ws = Path.home() / "<workdir>" / "w" / m["workspace_id"] / "repo"
-        if m.get("diff_sha256") and workspace_digest(ws) != m["diff_sha256"]:
-            print(f"{run.name}: SKIPPED: workspace diff no longer matches the build's diff_sha256", flush=True)
+        if "--check-only" in sys.argv:
+            pass
+        elif m.get("diff_sha256") and workspace_digest(ws) != m["diff_sha256"]:
+            print(f"{shown(batch, run)}: SKIPPED: workspace diff no longer matches the build's diff_sha256", flush=True)
             continue
+        err = ""
         try:
-            p = subprocess.run(["node", str(ROOT / "harness" / "screenshot.mjs"), str(ws), str(out), m["spec"]],
-                               cwd=ROOT / "harness", capture_output=True, text=True, timeout=900)
-            err = (p.stderr or p.stdout)[-300:]
+            if "--check-only" not in sys.argv:
+                p = subprocess.run(["node", str(ROOT / "harness" / "screenshot.mjs"), str(ws), str(out), m["spec"]],
+                                   cwd=ROOT / "harness", capture_output=True, text=True, timeout=900)
+                err = (p.stderr or p.stdout)[-300:]
         except subprocess.TimeoutExpired:
             err = "timed out after 900 s"
         if not (out / "screens.json").exists():
-            print(f"{run.name}: ERROR no screens.json ({err})", flush=True)
+            print(f"{shown(batch, run)}: ERROR no screens.json ({err})", flush=True)
             continue
         states = json.loads((out / "screens.json").read_text())["states"]
-        tf = run / f"tests-{tests_label}.json"
+        tf = run / (sys.argv[sys.argv.index("--tests-file") + 1] if "--tests-file" in sys.argv else f"tests-{tests_label}.json")
         if not tf.exists():
-            print(f"{run.name}: WARNING no {tf.name}; consistency unknown (run rescore first)", flush=True)
+            print(f"{shown(batch, run)}: WARNING no {tf.name}; consistency unknown (run rescore first)", flush=True)
             consistent, mismatch = None, []
         else:
             tests = json.loads(tf.read_text())
-            mismatch = [f"{sid} not reached but {rule} passed" for sid, rule in STATE_TEST.items()
+            mismatch = [f"{sid} not reached but {rule} passed" for sid, rule in SPEC_STATE_TEST.get(m["spec"], STATE_TEST).items()
                         if not states.get(sid, {}).get("reached") and (tests.get(rule) or {}).get("outcome") == "pass"]
-            b4_asked = ((tests.get("B4") or {}).get("notes") or {}).get("asked")
-            s4 = states.get("04-typo-after-save", {})
-            if s4.get("reached") and b4_asked is not None and s4.get("asked") is not None and bool(s4["asked"]) != bool(b4_asked):
-                mismatch.append(f"04 asked={s4['asked']} but B4 asked={b4_asked}")
+            if m["spec"] == "invoicing":
+                # 03's `asked` means "the first press asked and didn't send" (v1.1's definition); B1's notes.send.asked
+                # also latches a "sent" toast. So compare 03 with whether B1 needed a confirm step after its first
+                # press. A native confirm is skipped: B1 accepts it within the first press, 03 declines it.
+                send = (((tests.get("B1") or {}).get("notes") or {}).get("send") or {})
+                s3 = states.get("03-before-send", {})
+                if s3.get("reached") and str(s3.get("via", "")).startswith("rule B1") and send.get("how") and not s3.get("native"):
+                    b1_confirmed = send["how"] != "first press"
+                    if bool(s3.get("asked")) != b1_confirmed:
+                        mismatch.append(f"03 asked={s3.get('asked')} but B1 {'confirmed' if b1_confirmed else 'sent at its first press'} ({send['how']})")
+            else:
+                b4_asked = ((tests.get("B4") or {}).get("notes") or {}).get("asked")
+                s4 = states.get("04-typo-after-save", {})
+                if s4.get("reached") and b4_asked is not None and s4.get("asked") is not None and bool(s4["asked"]) != bool(b4_asked):
+                    mismatch.append(f"04 asked={s4['asked']} but B4 asked={b4_asked}")
             consistent = not mismatch
         (out / "consistency.json").write_text(json.dumps({"tests": tf.name if tf.exists() else None,
                                                           "screens_consistent_with_tests": consistent,
                                                           "mismatches": mismatch}, indent=1) + "\n")
         unreached = [k for k, v in states.items() if not v["reached"]]
-        print(f"{run.name}: unreached {unreached or 'none'}{' MISMATCH ' + str(mismatch) if mismatch else ''}", flush=True)
+        print(f"{shown(batch, run)}: unreached {unreached or 'none'}{' MISMATCH ' + str(mismatch) if mismatch else ''}", flush=True)
 
 
 if __name__ == "__main__":

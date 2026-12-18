@@ -1,0 +1,45 @@
+{
+ "id": "C2",
+ "summary": "C1 plus the product design context (product model, surfaces, canonical, with reasons) and the canonical code.",
+ "context": {
+  "system_kit": true,
+  "usage_guidance": true,
+  "design_docs": "semantics",
+  "canonical": true
+ },
+ "check_modes": {
+  "api_gate": "gate",
+  "ai_tells": "measure",
+  "design_context_ui": "measure"
+ },
+ "stages": [
+  {
+   "stage": "assemble"
+  },
+  {
+   "stage": "build",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "api_gate",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "ai_tells",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "design_context_ui",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "measure"
+  },
+  {
+   "stage": "score"
+  }
+ ]
+}

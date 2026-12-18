@@ -14,6 +14,8 @@ from run_build import parse_stream, turn_cost  # noqa: E402
 for d in map(Path, sys.argv[1:]):
     turns = []
     _, r = parse_stream(d / "transcript.jsonl"); turns.append({"turn": "build", **turn_cost(r, None)})
+    for g in sorted((d / "stages").glob("*-check-*/resume.jsonl")) if (d / "stages").exists() else []:  # a gate's one resume
+        _, r = parse_stream(g); turns.append({"turn": "gate-" + g.parent.name.split("-check-", 1)[1], **turn_cost(r, None)})
     for pd in sorted((d / "review").glob("pass-*")) if (d / "review").exists() else []:
         for name, kind in (("reviewer.jsonl", "review"), ("fix.jsonl", "fix")):
             if (pd / name).exists():

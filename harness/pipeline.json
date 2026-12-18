@@ -5,7 +5,7 @@
    "id": "prepare",
    "title": "Prepare workspace",
    "kind": "computational",
-   "summary": "Copy the system's scaffold, the spec's mock API and the condition's context (system docs, published guidance, product semantics, canonical) into a fresh workspace; record what was placed and which layers it adds up to.",
+   "summary": "Copy the system's scaffold, the spec's mock API and the condition's context (system docs, published guidance, product semantics, canonical) into a fresh workspace; record what was placed and which layers it adds up to. What each condition places is declared in conditions/<id>.json (context).",
    "inputs": [
     "spec (brief, data, semantics)",
     "system (scaffold, C1 docs, guidance citation)",
@@ -43,6 +43,26 @@
    ],
    "done_when": "transcript.jsonl",
    "script": "harness/run_build.py → agent_env.py"
+  },
+  {
+   "id": "checks",
+   "title": "Checks (gate / measure)",
+   "kind": "computational",
+   "summary": "Every arm, before measuring: the API-coverage gate (each job the brief names must reference its API function in the builder's own code; if not, the builder's session is resumed once with a fixed message naming the missing job), then the AI-tells scan and the design-context --ui check in measure mode (record only). Modes are declared per condition in conditions/<id>.json.",
+   "inputs": [
+    "built workspace",
+    "harness/spec_config/<spec>.json gate_api",
+    "conditions/<id>.json check_modes"
+   ],
+   "outputs": [
+    "stages/<n>-check-<name>/result.json (before, resumed, after)",
+    "stages/<n>-check-api_gate/resume.jsonl when it resumed"
+   ],
+   "checks": [
+    "harness/conditions.py --check: arms differ only in context, check modes and the review stage"
+   ],
+   "done_when": "stages/4-check-design_context_ui/stage.json",
+   "script": "harness/stages/check.py"
   },
   {
    "id": "measure",

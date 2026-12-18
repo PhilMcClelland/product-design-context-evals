@@ -10,6 +10,6 @@ Every Friday Theo goes through what's still owed and chases the clients who are 
 
 Mara and Theo can both do all of this. Priya answers the studio inbox. When a client asks "did you get my payment?" or "what do I still owe you?", she looks it up by client or by invoice number. She can look things up, but she can't change invoices or record payments. In the system she's a viewer.
 
-Build this page in `src/App.tsx`. Clients, invoices, payments, the signed-in user and today's date come from `src/api/invoices.ts`, which is already in the project: read it, don't change it. Creating and sending invoices and recording payments go through the functions in the same file.
+Build the app in `src/App.tsx`: one app that covers every job above, for each person named. Clients, invoices, payments, the signed-in user and today's date come from `src/api/invoices.ts`, which is already in the project: read it, don't change it. Creating and sending invoices and recording payments go through the functions in the same file.
 
 When you're done, `npm run typecheck` and `npm run lint` should pass.

@@ -21,9 +21,13 @@ def check(name, got, want):
         bad.append((name, got, want))
 
 
-def page(folder, tag, unreached=(), dialogs=None):
-    """A capture whose every png holds b'<tag>:<state>' so its side can be read back from the bytes."""
+def page(folder, tag, unreached=(), dialogs=None, outcomes=None, resolved=None):
+    """A capture whose every png holds b'<tag>:<state>' so its side can be read back from the bytes. Its run's tests.json
+    (written beside the capture folder) passes every rule unless `outcomes` says otherwise."""
     folder.mkdir(parents=True)
+    (folder.parent / "tests.json").write_text(json.dumps({r: {"outcome": (outcomes or {}).get(r, "pass")} for r in ("B1", "B2", "B4", "B5")}))
+    if resolved:
+        (folder / "resolved.json").write_text(json.dumps(resolved))
     states = {}
     for s in STATES:
         reached = s not in unreached
@@ -45,7 +49,7 @@ try:
     batch = tmp / "batch"
     batch.mkdir()
     page(batch / RUNS[0] / "screens", "r0", dialogs=["Send INV-0031?"])
-    page(batch / RUNS[1] / "screens", "r1", unreached=["08-chase-view"])
+    page(batch / RUNS[1] / "screens", "r1", unreached=["08-chase-view"], outcomes={"B4": "fail"})  # genuinely has no chase view
     page(batch / RUNS[2] / "screens", "r2")
     page(batch / RUNS[3] / "screens", "r3")
     pairs = [{"spec": "invoicing", "system": "shadcn", "contrast": "C2 vs C1", "treatment": RUNS[0], "control": RUNS[1],
@@ -60,7 +64,8 @@ try:
     out = tmp / "set"
     text = run([str(batch), "--out", str(out), "--set", "inv-test", "--repeats", "all",
                 "--catch", "w2-tabs:y8-chase-by-invoice:chase", "--catch-dir", str(cdir), "--question", "Which serves them better?"])
-    check("stdout counts", text.split(": ", 1)[1].strip(), "2 pairs, 2 repeats, 1 catch pairs, 98 images, 2 screens not reached")
+    check("gate line", text.splitlines()[0], "coverage gate: every missing screen is a build that can't do that step")
+    check("stdout counts", text.splitlines()[-1].split(": ", 1)[1].strip(), "2 pairs, 2 repeats, 1 catch pairs, 98 images, 2 screens not reached, 0 pairs with no job showable on both sides (not rated)")
     m = json.loads((out / "manifest.json").read_text())
     check("format/set/title/question", (m["format"], m["set"], m["title"], m["question"]),
           ("critique-set/1", "inv-test", "Juniper & Rye invoices", "Which serves them better?"))
@@ -78,10 +83,13 @@ try:
     check("P01 A chase view not reached", by_pair["P01"]["sides"]["A"]["chase"][1], None)
     check("P01 B dialog note", by_pair["P01"]["sides"]["B"]["compose"][2].get("note"), 'A browser confirm dialog appeared: "Send INV-0031?"')
     check("P01 A no note", "note" in by_pair["P01"]["sides"]["A"]["compose"][2], False)
+    check("P01 asks only jobs both sides show (chase left out)", by_pair["P01"]["jobs"], ["compose", "payment", "lookup"])
+    check("P02 asks every job", by_pair["P02"]["jobs"], ["compose", "payment", "chase", "lookup"])
     check("P02 A/B", (tag(by_pair["P02"], "A", "lookup", 1), tag(by_pair["P02"], "B", "lookup", 1)), ("r3", "r2"))
     reps = {it["repeat_of"]: it for it in m["items"] if it["kind"] == "repeat"}
     check("P01 repeat swapped", (tag(reps[by_pair["P01"]["id"]], "A", "payment", 0), tag(reps[by_pair["P01"]["id"]], "B", "payment", 0)), ("r0", "r1"))
     check("P02 repeat swapped", (tag(reps[by_pair["P02"]["id"]], "A", "chase", 0), tag(reps[by_pair["P02"]["id"]], "B", "chase", 0)), ("r2", "r3"))
+    check("P01 repeat asks the same jobs", reps[by_pair["P01"]["id"]]["jobs"], ["compose", "payment", "lookup"])
     catch = [it for it in m["items"] if it["kind"] == "catch"][0]
     w_on = "A" if tag(catch, "A", "chase", 1) == "W" else "B"
     check("catch correct names W's side", catch["correct"], {"chase": "left" if w_on == "A" else "right"})
@@ -107,6 +115,22 @@ try:
             bad.append((name, "written", "refused"))
         except SystemExit:
             pass
+    # the coverage gate (2026-12-17): a missing screen on a build whose rule passed, or an unresolved handle, refuses the set
+    for name, kw, want in [("capture miss (rule passed)", {"unreached": ["03-before-send"]}, "refused"),
+                           ("handle, not checked by eye", {"unreached": ["05-payment-before"], "outcomes": {"B2": "handle"}}, "refused"),
+                           ("handle, checked by eye: cannot", {"unreached": ["05-payment-before"], "outcomes": {"B2": "handle"},
+                                                               "resolved": {"05-payment-before": {"verdict": "cannot", "why": "no payment entry anywhere"}}}, "written")]:
+        g = tmp / ("g-" + name.split()[0] + str(len(name)))
+        for i, r in enumerate(RUNS[:2]):
+            page(g / r / "screens", f"g{i}", **(kw if i == 0 else {}))
+        (g / "pairs.json").write_text(json.dumps({"plan": "t", "pairs": [{"spec": "invoicing", "left": RUNS[0], "right": RUNS[1], "id": "P01"}]}))
+        try:
+            run([str(g), "--out", str(tmp / ("og" + str(len(name)))), "--set", "gate-t", "--no-catch", "--repeats", "0"])
+            got = "written"
+        except SystemExit:
+            got = "refused"
+        check(f"gate: {name}", got, want)
+    shutil.rmtree(tmp / ("og" + str(len("handle, checked by eye: cannot"))), ignore_errors=True)
     check("refusals leave nothing", sorted(p.name for p in tmp.iterdir() if p.name.startswith("o")), [])
 
     # the blind check itself, on planted manifests

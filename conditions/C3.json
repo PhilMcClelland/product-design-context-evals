@@ -1,0 +1,52 @@
+{
+ "id": "C3",
+ "summary": "C1's context, then the verification loop with a reviewer that has no product docs.",
+ "context": {
+  "system_kit": true,
+  "usage_guidance": true,
+  "design_docs": null,
+  "canonical": false
+ },
+ "check_modes": {
+  "api_gate": "gate",
+  "ai_tells": "measure",
+  "design_context_ui": "measure"
+ },
+ "stages": [
+  {
+   "stage": "assemble"
+  },
+  {
+   "stage": "build",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "api_gate",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "ai_tells",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "design_context_ui",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "measure"
+  },
+  {
+   "stage": "review_loop",
+   "treatment": true,
+   "reviewer_gets_design_docs": false,
+   "max_passes": 3,
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "score"
+  }
+ ]
+}

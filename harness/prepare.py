@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """Prepare one build workspace. Never touches the repo except to read.
 
-Usage: python3 -I harness/prepare.py <spec> <system> <condition> <dest>
+Usage: python3 -I harness/prepare.py <spec> <system> <condition> <dest> [--no-install]
   e.g.  python3 -I harness/prepare.py inventory primer-react C2 <workdir>/run-001/repo
 
 <dest> must be outside the repo (Claude Code loads CLAUDE.md from parent directories).
 node_modules is hard-linked from a per-system cache (<workdir>/.cache/<system>/node_modules), built once by `npm ci`.
 After assembling, the workspace is checked for leaks: any hidden file, hidden fact or lab word fails the prepare.
 Prints a JSON manifest of what went in (file -> sha256) to stdout.
+What a condition places is declared in conditions/<condition>.json "context" (2026-12-18; harness/conditions.py).
+--no-install: stop after the manifest (no node_modules, no git): the equivalence dry-run (harness/check_equivalence.py).
 """
 import hashlib, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import conditions  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = Path.home() / "<workdir>" / ".cache"
-CONDITIONS = {"C0", "C1", "C1-api", "C2", "C2-flat", "C2-struct", "C3", "C4"}
 # C2-struct (2026-12-15, Phil): the semantics' structure without their reasons (specs/<spec>/semantics-struct/, made by
 # harness/make_struct.py from hidden/reasons.json). C2 − C2-struct = what reasons add; C2-struct − C2-flat = what structure adds.
 # C1-api (2026-12-15, Phil: layers present or absent by design): C1 minus the system's published usage guidance, i.e.
@@ -91,15 +95,19 @@ def leak_check(ws: Path, spec: str):
 
 
 def main():
-    if len(sys.argv) != 5:
+    install = "--no-install" not in sys.argv
+    argv = [a for a in sys.argv if a != "--no-install"]
+    if len(argv) != 5:
         fail(__doc__)
-    spec, system, cond, dest = sys.argv[1], sys.argv[2], sys.argv[3], Path(sys.argv[4]).expanduser().resolve()
-    if cond not in CONDITIONS:
+    spec, system, cond, dest = argv[1], argv[2], argv[3], Path(argv[4]).expanduser().resolve()
+    if not (conditions.DIR / f"{cond}.json").exists():
         fail(f"unknown condition {cond}")
-    if cond == "C0" and system != "none":
-        fail("C0 uses system 'none'")
-    if cond != "C0" and system == "none":
-        fail("only C0 uses system 'none'")
+    config = conditions.load(cond)
+    ctx = config["context"]
+    if not ctx["system_kit"] and system != "none":
+        fail(f"{cond} has no system kit, so it uses system 'none'")
+    if ctx["system_kit"] and system == "none":
+        fail(f"system 'none' is only for a condition without the system kit (C0); {cond} has one")
     if ROOT in dest.parents or dest == ROOT:
         fail("dest must be outside the repo")
     for anc in dest.parents:
@@ -113,13 +121,13 @@ def main():
     sys_dir = ROOT / "systems" / system
     cfg_file = ROOT / "harness" / "spec_config" / f"{spec}.json"
     guidance = (json.loads(cfg_file.read_text()).get("guidance", {}) if cfg_file.exists() else {}).get(system)
-    if cond == "C1-api" and not guidance:
-        fail(f"C1-api is an ablation of the usage guidance; {spec} gives {system} none")
+    if ctx["usage_guidance"] == "ablated" and not guidance:
+        fail(f"{cond} is an ablation of the usage guidance; {spec} gives {system} none")
     shutil.copytree(sys_dir / "scaffold", dest)
     shutil.copytree(spec_dir / "data", dest / "src" / "api")
 
     claude_md = []
-    if cond != "C0":
+    if ctx["system_kit"]:
         c1 = sys_dir / "c1"
         for p in c1.rglob("*"):
             if p.is_file() and p.name not in {"CLAUDE.md", "SKILL_SOURCE_SHA", "cited.json"}:
@@ -139,7 +147,7 @@ def main():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(f, target)
         claude_md.append((c1 / "CLAUDE.md").read_text())
-        if guidance and cond != "C1-api":  # the system's own published usage guidance (component semantics)
+        if guidance and ctx["usage_guidance"] is True:  # the system's own published usage guidance (component semantics)
             cited = ROOT / "systems" / "_guidance" / f"{guidance}.sources.json"
             if cited.exists():
                 # Collected outside the repo (not redistributed); verified file by file against the citation manifest.
@@ -156,19 +164,20 @@ def main():
                 shutil.copytree(ROOT / "systems" / "_guidance" / guidance, dest / "docs" / f"{guidance}-guidelines",
                                 ignore=shutil.ignore_patterns("SOURCE_SHA"))
             claude_md.append(GUIDANCE_POINTER[system])
-    if cond in {"C2", "C4", "C2-flat", "C2-struct"}:
+    if ctx["design_docs"]:
         design = dest / "docs" / "design"
         design.mkdir(parents=True)
-        if cond == "C2-flat":
+        if ctx["design_docs"] == "semantics-flat":
             shutil.copy(spec_dir / "semantics-flat" / "requirements.md", design / "requirements.md")
             claude_md.append("\n## Requirements\n\n" + FLAT_POINTER)
         else:
-            src_sem = spec_dir / ("semantics-struct" if cond == "C2-struct" else "semantics")
+            src_sem = spec_dir / ctx["design_docs"]
             if not src_sem.exists():
                 fail(f"{spec} has no {src_sem.name}/")
             for f in ("product-model.md", "surfaces.md", "canonical.md"):
                 shutil.copy(src_sem / f, design / f)
             claude_md.append("\n## Product\n\n" + PRODUCT_POINTER)
+    if ctx["canonical"]:
         (dest / "src" / "canonical").mkdir(parents=True)
         for f in sorted((sys_dir / "canonical" / spec).iterdir()):  # every canonical file for this spec (StockLevel, AmountLeft, ...)
             shutil.copy(f, dest / "src" / "canonical" / f.name)
@@ -181,6 +190,9 @@ def main():
     for p in sorted(dest.rglob("*")):
         if p.is_file():
             manifest[str(p.relative_to(dest))] = hashlib.sha256(p.read_bytes()).hexdigest()
+    if not install:
+        print(json.dumps({"spec": spec, "system": system, "condition": cond, "files": manifest}, indent=1))
+        return
     nm = node_modules(system)
     subprocess.run(["cp", "-al", str(nm), str(dest / "node_modules")], check=True)
     subprocess.run(["git", "init", "-q"], cwd=dest, check=True)
@@ -192,9 +204,9 @@ def main():
         "component_library": cond != "C0" and system != "primer-tokens-html",
         "component_guidance": (dest / "docs" / f"{guidance}-guidelines" / "index.md").exists() if guidance else False,
         "product_semantics": (dest / "docs" / "design" / "product-model.md").exists() or (dest / "docs" / "design" / "requirements.md").exists(),
-        "reasons": cond in {"C2", "C4"},
+        "reasons": ctx["design_docs"] == "semantics",
         "skill_component_roles": "## Component roles" in ((dest / "docs" / "design" / "surfaces.md").read_text() if (dest / "docs" / "design" / "surfaces.md").exists() else ""),
-        "validation_gate": cond in {"C3", "C4"},
+        "validation_gate": conditions.has_treatment(config, "review_loop"),
     }
     print(json.dumps({"spec": spec, "system": system, "condition": cond, "layers": layers, "files": manifest}, indent=1))
 

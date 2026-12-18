@@ -1,0 +1,45 @@
+{
+ "id": "C0",
+ "summary": "No design system, no product context: the brief alone on the plain scaffold (system 'none').",
+ "context": {
+  "system_kit": false,
+  "usage_guidance": false,
+  "design_docs": null,
+  "canonical": false
+ },
+ "check_modes": {
+  "api_gate": "gate",
+  "ai_tells": "measure",
+  "design_context_ui": "measure"
+ },
+ "stages": [
+  {
+   "stage": "assemble"
+  },
+  {
+   "stage": "build",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "api_gate",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "ai_tells",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "design_context_ui",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "measure"
+  },
+  {
+   "stage": "score"
+  }
+ ]
+}

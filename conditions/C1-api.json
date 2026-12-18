@@ -1,0 +1,45 @@
+{
+ "id": "C1-api",
+ "summary": "C1 minus the system's published usage guidance (an ablation; only where the spec gives C1 the guidance).",
+ "context": {
+  "system_kit": true,
+  "usage_guidance": "ablated",
+  "design_docs": null,
+  "canonical": false
+ },
+ "check_modes": {
+  "api_gate": "gate",
+  "ai_tells": "measure",
+  "design_context_ui": "measure"
+ },
+ "stages": [
+  {
+   "stage": "assemble"
+  },
+  {
+   "stage": "build",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "api_gate",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "ai_tells",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "design_context_ui",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "measure"
+  },
+  {
+   "stage": "score"
+  }
+ ]
+}

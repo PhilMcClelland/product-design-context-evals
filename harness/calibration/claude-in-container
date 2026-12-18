@@ -23,7 +23,7 @@ docker = ["docker", "run", "--rm", "-i", "--name", name,
           # which is already mounted read-only: mounting it twice is a Docker error.
           *([] if (cwd == SAM_REPO or SAM_REPO in cwd.parents) else ["-v", f"{cwd}:{cwd}"]),
           "-v", f"{SAM_REPO}:{SAM_REPO}:ro", "-v", f"{home}:/home/agent",
-          "-e", "HOME=/home/agent", "-e", "CLAUDE_CODE_OAUTH_TOKEN", "-w", str(cwd), agent_env.IMAGE,
+          "-e", "HOME=/home/agent", "-e", "CLAUDE_CODE_OAUTH_TOKEN", "-w", str(cwd), "dme-agent:2.1.333",  # pinned: the calibration ran without git (agent_env.IMAGE moved on 2026-12-18)
           "claude", *sys.argv[1:]]
 env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "DOCKER_CONFIG": str(agent_env.DOCKER_CONFIG),
        "CLAUDE_CODE_OAUTH_TOKEN": agent_env.token()}

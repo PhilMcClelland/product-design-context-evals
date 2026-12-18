@@ -112,6 +112,10 @@ EXPECTED = {
         "y18-composer-ignores-client": {**INV_ALL_PASS, "B1": "fail"},   # the composer saves every new invoice to the first client, whatever is chosen
         "w22-tabs-weak-new": INV_ALL_PASS,                              # tabs; the default tab has only a "+ New" button for invoices
         "w23-submit-payment-review": INV_ALL_PASS,                      # payment review step whose final button is "Submit payment"
+        # Registered 2026-12-18 before the pages existed, for v1.2-rc1 (B3 reads a client figure behind a tab or picker;
+        # docs/notebook/2026-12-18-brief-failure-diagnosis.md, cause C):
+        "w24-owed-by-client-tab": INV_ALL_PASS,                         # ledger with a search box; each client's owed (after payments) only on a separate "By client" tab
+        "y19-client-picker-no-client-owed": {**INV_ALL_PASS, "B3": "fail"},  # a client picker filters the ledger to that client's invoices and their balances; the only total is studio-wide and ignores the picker; the chase view gives each client overdue and not-yet-due apart, never their sum
     },
     # Issue triage (2026-12-16). Registered before any page existed; the page author never sees the tests or acceptance.md,
     # only the brief, domain-rules.md, the API and these one-line descriptions. Only rules a defect certainly touches are
