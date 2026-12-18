@@ -28,6 +28,8 @@ def run(state: dict, params: dict, d: Path) -> dict:
             # measurement overhead: recorded here, never added to the build's cost (H7 compares what the arm costs)
             _, ares = runlib.parse_stream(pd / "adversary.jsonl")
             rec["adversary"]["cost_usd"] = (ares or {}).get("total_cost_usd")
+            rec["adversary"]["tokens"] = runlib.tokens(ares or {})
+            rec["adversary"]["num_turns"] = (ares or {}).get("num_turns")
         key = tuple(sorted(rv["blocking_lines"]))
         if rv["blocking"] == 0:
             rec["stop"] = "no blocking findings"; passes.append(rec); break

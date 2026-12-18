@@ -8,10 +8,10 @@ That's the claim under test. It's also the bet behind [product-design-context](h
 
 Two example outputs via Sonnet, from the inventory brief with shadcn. First is component layer guidance only, while the second also had product semantic guidance.
 
-| ![Component layer guidance only](docs/findings/img/example-C1-typo.png) | ![Also product semantic guidance](docs/findings/img/example-C2-typo.png) |
+| ![Component layer guidance only](docs/findings/img/example-C1-reorder.png) | ![Also product semantic guidance](docs/findings/img/example-C2-reorder.png) |
 |---|---|
 
-Typo examples (300 entered where the shelf had 30, then Save). This one was only caught by the build with product semantics.
+Reorder lists. Only the build with product semantics says how many of each to order.
 
 **So far (pilot, 80 builds, one builder model, Claude Haiku): the context changed what agents built, but not clearly which build a designer preferred.** Against the design system's docs alone, the designer preferred the context-fed build in 3 of 9 blind pairs; across every context-versus-no-context pair, 12 of 24. A model judge preferred the context-fed build every time.
 

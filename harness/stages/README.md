@@ -1,5 +1,9 @@
 # Build stages
 
+## What makes something a stage (Phil, 2026-12-18)
+A stage is defined by the transformation it makes: the goal for how it turns its input into a different output (brief → design spec in the domain model's terms; build → findings; findings → a fixed build). A kind of information is never a stage of its own: components, usage guidance, rationale, examples and the domain model are context for the stage that uses them. Splitting information into steps would make each step work with incomplete information because of how we classified it, and would add prompts we wrote to the treatment. Information rungs are compared as context under identical orchestration; process rungs are stages, each with registered instructions, an output schema and code validations of its output.
+
+
 A run is the stages its condition lists, in order (`conditions/<id>.json`), run by `harness/pipeline.py`. Each stage is
 a module here that declares its `INPUTS` and `OUTPUTS` (keys of the run's state) and returns exactly its outputs; the
 runner checks both and records each stage as `runs/<batch>/<run>/stages/<n>-<name>/stage.json` (params, inputs, outputs,
@@ -13,6 +17,14 @@ seconds). `manifest.json` gets `pipeline.stages`, a summary, and `pipeline.condi
 | `measure` | `pass-0/`: diff, typecheck, lint, build, AI-tells scan, screenshots | base |
 | `review_loop` | C3/C4's verification loop (`harness/verify_loop.py`) | treatment |
 | `score` | hidden tests on the final snapshot, integrity, `scores.json`, `cost.json` | base |
+
+**Cost and size are recorded per stage.** Every stage that runs the agent (build, a gate's resume, the review loop's
+review and fix turns) puts its own equivalent cost, tokens by type (input, output, cache read, cache creation, from the
+CLI's per-invocation `model_usage_since_last_result`) and turns in `stage.json` under `agent`, and the manifest's stage
+summary carries the totals. `assemble` writes `context-size.json`: files, bytes and estimated tokens (bytes/4; no Claude
+tokenizer offline) for each context input (CLAUDE.md pointers, system kit, guidance, design docs, flat requirements,
+canonical code) plus the brief, the API and the scaffold. `analysis/costs.py` summarizes a batch per condition (median,
+IQR), blind-safe.
 
 **Check modes** (declared per condition in `check_modes`, never inside a stage): `measure` runs the check and records it,
 never touching the build; `gate` resumes the builder's session once with the check's fixed message when it fails, then

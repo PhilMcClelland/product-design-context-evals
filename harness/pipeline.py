@@ -13,6 +13,7 @@ import datetime, hashlib, importlib, json, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import runlib  # noqa: E402
 
 
 def module(cfg: dict):
@@ -53,15 +54,24 @@ def run(state: dict, condition: dict) -> list[dict]:
         d = out / "stages" / f"{n}-{name}"
         d.mkdir(parents=True)
         t0 = datetime.datetime.now(datetime.timezone.utc)
+        n_turns_before = len(state.get("cost_turns", []))
         produced = mod.run(state, cfg, d)
         seconds = (datetime.datetime.now(datetime.timezone.utc) - t0).total_seconds()
         if set(produced) != set(mod.OUTPUTS):
             raise SystemExit(f"stage {n} {name} produced {sorted(produced)}, declared {sorted(mod.OUTPUTS)}")
+        # The agent invocations this stage ran (build, a gate's resume, review and fix turns): its own cost, tokens by
+        # type and turns, from the CLI's per-invocation result, so a practice's cost is attributable, not just in the total.
+        own = produced.get("cost_turns", [])[n_turns_before:] if "cost_turns" in produced else []
+        agent = runlib.totals(own) if own else None
         rec = {"n": n, "stage": name, "params": cfg, "inputs": {k: describe(state[k], out) for k in mod.INPUTS},
-               "outputs": {k: describe(v, out) for k, v in produced.items()}, "seconds": seconds}
+               "outputs": {k: describe(v, out) for k, v in produced.items()}, "seconds": seconds,
+               "agent": None if agent is None else {**agent, "invocations": [
+                   {k: t.get(k) for k in ("turn", "total_cost_usd", "tokens", "num_turns", "seconds", "duration_ms", "is_error")} for t in own]}}
         state.update(produced)
         (d / "stage.json").write_text(json.dumps(rec, indent=1) + "\n")
         summary.append({"n": n, "stage": name, "seconds": round(seconds, 1),
+                        **({"agent": agent} if agent else {}),
+                        **({"context_tokens_est": produced["context_size"]["total_est_tokens"]} if "context_size" in produced else {}),
                         **({"result": produced["checks"][cfg["check"]]["summary"]} if cfg["stage"] == "check" else {})})
     return summary
 

@@ -34,8 +34,32 @@ def turn_cost(result: dict, seconds):
     since = result.get("model_usage_since_last_result") or {}
     cost = round(sum((m or {}).get("costUSD") or 0 for m in since.values()), 8) if since else result.get("total_cost_usd")
     return {"total_cost_usd": cost, "session_cumulative_cost_usd": result.get("total_cost_usd"),
-            "usage_since_last_result": since or None,
+            "usage_since_last_result": since or None, "tokens": tokens(result),
             **{k: result.get(k) for k in ("usage", "num_turns", "duration_ms", "is_error", "subtype")}, "seconds": seconds}
+
+
+TOKEN_TYPES = {"input": ("inputTokens", "input_tokens"), "output": ("outputTokens", "output_tokens"),
+               "cache_read": ("cacheReadInputTokens", "cache_read_input_tokens"),
+               "cache_creation": ("cacheCreationInputTokens", "cache_creation_input_tokens")}
+
+
+def tokens(result: dict) -> dict | None:
+    """Tokens of ONE invocation by type, summed over models: from `model_usage_since_last_result` (per invocation, also
+    when resumed), else the result's `usage` (per invocation too; `modelUsage` is the session's running total, so never
+    that). None when the turn produced no result."""
+    since = result.get("model_usage_since_last_result") or {}
+    if since:
+        return {t: sum((m or {}).get(camel) or 0 for m in since.values()) for t, (camel, _) in TOKEN_TYPES.items()}
+    usage = result.get("usage")
+    return {t: usage.get(snake) or 0 for t, (_, snake) in TOKEN_TYPES.items()} if usage else None
+
+
+def totals(turns: list[dict]) -> dict:
+    """Sum of cost, tokens by type, turns and seconds over cost-turn records (turn_cost's shape)."""
+    tok = {t: sum(((x.get("tokens") or {}).get(t) or 0) for x in turns) for t in TOKEN_TYPES}
+    return {"agent_invocations": len(turns), "cost_usd": round(sum(x.get("total_cost_usd") or 0 for x in turns), 8),
+            "tokens": tok, "num_turns": sum(x.get("num_turns") or 0 for x in turns),
+            "seconds": round(sum(x.get("seconds") or 0 for x in turns), 1)}
 
 
 def session_id(stream: Path):

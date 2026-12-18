@@ -5,7 +5,45 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 INPUTS = ("spec", "system", "condition", "out", "repo")
-OUTPUTS = ("placed", "base", "prompt")
+OUTPUTS = ("placed", "base", "prompt", "context_size")
+# What each condition hands the agent, by context input. Token counts are ESTIMATES: bytes / 4, rounded (no Claude
+# tokenizer is available offline; for English prose and code it's within roughly ±25%). Available, not necessarily read:
+# what the agent actually read is in its transcript.
+TOKEN_METHOD = "bytes/4, rounded (estimate; no offline Claude tokenizer)"
+CONDITION_INPUTS = ("claude_md", "system_kit", "guidance", "design_docs", "flat_requirements", "canonical_code")
+
+
+def category(rel: str, scaffold: set) -> str:
+    if rel == "CLAUDE.md":
+        return "claude_md"          # the pointers: system, guidance, product/requirements (composed per condition)
+    if rel.startswith("src/api/"):
+        return "api"                # the spec's mock API and data: the same in every arm
+    if rel.startswith("src/canonical/"):
+        return "canonical_code"
+    if rel == "docs/design/requirements.md":
+        return "flat_requirements"
+    if rel.startswith("docs/design/"):
+        return "design_docs"
+    if rel.startswith("docs/") and rel.split("/")[1].endswith("-guidelines"):
+        return "guidance"
+    if rel in scaffold:
+        return "scaffold"           # the system's starter project
+    return "system_kit"             # the system's own agent files (systems/<s>/c1, cited skills)
+
+
+def context_size(repo: Path, files: dict, system: str, prompt_text: str) -> dict:
+    scaffold = {str(p.relative_to(ROOT / "systems" / system / "scaffold")) for p in (ROOT / "systems" / system / "scaffold").rglob("*") if p.is_file()}
+    sizes = {}
+    for rel in files:
+        c = sizes.setdefault(category(rel, scaffold), {"files": 0, "bytes": 0})
+        c["files"] += 1
+        c["bytes"] += (repo / rel).stat().st_size
+    sizes["brief"] = {"files": 1, "bytes": len(prompt_text.encode())}
+    for c in sizes.values():
+        c["est_tokens"] = round(c["bytes"] / 4)
+    return {"method": TOKEN_METHOD, "inputs": dict(sorted(sizes.items())),
+            "total_est_tokens": sum(sizes[k]["est_tokens"] for k in CONDITION_INPUTS if k in sizes),
+            "total_means": "condition context only: " + ", ".join(CONDITION_INPUTS) + " (not scaffold, api or brief)"}
 
 
 def prepare(spec: str, system: str, cond: str, dest: Path, install: bool = True) -> dict:
@@ -45,4 +83,6 @@ def run(state: dict, params: dict, d: Path) -> dict:
 
     text = prompt(state["spec"])
     (out / "prompt.md").write_text(text)
-    return {"placed": out / "placed.json", "base": base, "prompt": text}
+    size = context_size(repo, placed["files"], system, text)
+    (out / "context-size.json").write_text(json.dumps(size, indent=1) + "\n")
+    return {"placed": out / "placed.json", "base": base, "prompt": text, "context_size": size}

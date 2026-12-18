@@ -71,6 +71,20 @@ try:
           ["reopening a closed issue"])
     check("inventory has no gate -> skip", api_gate.skip(full, "inventory"), "inventory has no gate_api in harness/spec_config")
 
+    # --- assemble: context size by input, bytes/4 ---------------------------------------------------------------------
+    from stages import assemble
+    files = {"CLAUDE.md": "c" * 40, "docs/design/product-model.md": "p" * 400, "docs/design/requirements.md": "r" * 100,
+             "docs/primer-guidelines/a.md": "g" * 800, "src/canonical/A.tsx": "k" * 200, "src/api/i.ts": "a" * 1000,
+             ".claude/skills/s/SKILL.md": "s" * 12, "src/App.tsx": "x" * 6}
+    ctx_ws = workspace(tmp / "ctx", files)
+    cs = assemble.context_size(ctx_ws, {k: "sha" for k in files}, "none", "abcd" * 3)
+    check("context size by input", {k: (v["files"], v["bytes"], v["est_tokens"]) for k, v in cs["inputs"].items()},
+          {"api": (1, 1000, 250), "brief": (1, 12, 3), "canonical_code": (1, 200, 50), "claude_md": (1, 40, 10),
+           "design_docs": (1, 400, 100), "flat_requirements": (1, 100, 25), "guidance": (1, 800, 200),
+           "scaffold": (1, 6, 2), "system_kit": (1, 12, 3)})
+    # condition context only: 10 + 3 + 200 + 100 + 25 + 50 = 388 (not scaffold 2, api 250 or brief 3)
+    check("context total (condition inputs only)", cs["total_est_tokens"], 388)
+
     # --- design_context_ui skips cleanly where there is no Glossary ------------------------------------------------
     check("no design docs -> skip", design_context_ui.skip(full, "invoicing"), "no docs/design/product-model.md")
     check("no Glossary -> skip", design_context_ui.skip(workspace(tmp / "pm", {"docs/design/product-model.md": "# Model\n## Invoice\n"}), "invoicing"),
@@ -84,7 +98,9 @@ try:
         calls.append({"resume": args[args.index("--resume") + 1] if "--resume" in args else None, "prompt": prompt, "fresh": fresh})
         (cwd / "src" / "Pay.tsx").write_text("recordPayment(p)\n")  # the builder adds the missing job
         stream_path.write_text(json.dumps({"type": "result", "session_id": "sess-2", "total_cost_usd": 0.01,
-                                           "model_usage_since_last_result": {"m": {"costUSD": 0.01}}, "num_turns": 3}) + "\n")
+                                           "model_usage_since_last_result": {"m": {"costUSD": 0.01, "inputTokens": 5, "outputTokens": 700,
+                                                                                    "cacheReadInputTokens": 40000, "cacheCreationInputTokens": 1200}},
+                                           "num_turns": 3}) + "\n")
         return 0
     real_agent = agent_env.run_agent
     agent_env.run_agent = fake_agent
@@ -109,8 +125,15 @@ try:
               "Add it, then run `npm run typecheck` and `npm run lint` again."}])
         check("gate: before/after recorded", (g["before"]["findings"], g["resumed"], g["after"]["pass"]), (["recording payments"], True, True))
         check("gate: session and cost carried on", (st["session"], [t["turn"] for t in st["cost_turns"]]), ("sess-2", ["build", "gate-api_gate"]))
-        check("gate: summary", summary, [{"n": 0, "stage": "check-api_gate", "seconds": summary[0]["seconds"], "result": "fail -> pass after resume"}])
+        gate_agent = {"agent_invocations": 1, "cost_usd": 0.01, "tokens": {"input": 5, "output": 700, "cache_read": 40000, "cache_creation": 1200},
+                      "num_turns": 3, "seconds": summary[0]["agent"]["seconds"]}
+        check("gate: summary with the resume's own cost and tokens", summary,
+              [{"n": 0, "stage": "check-api_gate", "seconds": summary[0]["seconds"], "agent": gate_agent, "result": "fail -> pass after resume"}])
         rec = json.loads((st["out"] / "stages" / "0-check-api_gate" / "stage.json").read_text())
+        check("stage record: the resume's own cost, tokens and turns", {k: rec["agent"][k] for k in gate_agent},
+              gate_agent)
+        check("stage record: one invocation, named", [(i["turn"], i["total_cost_usd"], i["num_turns"]) for i in rec["agent"]["invocations"]],
+              [("gate-api_gate", 0.01, 3)])
         check("stage record: inputs and outputs named", (sorted(rec["inputs"]), sorted(rec["outputs"])),
               (["condition", "cost_turns", "home", "model", "repo", "session", "spec", "system"], ["checks", "cost_turns", "session"]))
         check("stage record: no host path", str(tmp) in json.dumps(rec), False)
@@ -120,6 +143,7 @@ try:
         before = tree_hash(st["repo"])
         pipeline.run(st, st["condition"])
         check("measure: no resume", calls, [])
+        check("measure: no agent record", json.loads((st["out"] / "stages" / "0-check-api_gate" / "stage.json").read_text())["agent"], None)
         check("measure: workspace untouched", tree_hash(st["repo"]), before)
         check("measure: failure recorded", (st["checks"]["api_gate"]["before"]["pass"], st["checks"]["api_gate"]["resumed"]), (False, False))
     finally:
