@@ -1,0 +1,88 @@
+{
+ "03-before-send": {
+  "query": "",
+  "path": "Ledger \u2192 New invoice \u2192 Client: Ashby Architects \u2192 line 'Design' 1 \u00d7 1200 \u2192 Save draft \u2192 click the Ashby row's 'Draft' button \u2192 side panel 'Send invoice' \u2192 confirm dialog 'Send invoice to \u2026?' (seeded drafts work the same)",
+  "steps": [
+   {
+    "click": "ledger"
+   },
+   {
+    "click": "new invoice"
+   },
+   {
+    "select": "client",
+    "option": "{client}"
+   },
+   {
+    "line": 0
+   },
+   {
+    "click": "save draft|create draft"
+   },
+   {
+    "click": "^close"
+   },
+   {
+    "wait": 600
+   },
+   {
+    "click": "^draft$",
+    "within": "{client}"
+   },
+   {
+    "wait": 800
+   },
+   {
+    "click": "send invoice"
+   }
+  ],
+  "dismissNative": true,
+  "expect": "confirm"
+ },
+ "04-after-send": {
+  "query": "",
+  "path": "\u2026confirm dialog \u2192 Send invoice \u2192 'Sent INV-0036 to \u2026 Due \u2026'; row shows the new number and dates",
+  "steps": [
+   {
+    "click": "ledger"
+   },
+   {
+    "click": "new invoice"
+   },
+   {
+    "select": "client",
+    "option": "{client}"
+   },
+   {
+    "line": 0
+   },
+   {
+    "click": "save draft|create draft"
+   },
+   {
+    "click": "^close"
+   },
+   {
+    "wait": 600
+   },
+   {
+    "click": "^draft$",
+    "within": "{client}"
+   },
+   {
+    "wait": 800
+   },
+   {
+    "click": "send invoice"
+   },
+   {
+    "click": "^send|yes, send|send invoice|confirm",
+    "within": "dialog"
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "expect": "sent"
+ }
+}

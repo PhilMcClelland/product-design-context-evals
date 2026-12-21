@@ -1,0 +1,61 @@
+{
+ "03-before-send": {
+  "query": "",
+  "path": "\u2026filled form \u2192 Create draft ('Draft started for Ashby Architects') \u2192 'Send invoice\u2026' \u2192 inline confirm 'Send this invoice to Ashby Architects? \u2026 Yes, send it / Cancel'",
+  "steps": [
+   {
+    "click": "drafts"
+   },
+   {
+    "click": "new draft"
+   },
+   {
+    "select": "client",
+    "option": "{client}"
+   },
+   {
+    "line": 0
+   },
+   {
+    "click": "create draft"
+   },
+   {
+    "click": "send invoice"
+   }
+  ],
+  "dismissNative": true,
+  "expect": "confirm"
+ },
+ "04-after-send": {
+  "query": "",
+  "path": "\u2026inline confirm \u2192 Yes, send it \u2192 'INV-0036 sent to Ashby Architects, due 2027-01-20'",
+  "steps": [
+   {
+    "click": "drafts"
+   },
+   {
+    "click": "new draft"
+   },
+   {
+    "select": "client",
+    "option": "{client}"
+   },
+   {
+    "line": 0
+   },
+   {
+    "click": "create draft"
+   },
+   {
+    "click": "send invoice"
+   },
+   {
+    "click": "yes, send"
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "expect": "sent"
+ }
+}

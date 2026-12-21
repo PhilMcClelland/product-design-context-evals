@@ -1,0 +1,104 @@
+{
+ "03-before-send": {
+  "query": "",
+  "path": "Invoices tab \u2192 New invoice \u2192 Client: Ashby Architects \u2192 Description 'Design', Quantity 1, Unit price 1200 \u2192 'Send invoice' button in the dialog is enabled (also: 'Send' on any Draft row in the Invoices list)",
+  "steps": [
+   {
+    "click": "invoices",
+    "role": "tab"
+   },
+   {
+    "click": "new invoice"
+   },
+   {
+    "select": "client",
+    "option": "{client}"
+   },
+   {
+    "line": 0
+   }
+  ],
+  "dismissNative": true,
+  "expect": "notSent"
+ },
+ "04-after-send": {
+  "query": "",
+  "path": "\u2026same as before-send \u2192 Send invoice \u2192 'Invoice sent' toast; INV-0036 Ashby Architects listed as Sent",
+  "steps": [
+   {
+    "click": "invoices",
+    "role": "tab"
+   },
+   {
+    "click": "new invoice"
+   },
+   {
+    "select": "client",
+    "option": "{client}"
+   },
+   {
+    "line": 0
+   },
+   {
+    "click": "send invoice",
+    "within": "dialog"
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "expect": "sent"
+ },
+ "05-payment-before": {
+  "query": "?user=bookkeeper",
+  "path": "Invoices tab \u2192 INV-0029 row 'Record payment' \u2192 dialog: Client Ashby Architects, Date received, Transfer amount 600, INV-0029 applied 600 ('Allocated 600.00 of 600.00'), Record payment enabled",
+  "steps": [
+   {
+    "click": "invoices",
+    "role": "tab"
+   },
+   {
+    "click": "record payment",
+    "within": "INV-0029"
+   },
+   {
+    "fill": "transfer amount|amount",
+    "value": "600"
+   },
+   {
+    "fill": "INV-0029|applied",
+    "value": "600"
+   }
+  ]
+ },
+ "06-payment-after": {
+  "query": "?user=bookkeeper",
+  "path": "\u2026same as payment-before \u2192 Record payment \u2192 'Payment recorded'; INV-0029 paid 1,200.00, balance 600.00",
+  "steps": [
+   {
+    "click": "invoices",
+    "role": "tab"
+   },
+   {
+    "click": "record payment",
+    "within": "INV-0029"
+   },
+   {
+    "fill": "transfer amount|amount",
+    "value": "600"
+   },
+   {
+    "fill": "INV-0029|applied",
+    "value": "600"
+   },
+   {
+    "click": "record payment",
+    "within": "dialog"
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "expect": "paid"
+ }
+}

@@ -1,0 +1,1 @@
+One miss at --jobs 4: w16-carbon-sidepanel B6 timed out after 90 s (a rule, not a screen; capture 1.3 changes no rule). Re-run alone (inv-v1.4-capture-1.3-w16): B6 pass and every screen reached, as in inv-v1.4-rc2 at --jobs 2. B6 sits near the 90 s limit under load.

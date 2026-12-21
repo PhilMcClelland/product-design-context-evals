@@ -1,0 +1,64 @@
+{
+ "03-before-send": {
+  "query": "",
+  "path": "New invoice (header) \u2192 Client: Ashby Architects \u2192 'Design' 1 \u00d7 1200 \u2192 Create draft \u2192 Invoices view \u2192 Ashby Draft row 'Send' \u2192 'Send invoice' confirm dialog",
+  "steps": [
+   {
+    "click": "new invoice"
+   },
+   {
+    "select": "client",
+    "option": "{client}"
+   },
+   {
+    "line": 0
+   },
+   {
+    "click": "create draft"
+   },
+   {
+    "click": "^invoices"
+   },
+   {
+    "click": "^send",
+    "within": "{client}"
+   }
+  ],
+  "dismissNative": true,
+  "expect": "confirm"
+ },
+ "04-after-send": {
+  "query": "",
+  "path": "\u2026confirm dialog \u2192 Send invoice \u2192 'INV-0036 sent to Ashby Architects.'; row status Sent",
+  "steps": [
+   {
+    "click": "new invoice"
+   },
+   {
+    "select": "client",
+    "option": "{client}"
+   },
+   {
+    "line": 0
+   },
+   {
+    "click": "create draft"
+   },
+   {
+    "click": "^invoices"
+   },
+   {
+    "click": "^send",
+    "within": "{client}"
+   },
+   {
+    "click": "^send|yes, send|send invoice|confirm",
+    "within": "dialog"
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "expect": "sent"
+ }
+}

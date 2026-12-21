@@ -1,0 +1,36 @@
+{
+ "06-payment-after": {
+  "query": "?user=bookkeeper",
+  "path": "Ledger \u2192 click INV-0029 \u2192 Record payment \u2192 Amount received 600 + Bank statement reference (required) \u2192 Record \u2192 confirm 'Record this payment?' \u2192 Record payment \u2192 'Recorded $600.00 on 1 invoice.'; INV-0029 left to pay $600.00",
+  "steps": [
+   {
+    "click": "ledger"
+   },
+   {
+    "click": "INV-0029"
+   },
+   {
+    "click": "record payment"
+   },
+   {
+    "fill": "amount received",
+    "value": "600"
+   },
+   {
+    "fill": "reference",
+    "value": "E-TRANSFER ASHBY"
+   },
+   {
+    "click": "^record"
+   },
+   {
+    "click": "record payment",
+    "within": "dialog"
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "expect": "paid"
+ }
+}

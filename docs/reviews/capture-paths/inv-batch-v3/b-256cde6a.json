@@ -1,0 +1,8 @@
+{
+ "08-chase-view": {
+  "query": "?user=bookkeeper",
+  "path": "Overview (landing page) \u2192 'Late payments' table: overdue invoices grouped by client, most days late first, with amount owed, days late, email",
+  "steps": [],
+  "expect": "chase"
+ }
+}

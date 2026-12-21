@@ -4,6 +4,7 @@ Settled questions, newest first. Each links to the notebook entry with the full 
 
 | Date | Decision | Why | Notebook |
 |---|---|---|---|
+| 2026-12-21 | Rating set inv-3 opened: invoicing batch v3, tests v1.4, screens v1.4b (capture 1.3; 28 states captured along blind by-eye paths, marked), 4 check pairs (y9 dropped: its defect means its lookup screens can't exist) | Coverage gate passed with no capture misses or unresolved handles | [acceptance.md](../specs/invoicing/hidden/acceptance.md) |
 | 2026-12-21 | Rating-set screens missing because our automation couldn't reach them are captured along a blind by-eye click path, marked `captured_by: by-eye path` | A blind check (opaque ids, running app only) found all 32 unresolved screens reachable by a person; raters must not compare a build against a blank, and the capture code is being moved onto the tests' own helpers so it can't drift | [README status](../README.md) |
 | 2026-12-19 | v3 shakedown accepted (28/29 by eye; 23/29 as scored); invoicing batch rebuilt on pipeline v3; tests v1.4 built alongside from shakedown builds only, frozen before any batch score is read | Registered consequence of an accepted shakedown; builds are the long pole, scoring is re-run | [v3 misses](notebook/2026-12-19-inv-shakedown-v3-misses.md) |
 | 2026-12-19 | Pipeline v3: render code gate for every arm; invoicing tests v1.3 | v2 shakedown 24/29 by eye: 3 runtime crashes and 1 unclickable tab layout the builder couldn't see, 9 test gaps; owner approved ("Yep") | [misses](notebook/2026-12-19-inv-shakedown-v2-misses.md) |

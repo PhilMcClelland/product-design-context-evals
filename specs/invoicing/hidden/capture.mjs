@@ -141,6 +141,25 @@ const send = (id, stage) => ({
     return { ...(typeof old === 'object' ? old : { reached: true }), via: 'v1.1 path' }
   },
 })
-export const CAPTURE_VERSION = '1.2'
-export const STATES = V11.map((s) => (s.id === '03-before-send' ? send(s.id, '03') : s.id === '04-after-send' ? send(s.id, '04') : s))
+// Capture 1.3 (2026-12-21): states 01, 02 and 05 are reached through the rules' own searches (tests.mjs: composeAny as
+// B1, payFormAny as B2), not v1.1's single-view copies, which never got v1.3/v1.4's view search, the composer's own client
+// field, div-grid rows or the payment form's scope and total. The other states already used the rules' helpers (06 payFlow,
+// 08-10 the view searches since v1.3-rc2; 03/04 B1 itself). Nothing here decides a rule.
+const { eachView, open, trackQuiet, openComposer, composeAny, payFormAny, facts, fillPayment, COMPOSE_CLIENT } = _internal
+const reachers = {
+  '01-compose-empty': async (page, base) => {  // the composer opened, in whichever view B1 finds it
+    const ev = await eachView(page, base, '', async () => { await open(page, base, ''); await trackQuiet(page); const oc = await openComposer(page, COMPOSE_CLIENT); return oc.err ? null : oc }, { prefer: /invoice|new|draft|compose|write/i })
+    return ev.res ? { reached: true, via: ev.via ?? 'opening view' } : false
+  },
+  '02-compose-filled': async (page, base) => { const c = await composeAny(page, base, ''); return c.err ? false : { reached: true, via: c.view ?? 'opening view' } },
+  '05-payment-before': async (page, base) => {  // B2's form, filled with B2's amount, not submitted
+    const q = '?user=bookkeeper', pp = facts.partPaid
+    const form = await payFormAny(page, base, q, pp.number); if (form.err) return false
+    await fillPayment(page, form, pp.number, pp.totalCents - pp.balanceCents)
+    await page.keyboard.press('Tab').catch(() => {}); await new Promise((r) => setTimeout(r, 400))  // rc3 (crit 21): leave the field, so a format-on-blur build shows its formatted amount
+    return { reached: true, via: form.how }
+  },
+}
+export const CAPTURE_VERSION = '1.3'
+export const STATES = V11.map((s) => (s.id === '03-before-send' ? send(s.id, '03') : s.id === '04-after-send' ? send(s.id, '04') : reachers[s.id] ? { ...s, reach: reachers[s.id] } : s))
   .map((s) => ({ ...s, reach: settled(s.reach) }))

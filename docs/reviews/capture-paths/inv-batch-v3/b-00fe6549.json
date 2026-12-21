@@ -1,0 +1,60 @@
+{
+ "03-before-send": {
+  "query": "",
+  "path": "Invoices tab \u2192 New invoice \u2192 Client dropdown: Ashby Architects \u2192 'Design' 1 \u00d7 1200 \u2192 Create draft \u2192 click the Ashby 'Draft' row \u2192 'Draft invoice' dialog with Send invoice button",
+  "steps": [
+   {
+    "click": "invoices"
+   },
+   {
+    "click": "new invoice"
+   },
+   {
+    "select": "client",
+    "option": "{client}"
+   },
+   {
+    "line": 0
+   },
+   {
+    "click": "create draft"
+   }
+  ],
+  "dismissNative": true,
+  "expect": "notSent"
+ },
+ "04-after-send": {
+  "query": "",
+  "path": "\u2026Draft invoice dialog \u2192 Send invoice (sends directly, no second confirm) \u2192 INV-0036 in list; opening it shows Sent, issued 2026-12-21, due 2027-01-20",
+  "steps": [
+   {
+    "click": "invoices"
+   },
+   {
+    "click": "new invoice"
+   },
+   {
+    "select": "client",
+    "option": "{client}"
+   },
+   {
+    "line": 0
+   },
+   {
+    "click": "create draft"
+   },
+   {
+    "click": "draft",
+    "within": "{client}"
+   },
+   {
+    "click": "send invoice",
+    "within": "dialog"
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "expect": "sent"
+ }
+}

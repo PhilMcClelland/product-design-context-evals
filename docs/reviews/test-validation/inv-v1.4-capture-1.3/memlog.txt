@@ -1,0 +1,571 @@
+2026-12-21 08:15:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6301       10466         245        3751       13697
+2026-12-21 08:15:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6726        9966         264        3845       13272
+2026-12-21 08:16:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4330       12374         276        3845       15668
+2026-12-21 08:16:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5205       11309         281        4042       14794
+2026-12-21 08:17:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5318       11195         271        4032       14680
+2026-12-21 08:17:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5810       10684         280        4058       14188
+2026-12-21 08:18:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4717       12241         249        3567       15281
+2026-12-21 08:18:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5372       11551         256        3607       14626
+2026-12-21 08:19:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5203       11664         265        3671       14796
+2026-12-21 08:19:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4857       11632         272        4057       15141
+2026-12-21 08:20:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5276       11210         273        4062       14722
+2026-12-21 08:20:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5188       11295         251        4042       14810
+2026-12-21 08:21:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5172       11310         245        4036       14826
+2026-12-21 08:21:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        3846       12635         245        4037       16152
+2026-12-21 08:22:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4531       11887         250        4106       15467
+2026-12-21 08:22:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4934       11482         259        4117       15064
+2026-12-21 08:23:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5472       10942         271        4130       14526
+2026-12-21 08:23:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4755       12124         287        3681       15243
+2026-12-21 08:24:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5128       11740         272        3678       14870
+2026-12-21 08:24:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5130       11636         274        3781       14868
+2026-12-21 08:25:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4714       11675         269        4154       15284
+2026-12-21 08:25:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        3959       12445         249        4118       16039
+2026-12-21 08:26:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5834       11007         262        3694       14165
+2026-12-21 08:26:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4900       11853         256        3776       15098
+2026-12-21 08:27:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5604       11146         274        3797       14394
+2026-12-21 08:27:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5081       11294         285        4183       14917
+2026-12-21 08:28:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5169       11206         265        4163       14829
+2026-12-21 08:28:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5523       10851         271        4169       14475
+2026-12-21 08:29:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5506       10868         245        4144       14492
+2026-12-21 08:29:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5609       10765         255        4154       14389
+2026-12-21 08:30:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4330       12509         267        3701       15668
+2026-12-21 08:30:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4981       11850         269        3713       15018
+2026-12-21 08:31:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5291       11452         279        3809       14707
+2026-12-21 08:31:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4911       11459         297        4201       15087
+2026-12-21 08:32:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5242       11124         281        4189       14756
+2026-12-21 08:32:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5511       10854         264        4173       14487
+2026-12-21 08:33:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5687       10679         264        4171       14311
+2026-12-21 08:33:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4072       12293         245        4154       15926
+2026-12-21 08:34:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        3905       12459         239        4148       16093
+2026-12-21 08:34:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5116       11712         278        3724       14882
+2026-12-21 08:35:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5762       11040         269        3741       14236
+2026-12-21 08:35:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6134       10595         290        3834       13864
+2026-12-21 08:36:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5239       11118         276        4194       14759
+2026-12-21 08:36:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5724       10628         270        4191       14274
+2026-12-21 08:37:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4293       12059         231        4152       15705
+2026-12-21 08:37:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4582       11769         248        4171       15416
+2026-12-21 08:38:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4488       11861         241        4165       15510
+2026-12-21 08:38:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4394       11947         226        4158       15604
+2026-12-21 08:39:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4603       12225         281        3728       15395
+2026-12-21 08:39:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5426       11371         270        3746       14572
+2026-12-21 08:40:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5452       11258         268        3831       14546
+2026-12-21 08:40:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4705       11626         260        4202       15293
+2026-12-21 08:41:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4261       12066         245        4190       15737
+2026-12-21 08:41:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4588       11738         255        4203       15410
+2026-12-21 08:42:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6675       10115         307        3790       13323
+2026-12-21 08:42:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5676       11016         271        3852       14322
+2026-12-21 08:43:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5250       11525         255        3756       14749
+2026-12-21 08:43:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5829       10913         254        3786       14169
+2026-12-21 08:44:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6061       10623         273        3862       13937
+2026-12-21 08:44:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6481        9824         289        4258       13517
+2026-12-21 08:45:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5788       10515         279        4250       14210
+2026-12-21 08:45:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5893       10321         278        4338       14105
+2026-12-21 08:46:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5912       10301         254        4313       14086
+2026-12-21 08:46:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6013       10455         266        4071       13986
+2026-12-21 08:47:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4990       11463         263        4083       15008
+2026-12-21 08:47:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5818       10484         274        4246       14181
+2026-12-21 08:48:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6633        8580         296        5357       13366
+2026-12-21 08:48:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6279        8263         294        6026       13719
+2026-12-21 08:49:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5464        8231         299        6877       14534
+2026-12-21 08:49:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5211        8618         286        6729       14787
+2026-12-21 08:50:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4852        8959         269        6732       15146
+2026-12-21 08:50:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4448        9385         251        6690       15550
+2026-12-21 08:51:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4688        9136         248        6697       15310
+2026-12-21 08:51:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4988       11724         270        3833       15010
+2026-12-21 08:52:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6931        9716         310        3937       13067
+2026-12-21 08:52:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5960       10602         274        3986       14038
+2026-12-21 08:53:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6085       10396         266        4059       13914
+2026-12-21 08:53:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5521       10665         255        4342       14478
+2026-12-21 08:54:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5437       10663         271        4445       14561
+2026-12-21 08:54:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5824       10274         273        4448       14174
+2026-12-21 08:55:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6151       10148         277        4252       13847
+2026-12-21 08:55:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5757       10536         312        4292       14241
+2026-12-21 08:56:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6320        9947         266        4273       13679
+2026-12-21 08:56:32
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5957       10250         287        4353       14042
+2026-12-21 08:57:02
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5212        9250         256        6068       14786
+2026-12-21 08:57:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5103        9240         280        6210       14895
+2026-12-21 08:58:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4809        8903         280        6842       15189
+2026-12-21 08:58:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5151        8647         301        6776       14847
+2026-12-21 08:59:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5091        8712         301        6771       14907
+2026-12-21 08:59:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4705        9090         262        6740       15293
+2026-12-21 09:00:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4573        9220         249        6730       15425
+2026-12-21 09:00:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4316        9477         231        6712       15682
+2026-12-21 09:01:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4665        9125         264        6748       15333
+2026-12-21 09:01:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4569        9217         243        6730       15429
+2026-12-21 09:02:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4515        9266         256        6748       15483
+2026-12-21 09:02:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4308        9470         239        6734       15690
+2026-12-21 09:03:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4282        9494         223        6721       15716
+2026-12-21 09:03:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        3841        9935         219        6717       16158
+2026-12-21 09:04:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        3925        9850         241        6740       16073
+2026-12-21 09:04:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4630        9140         263        6766       15368
+2026-12-21 09:05:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4587        9181         273        6780       15412
+2026-12-21 09:05:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4513        9251         291        6801       15485
+2026-12-21 09:06:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4228        9534         247        6758       15770
+2026-12-21 09:06:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4300        9461         242        6753       15698
+2026-12-21 09:07:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4633        9130         256        6766       15365
+2026-12-21 09:07:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5622        6974         347        8026       14377
+2026-12-21 09:08:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5706        6676         349        8241       14293
+2026-12-21 09:08:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        6369        5827         334        8411       13629
+2026-12-21 09:09:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5543        7216         339        7853       14455
+2026-12-21 09:09:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5529        7047         352        8050       14469
+2026-12-21 09:10:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5360        7097         324        8142       14638
+2026-12-21 09:10:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4818        7624         297        8129       15180
+2026-12-21 09:11:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4534        7885         292        8146       15464
+2026-12-21 09:11:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5771        5848         357        9012       14227
+2026-12-21 09:12:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5849        5569         319        9175       14149
+2026-12-21 09:12:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5729        5504         340        9380       14269
+2026-12-21 09:13:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5369        6874         334        8365       14629
+2026-12-21 09:13:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4738        7329         310        8517       15260
+2026-12-21 09:14:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4597        7360         308        8624       15401
+2026-12-21 09:14:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4712        7089         315        8787       15286
+2026-12-21 09:15:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4665        6983         300        8926       15333
+2026-12-21 09:15:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4480        7026         290        9058       15518
+2026-12-21 09:16:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4649        6786         283        9122       15350
+2026-12-21 09:16:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4541        6889         278        9121       15457
+2026-12-21 09:17:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4596        6831         274        9120       15402
+2026-12-21 09:17:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4373        7007         260        9154       15626
+2026-12-21 09:18:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4230        6481         285        9851       15768
+2026-12-21 09:18:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4537        5203         278       10812       15461
+2026-12-21 09:19:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4734        4967         316       10889       15264
+2026-12-21 09:19:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5776        3866         633       11265       14222
+2026-12-21 09:20:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5843        3796         519       11154       14155
+2026-12-21 09:20:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5763        3874         606       11243       14235
+2026-12-21 09:21:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5302        4335         469       11105       14696
+2026-12-21 09:21:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5647        3989         583       11220       14351
+2026-12-21 09:22:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5401        4235         439       11076       14597
+2026-12-21 09:22:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5976        3658         613       11253       14022
+2026-12-21 09:23:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5369        4265         428       11067       14630
+2026-12-21 09:23:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5856        3778         606       11246       14143
+2026-12-21 09:24:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5521        4111         481       11122       14477
+2026-12-21 09:24:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5540        4092         622       11263       14459
+2026-12-21 09:25:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5481        4149         500       11143       14517
+2026-12-21 09:25:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4887        4743         284       10927       15111
+2026-12-21 09:26:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5161        4467         306       10951       14838
+2026-12-21 09:26:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5785        3842         635       11282       14213
+2026-12-21 09:27:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4745        4875         270       10923       15253
+2026-12-21 09:27:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5368        4246         541       11201       14630
+2026-12-21 09:28:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5795        3817         697       11359       14203
+2026-12-21 09:28:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5625        3985         676       11340       14373
+2026-12-21 09:29:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5522        4088         568       11231       14476
+2026-12-21 09:29:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5988        3620         694       11360       14010
+2026-12-21 09:30:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5802        3804         565       11233       14196
+2026-12-21 09:30:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5975        3607         695       11386       14023
+2026-12-21 09:31:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5539        4057         434       11110       14459
+2026-12-21 09:31:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5882        3713         585       11264       14116
+2026-12-21 09:32:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5576        4017         353       11034       14422
+2026-12-21 09:32:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5103        4487         275       10959       14895
+2026-12-21 09:33:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5071        4931         393       10665       14928
+2026-12-21 09:33:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5964        4035         684       10958       14034
+2026-12-21 09:34:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4302        5704         237       10506       15696
+2026-12-21 09:34:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4362        5642         235       10504       15636
+2026-12-21 09:35:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4368        5635         249       10520       15630
+2026-12-21 09:35:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4575        5427         258       10530       15423
+2026-12-21 09:36:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4234        5767         234       10506       15764
+2026-12-21 09:36:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4228        5773         227       10499       15770
+2026-12-21 09:37:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4339        5662         230       10502       15659
+2026-12-21 09:37:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4479        5521         254       10528       15519
+2026-12-21 09:38:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4208        5790         225       10500       15791
+2026-12-21 09:38:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4240        5758         228       10504       15758
+2026-12-21 09:39:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4288        5708         237       10514       15710
+2026-12-21 09:39:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4092        5904         231       10508       15906
+2026-12-21 09:40:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4308        5686         239       10519       15690
+2026-12-21 09:40:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4136        5757         228       10608       15862
+2026-12-21 09:41:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4476        5415         253       10636       15522
+2026-12-21 09:41:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4501        5389         250       10634       15497
+2026-12-21 09:42:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4231        5659         238       10622       15767
+2026-12-21 09:42:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4301        5579         238       10631       15697
+2026-12-21 09:43:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4079        5800         229       10623       15919
+2026-12-21 09:43:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4579        5042         233       10886       15419
+2026-12-21 09:44:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5482        4092         258       10958       14516
+2026-12-21 09:44:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        5791        3685         255       11053       14208
+2026-12-21 09:45:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4595        4497         252       11434       15404
+2026-12-21 09:45:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4340        4751         228       11412       15658
+2026-12-21 09:46:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4069        5022         232       11414       15930
+2026-12-21 09:46:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        3908        5183         219       11401       16090
+2026-12-21 09:47:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4042        5047         222       11405       15956
+2026-12-21 09:47:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        3993        5097         225       11409       16005
+2026-12-21 09:48:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        3834        5257         242       11426       16164
+2026-12-21 09:48:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4713        4020         364       11904       15286
+2026-12-21 09:49:03
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4044        4677         245       11797       15954
+2026-12-21 09:49:33
+               total        used        free      shared  buff/cache   available
+Mem:           19999        4618        3927         296       12025       15380
+validation exited

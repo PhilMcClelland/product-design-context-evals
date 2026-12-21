@@ -1,0 +1,29 @@
+{
+ "06-payment-after": {
+  "query": "?user=bookkeeper",
+  "path": "Ledger \u2192 click INV-0029 \u2192 Record payment \u2192 side panel: Amount that arrived 600 (auto-allocates 600.00 to INV-0029) \u2192 Record payment \u2192 'Recorded $600.00 from Ashby Architects.'; INV-0029 left to pay $600.00",
+  "steps": [
+   {
+    "click": "ledger"
+   },
+   {
+    "click": "INV-0029"
+   },
+   {
+    "click": "record payment"
+   },
+   {
+    "fill": "amount that arrived|amount",
+    "value": "600"
+   },
+   {
+    "click": "record payment",
+    "last": true
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "expect": "paid"
+ }
+}

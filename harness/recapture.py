@@ -7,6 +7,12 @@ Usage: python3 -I harness/recapture.py runs/<batch> <label> [--tests <tests_labe
   --tests   which tests-<tests_label>.json to check the screens against (default: the same label). Run rescore first.
   --check-only  capture nothing; rewrite each consistency.json from the screens already in screens-<label>/
   --tests-file <name>  check against this file in the run directory instead (e.g. tests.json, the build-time score)
+  --paths <dir>  after capturing a run in --only, follow <dir>/<shown id>.json with harness/pathcap.mjs for the states the
+                 capture didn't reach (a recorded by-eye click path); each is marked "captured_by": "by-eye path"
+  --only <file>  capture only the runs named in this JSON file (a list of shown ids, or of objects with an "id"), so a
+                 blind batch is driven from a worklist of opaque ids; with --from <label>, every other run gets a copy of
+                 its screens-<label> (if it has none yet) and only has its consistency.json recomputed, so the new label
+                 is one complete set
 Why: the pilot's screenshots were taken at build time by the v1.1 STATES code, which missed states the later tests
 reach (docs/notebook/2026-12-14-judge-review.md). The judge must see what the tests saw.
 
@@ -58,16 +64,31 @@ def main():
     shard = tuple(map(int, sys.argv[sys.argv.index("--shard") + 1].split("/"))) if "--shard" in sys.argv else (0, 1)
     if not (0 <= shard[0] < shard[1] <= 4):
         sys.exit(f"--shard k/n needs 0 <= k < n <= 4, got {shard[0]}/{shard[1]}")
+    only = None
+    if "--only" in sys.argv:
+        raw = json.loads(Path(sys.argv[sys.argv.index("--only") + 1]).read_text())
+        only = {x["id"] if isinstance(x, dict) else x for x in raw}
+    src = sys.argv[sys.argv.index("--from") + 1] if "--from" in sys.argv else None
     for i, run in enumerate(sorted(p for p in batch.iterdir() if (p / "manifest.json").exists())):
         if i % shard[1] != shard[0]:
             continue
         out = run / folder
-        if "--check-only" in sys.argv:  # recompute consistency.json from the screens already captured
+        check_only = "--check-only" in sys.argv
+        if only is not None and shown(batch, run) not in only:
+            if not src:
+                continue
+            if not (out / "screens.json").exists():
+                if not (run / f"screens-{src}" / "screens.json").exists():
+                    print(f"{shown(batch, run)}: ERROR no screens-{src} to copy", flush=True)
+                    continue
+                shutil.copytree(run / f"screens-{src}", out, dirs_exist_ok=True)
+            check_only = True  # copied, not captured: only its consistency is recomputed
+        if check_only:  # recompute consistency.json from the screens already captured
             if not (out / "screens.json").exists():
                 continue
         elif "--resume" in sys.argv and (out / "screens.json").exists():
             continue
-        if out.exists() and "--check-only" not in sys.argv:
+        if out.exists() and not check_only:
             used = judged_on(run, folder)
             if used:
                 print(f"{shown(batch, run)}: REFUSED: {folder} is what {used} judged; capture under a new label", flush=True)
@@ -75,14 +96,14 @@ def main():
             shutil.rmtree(out)  # our own derived folder for this label only, not yet judged; screens/ is never touched
         m = json.loads((run / "manifest.json").read_text())
         ws = Path.home() / "<workdir>" / "w" / m["workspace_id"] / "repo"
-        if "--check-only" in sys.argv:
+        if check_only:
             pass
         elif m.get("diff_sha256") and workspace_digest(ws) != m["diff_sha256"]:
             print(f"{shown(batch, run)}: SKIPPED: workspace diff no longer matches the build's diff_sha256", flush=True)
             continue
         err = ""
         try:
-            if "--check-only" not in sys.argv:
+            if not check_only:
                 p = subprocess.run(["node", str(ROOT / "harness" / "screenshot.mjs"), str(ws), str(out), m["spec"]],
                                    cwd=ROOT / "harness", capture_output=True, text=True, timeout=900)
                 err = (p.stderr or p.stdout)[-300:]
@@ -91,6 +112,16 @@ def main():
         if not (out / "screens.json").exists():
             print(f"{shown(batch, run)}: ERROR no screens.json ({err})", flush=True)
             continue
+        plan = Path(sys.argv[sys.argv.index("--paths") + 1]) / f"{shown(batch, run)}.json" if "--paths" in sys.argv else None
+        if plan and plan.exists() and not check_only:
+            got = json.loads((out / "screens.json").read_text())["states"]
+            todo = {k: v for k, v in json.loads(plan.read_text()).items() if not got.get(k, {}).get("reached")}
+            if todo:
+                tmp = out / ".pathplan.json"; tmp.write_text(json.dumps(todo))
+                p = subprocess.run(["node", str(ROOT / "harness" / "pathcap.mjs"), str(ws), str(out), str(tmp)],
+                                   cwd=ROOT / "harness", capture_output=True, text=True, timeout=900)
+                tmp.unlink(missing_ok=True)
+                print(f"{shown(batch, run)}: by-eye paths: {p.stdout.strip().replace(chr(10), '; ')}", flush=True)
         states = json.loads((out / "screens.json").read_text())["states"]
         tf = run / (sys.argv[sys.argv.index("--tests-file") + 1] if "--tests-file" in sys.argv else f"tests-{tests_label}.json")
         if not tf.exists():

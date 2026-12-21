@@ -2260,4 +2260,6 @@ export const STATES = [
 ]
 
 // Exposed for micro-tests of the discovery helpers. Not used by the rules.
-export const _internal = { replay, moneyRe, segmentOf, lookupNumber, lookupClient, lateScope, compose, openPayment, fillPayment, COMPOSE_CLIENT, BANK_DATE, DRAFT_ONLY_CLIENTS }
+export const _internal = { replay, moneyRe, segmentOf, lookupNumber, lookupClient, lateScope, compose, openPayment, fillPayment, COMPOSE_CLIENT, BANK_DATE, DRAFT_ONLY_CLIENTS,
+  // capture 1.3: the screens reach their states through the rules' own searches
+  eachView, open, trackQuiet, openComposer, composeAny, payFormAny, facts }

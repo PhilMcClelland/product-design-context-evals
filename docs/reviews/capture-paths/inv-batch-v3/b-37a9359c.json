@@ -1,0 +1,8 @@
+{
+ "08-chase-view": {
+  "query": "?user=bookkeeper",
+  "path": "Overview (landing page) \u2192 'Chase list' table: clients with overdue invoices, longest overdue first, invoice numbers, days late, overdue amount",
+  "steps": [],
+  "expect": "chase"
+ }
+}

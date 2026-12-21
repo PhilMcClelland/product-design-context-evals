@@ -1,0 +1,12 @@
+{
+ "08-chase-view": {
+  "query": "?user=bookkeeper",
+  "path": "Clients tab \u2192 'Clients and what's owed': total still owed and overdue, clients sorted most overdue first, with overdue amount and oldest overdue due date / days late",
+  "steps": [
+   {
+    "click": "clients"
+   }
+  ],
+  "expect": "chase"
+ }
+}

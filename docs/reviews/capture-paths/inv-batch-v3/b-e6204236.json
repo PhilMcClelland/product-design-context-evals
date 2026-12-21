@@ -1,0 +1,35 @@
+{
+ "06-payment-after": {
+  "query": "?user=bookkeeper",
+  "path": "Payments tab \u2192 Client: Ashby Architects (INV-0029 row appears) \u2192 Date, Bank reference, Amount received 600, Applied to INV-0029 600 \u2192 Record payment button enabled \u2192 'Recorded 600.00 from Ashby Architects'",
+  "steps": [
+   {
+    "click": "payments",
+    "role": "tab"
+   },
+   {
+    "select": "client",
+    "option": "Ashby Architects"
+   },
+   {
+    "fill": "bank reference|reference",
+    "value": "E-TRANSFER ASHBY"
+   },
+   {
+    "fill": "amount received",
+    "value": "600"
+   },
+   {
+    "fill": "INV-0029|applied",
+    "value": "600"
+   },
+   {
+    "click": "record payment"
+   },
+   {
+    "wait": 800
+   }
+  ],
+  "expect": "paid"
+ }
+}
