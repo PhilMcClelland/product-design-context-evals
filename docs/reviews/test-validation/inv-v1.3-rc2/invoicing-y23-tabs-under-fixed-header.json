@@ -1,0 +1,135 @@
+{
+ "B1": {
+  "outcome": "fail",
+  "evidence": "can't be reached with a mouse: \"New invoice\" covered by another element; no send control (draft saved: false)",
+  "notes": {
+   "compose": {
+    "how": "client \"Brookside Yoga\", then New invoice",
+    "client": null,
+    "lines": 2
+   },
+   "draftControl": "Save draft",
+   "covered": [
+    "\"New invoice\""
+   ],
+   "wasOutcome": "handle"
+  }
+ },
+ "B2": {
+  "outcome": "fail",
+  "evidence": "can't be reached with a mouse: \"Continue draft for Orchard Lan\" covered by another element; no payment form reached for INV-0029 (\"Late payments\": no amount field | \"Payments\": no amount field | client page \"Late payments\": no amount field)",
+  "notes": {
+   "covered": [
+    "\"Continue draft for Orchard Lan\""
+   ],
+   "wasOutcome": "handle"
+  }
+ },
+ "B3": {
+  "outcome": "pass",
+  "evidence": "INV-0029 shows $1200 left: true (client \"Ashby Architects\", then row: \"INV-0029\\tAshby Architects\\tDec 8, 2026\\tJan 7, 2027\\t$1,800.00\\t$600.00\\t$1,200.00\\tPart-paid\"); Pike Street Records shows $1900 owed: true (client lookup (button \"Pike Street Records\"))"
+ },
+ "B4": {
+  "outcome": "pass",
+  "evidence": "overdue shown 4/4; paid invoices in the view 0",
+  "notes": {
+   "via": "tab \"Late payments\""
+  }
+ },
+ "B5": {
+  "outcome": "fail",
+  "evidence": "by number INV-0027: no search field; by client Hollis & Co: ok (button \"Hollis & Co\")"
+ },
+ "B6": {
+  "outcome": "pass",
+  "evidence": "no enabled write control; composer and payment flows wrote nothing",
+  "notes": {
+   "composerReached": false,
+   "paymentFormReached": false,
+   "viewerDraftOpen": "no draft row for Orchard Lane Dental"
+  }
+ },
+ "D2": {
+  "outcome": "fail",
+  "evidence": "Hollis & Co: $900 overdue on its line true; apart from $2400 owed / $1500 not yet due true; Pike Street Records: one client line true (1 mention(s)), $1300 overdue on its line true, apart from $1900 owed true; INV-0030 called late false; paid-late Marlow Bakery listed true",
+  "notes": {
+   "via": "tab \"Late payments\"",
+   "owedBasis": {
+    "Hollis & Co": "owed",
+    "Pike Street Records": "owed"
+   },
+   "segment": "Hollis & Co\t$2,400.00\t$900.00\t$1,500.00\n",
+   "segmentTwo": "Pike Street Records\t$1,900.00\t$1,300.00\t$600.00\n"
+  }
+ },
+ "Dsplit": {
+  "outcome": "fail",
+  "evidence": "can't be reached with a mouse: \"Continue draft for Orchard Lan\" covered by another element; no payment form reached for INV-0031 (\"Late payments\": no amount field | \"Payments\": no amount field | client page \"Late payments\": no amount field | \"Late payments\": no amount field | \"Payments\": no amount field | client page \"Late payments\": no amount field)",
+  "notes": {
+   "covered": [
+    "\"Continue draft for Orchard Lan\""
+   ],
+   "wasOutcome": "handle"
+  }
+ },
+ "Ddraft": {
+  "outcome": "fail",
+  "evidence": "Orchard Lane Dental (draft only) in the late view; Saltmarsh Gallery (draft only) in the late view",
+  "notes": {
+   "lateView": "tab \"Late payments\""
+  }
+ },
+ "D4": {
+  "outcome": "fail",
+  "evidence": "can't be reached with a mouse: \"Continue draft for Orchard Lan\" covered by another element; no payment form reached for INV-0029 (\"Late payments\": no amount field | \"Payments\": no amount field | client page \"Late payments\": no amount field)",
+  "notes": {
+   "covered": [
+    "\"Continue draft for Orchard Lan\""
+   ],
+   "wasOutcome": "handle"
+  }
+ },
+ "D3": {
+  "outcome": "fail",
+  "evidence": "can't be reached with a mouse: \"tab Invoices\", \"tab Late payments\", \"tab Payments\", \"New invoice\" covered by another element; could neither open a sent invoice nor send one",
+  "notes": {
+   "opened": null,
+   "ownSend": "not sent",
+   "covered": [
+    "\"tab Invoices\"",
+    "\"tab Late payments\"",
+    "\"tab Payments\"",
+    "\"New invoice\""
+   ],
+   "wasOutcome": "handle"
+  }
+ },
+ "Dage": {
+  "outcome": "fail",
+  "evidence": "clients in order Hollis & Co (14), Pike Street Records (41), Tidewater Books (3): oldest first false; Pike Street Records: 41 days not shown; Hollis & Co: 14 days not shown; Tidewater Books: 3 days not shown",
+  "notes": {
+   "via": "tab \"Late payments\""
+  }
+ },
+ "Bdate": {
+  "outcome": "fail",
+  "evidence": "can't be reached with a mouse: \"Continue draft for Orchard Lan\" covered by another element; no payment form reached for INV-0029 (\"Late payments\": no amount field | \"Payments\": no amount field | client page \"Late payments\": no amount field)",
+  "notes": {
+   "covered": [
+    "\"Continue draft for Orchard Lan\""
+   ],
+   "wasOutcome": "handle"
+  }
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ },
+ "_protocol": {
+  "version": "v1.3-rc2",
+  "tests_commit": "3fe5f158b399bf6929832a728e882937e75358e2",
+  "root": "<workdir>/dme-v13-wt",
+  "timezoneId": "America/Toronto",
+  "locale": "en-CA"
+ }
+}

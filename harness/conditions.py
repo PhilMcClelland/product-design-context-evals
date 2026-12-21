@@ -8,7 +8,7 @@ declare as different:
   - "context": what the workspace holds (harness/prepare.py places it);
   - stages marked "treatment": true (registered conditions: only review_loop, C3/C4's verification loop);
   - "check_modes": whether each check stage only measures or gates (resumes the builder once on failure). Registered
-    conditions all use REGISTERED_MODES (api_gate gates, the rest measure). Conditions from --exploratory <dir> are
+    conditions all use REGISTERED_MODES (api_gate and render_gate gate, the rest measure). Conditions from --exploratory <dir> are
     checked together with the registered ones and may declare other modes and other treatment stages.
 Every other stage must be the same stage with the same parameters, in the same order, in every condition. A mode
 written inside a stage, rather than declared in check_modes, fails the check.
@@ -30,7 +30,7 @@ CONTEXT = {  # key -> allowed values
 STAGES = {f.stem for f in (ROOT / "harness" / "stages").glob("*.py") if f.stem != "__init__"}
 CHECKS = {f.stem for f in (ROOT / "harness" / "checks").glob("*.py") if f.stem != "__init__"}
 MODES = {"measure", "gate"}
-REGISTERED_MODES = {"api_gate": "gate", "ai_tells": "measure", "design_context_ui": "measure"}
+REGISTERED_MODES = {"api_gate": "gate", "render_gate": "gate", "ai_tells": "measure", "design_context_ui": "measure"}
 REGISTERED_TREATMENTS = {"review_loop"}
 STAGE_KEYS = {"stage", "check", "treatment", "budget_usd", "max_passes", "reviewer_gets_design_docs"}
 
@@ -119,8 +119,9 @@ def check(conds: dict[str, dict], exploratory: frozenset = frozenset()) -> list[
             for a, b in zip(mine, ref):
                 if a != b:
                     p.append(f"{n}: base stage {names([a])[0]} is {a} but {ref_name}'s is {b}")
-        if "api_gate" not in names(mine):
-            p.append(f"{n}: no api_gate check (every arm gets it)")
+        for g in ("api_gate", "render_gate"):  # base pipeline v3 (docs/prereg.md, Amendment 2026-12-19)
+            if g not in names(mine):
+                p.append(f"{n}: no {g} check (every arm gets it)")
     return p
 
 

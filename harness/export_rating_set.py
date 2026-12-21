@@ -2,8 +2,9 @@
 """Export a blind rating set (format critique-set/1) for the public rating site (codekettle `critique`).
 
 Usage: python3 -I harness/export_rating_set.py runs/<batch> --out <dir> --set <set-id>
+  --tests: which test results the coverage gate reads (default tests.json; e.g. tests-v1.4.json after a re-score).
            [--question "Overall, which build serves Juniper & Rye's team better?"]
-           [--repeats N|all] [--screens <folder>] [--catch W:Y:JOB[,JOB] ...] [--catch-dir <dir>] [--no-catch] [--no-gate]
+           [--repeats N|all] [--screens <folder>] [--tests <file>] [--catch W:Y:JOB[,JOB] ...] [--catch-dir <dir>] [--no-catch] [--no-gate]
 
 Writes <dir>/manifest.json and <dir>/img/<24 hex>.png. The site must never learn run names, conditions, systems or
 which side was the treatment, so this script:
@@ -74,11 +75,11 @@ def default_catch_jobs(spec, y):
 
 
 def parse_args(argv):
-    a = {"repeats": "10", "screens": "screens", "catch": [], "catch_dir": None, "no_catch": False, "question": None}
+    a = {"repeats": "10", "screens": "screens", "tests": "tests.json", "catch": [], "catch_dir": None, "no_catch": False, "question": None}
     pos, i = [], 0
     while i < len(argv):
         k = argv[i]
-        if k in ("--out", "--set", "--question", "--repeats", "--screens", "--catch-dir"):
+        if k in ("--out", "--set", "--question", "--repeats", "--screens", "--catch-dir", "--tests"):
             if i + 1 >= len(argv):
                 fail(f"{k} needs a value")
             a[k[2:].replace("-", "_")] = argv[i + 1]
@@ -109,7 +110,7 @@ STATE_RULE = {"invoicing": {"01-compose-empty": "B1", "02-compose-filled": "B1",
                             "09-viewer-lookup-number": "B5", "10-viewer-lookup-client": "B5"}}
 
 
-def coverage_gate(spec, batch, runs, folder):
+def coverage_gate(spec, batch, runs, folder, tests_file="tests.json"):
     """Refuse a rating set that would show raters a gap our pipeline caused (2026-12-17, Phil: "we shouldn't be asking
     people to rate something against nothing"). A screen may be missing only when the build genuinely can't do it:
     its rule failed, or a person checked it by eye and recorded `cannot` in <folder>/resolved.json. Missing screens on a
@@ -121,7 +122,8 @@ def coverage_gate(spec, batch, runs, folder):
     capture, unresolved = 0, 0
     for run in sorted(set(runs)):
         states = read_states(batch / run / folder) or {}
-        tests = json.loads((batch / run / "tests.json").read_text())
+        tests = json.loads((batch / run / tests_file).read_text())
+        tests = tests.get("results", tests)
         rf = batch / run / folder / "resolved.json"
         resolved = json.loads(rf.read_text()) if rf.exists() else {}
         for sid, rule in rules.items():
@@ -273,7 +275,7 @@ def build(a):
         wr, used, items, missing = Writer(tmp / "img"), set(), [], 0
         folder = a["screens"]
         if not a.get("no_gate"):
-            coverage_gate(spec, batch, [r for p in pairs for r in (p["left"], p["right"])], folder)
+            coverage_gate(spec, batch, [r for p in pairs for r in (p["left"], p["right"])], folder, a["tests"])
         pair_items, dropped = [], 0
         for p in pairs:
             sides = {}

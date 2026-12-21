@@ -1,0 +1,2 @@
+STOPPED at 17 of 66 pages (2026-12-19).
+w6-ledger-filters D-split changed pass -> fail: item 42 widened a split form that already held its total onto another submit. Fixed in v1.4-rc2 (acceptance.md item 44). The 16 other finished pages matched.

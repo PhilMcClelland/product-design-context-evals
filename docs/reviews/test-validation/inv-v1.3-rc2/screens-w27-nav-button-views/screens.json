@@ -1,0 +1,103 @@
+{
+ "capture": {
+  "file": "capture.mjs",
+  "version": "1.2"
+ },
+ "states": {
+  "01-compose-empty": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-compose-filled": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "03-before-send": {
+   "reached": true,
+   "asked": false,
+   "native": false,
+   "via": "rule B1's path (Send invoice)",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "04-after-send": {
+   "reached": true,
+   "via": "rule B1's path (Send invoice)",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "05-payment-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "06-payment-after": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "07-chase-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "08-chase-view": {
+   "reached": true,
+   "via": "heading",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "09-viewer-lookup-number": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-viewer-lookup-client": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  }
+ }
+}

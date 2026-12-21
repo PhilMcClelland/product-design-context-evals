@@ -22,7 +22,9 @@ def run(state: dict, params: dict, d: Path) -> dict:
     rec = {"check": name, "mode": mode, "skipped": chk.skip(repo, spec), "before": None, "resumed": False, "after": None}
     if not rec["skipped"]:
         rec["before"] = chk.run(repo, spec)
-        if mode == "gate" and not rec["before"]["pass"]:
+        if mode == "gate" and not rec["before"]["pass"] and rec["before"].get("harness_error"):
+            rec["resume_skipped"] = "the check itself failed (harness_error), not the build"
+        elif mode == "gate" and not rec["before"]["pass"]:
             if session:
                 msg = chk.resume_message(rec["before"], spec)
                 (d / "prompt.md").write_text(msg + "\n")
@@ -37,8 +39,11 @@ def run(state: dict, params: dict, d: Path) -> dict:
                 rec["after"] = chk.run(repo, spec)
             else:
                 rec["resume_skipped"] = "no session to resume"
-    final = rec["after"] or rec["before"]
-    rec["summary"] = ("skipped" if rec["skipped"] else
+    final = rec["after"] or rec["before"] or {}
+    rec["summary"] = ("skipped" if rec["skipped"] else "harness error" if final.get("harness_error") else
                       f"{'pass' if rec['before']['pass'] else 'fail'}" + (f" -> {'pass' if final['pass'] else 'fail'} after resume" if rec["resumed"] else ""))
     (d / "result.json").write_text(json.dumps(rec, indent=1) + "\n")
+    if hasattr(chk, "MEASURES_FILE") and not rec["skipped"]:  # a check's measures, apart from its pass/fail, for analysis
+        (d / chk.MEASURES_FILE).write_text(json.dumps({"check": name, "before": chk.measures(rec["before"]),
+                                                       "after": chk.measures(rec["after"]) if rec["after"] else None}, indent=1) + "\n")
     return {"checks": {**state.get("checks", {}), name: rec}, "session": session, "cost_turns": cost_turns}

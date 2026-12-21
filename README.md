@@ -42,19 +42,19 @@ Each rung adds one practice to the one below. Built rungs are measured against t
 | 6 | + checks that feed back into the build | C3, C4 |
 
 - **Context or step.** Rungs 0 to 4 are what the agent knows; rungs 5 and 6 will be steps that turn one output into another.
-- **Base practice under every rung.** Deterministic checks run for every condition: typecheck, lint, and a gate that sends a build back once if it never calls the API a job in the brief needs.
+- **Base practice under every rung.** Deterministic checks run for every condition: typecheck, lint, a gate that sends a build back once if it never calls the API a job in the brief needs, and a render check that sends it back once if the page goes blank or a tab can't be clicked.
 - **Claims are labelled by their evidence:** **confirmed** (a registered test passed), **supported** (an exploratory result with a clear interval) or **suggested** (a direction we haven't tested).
 - **Next.** Once the rungs that matter most are clear, the next question is how best to author each one.
 - **Cost beside every result.** Each build records its agent cost, tokens, turns and time per step, and the size of the context it was handed. What each rung takes a team to write is logged in [`docs/costs/authoring.md`](docs/costs/authoring.md).
 
-## Where it stands (2026-12-18)
+## Where it stands (2026-12-21)
 
 | Stage | Status |
 |---|---|
 | Pre-registration | Committed 2026-12-12, before the first build: [`docs/prereg.md`](docs/prereg.md). Every later change is dated and reasoned in [`docs/decisions.md`](docs/decisions.md) |
-| **Invoicing**: a thin brief whose domain rules are held back, so only the semantics carry them | Hidden tests v1.1 validated against 41 of 41 hand-written pages; v1.2 (one rule widened) is in validation. The first 208-build batch is kept as protocol development: 62 of its 153 main-condition builds (41%) missed a job the brief names, unevenly across conditions. A diagnosis after the fact found most read our instruction "Build this page" as one screen among several, and 11 were our test missing a screen the build had. Pipeline v2 is registered (a clearer brief, the API gate, a staged pipeline); a shakedown next, then a rebuild |
+| **Invoicing**: a thin brief whose domain rules are held back, so only the semantics carry them | Built: 208 builds on pipeline v3, blind. Getting there took two pipeline fixes, each registered before its shakedown. v2 clarified the brief and added the API gate. v3 added a render check, because 3 builds in a 29-build shakedown crashed at runtime on props their types allowed, and the builder had no browser to see it. The v3 shakedown passed: 28 of 29 complete by eye, against a 90% bar. Hidden tests are at v1.4, validated against 66 hand-written pages. They still miss some steps that work, so correctness numbers wait for v1.5. The first 208-build batch is kept as protocol development |
 | **Issue triage** (Primer React, Atlassian, Carbon, shadcn; does semantics help less on a design system's home turf?) | Content and hidden tests frozen after matching 37 of 37 hand-written pages, three independent test reviews and an 8-build shakedown. Built on pipeline v2 |
-| **Rating** | Blind, pairwise, job by job, on a five-point A/B scale, asked only about jobs both builds can show. The author, who wrote the semantics, rates through the same site as crowd raters, who are vetted on check pairs that never reveal a build's condition. The site is live; rating starts after the rebuild. Unless vetted raters cover at least 90% of the pairs, the author's own picks are the confirmatory ones, and a result from them is reported as confirmed by the author's ratings |
+| **Rating** | Blind, pairwise, job by job, on a five-point A/B scale, asked only about jobs both builds can show. The author, who wrote the semantics, rates through the same site as crowd raters, who are vetted on check pairs that never reveal a build's condition. The site is live; the rating set is being checked so no pair shows a build against a blank screen. Unless vetted raters cover at least 90% of the pairs, the author's own picks are the confirmatory ones, and a result from them is reported as confirmed by the author's ratings |
 
 ## What would falsify the claim
 

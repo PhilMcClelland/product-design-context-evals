@@ -29,7 +29,7 @@ IQR), blind-safe.
 **Check modes** (declared per condition in `check_modes`, never inside a stage): `measure` runs the check and records it,
 never touching the build; `gate` resumes the builder's session once with the check's fixed message when it fails, then
 re-checks and records before and after (`stages/<n>-check-<name>/result.json`, `prompt.md`, `resume.jsonl`).
-Registered conditions: `api_gate` gates; `ai_tells` and `design_context_ui` measure (the latter skips cleanly unless
+Registered conditions: `api_gate` and `render_gate` gate (`render_gate`: base pipeline v3, docs/prereg.md "Amendment 2026-12-19"; the built app loaded headless, each visible button and tab pressed once, failing on a page error, a blank page or a covered tab or nav control); `ai_tells` and `design_context_ui` measure (the latter skips cleanly unless
 `docs/design/product-model.md` has a Glossary, which no current spec's semantics have).
 
 **Equality gate:** `python3 -I harness/conditions.py --check` (CI) fails unless conditions differ only in `context`,

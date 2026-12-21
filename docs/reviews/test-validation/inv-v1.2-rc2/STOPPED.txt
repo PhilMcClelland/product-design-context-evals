@@ -1,0 +1,3 @@
+STOPPED at 22 of 43 pages (2026-12-18).
+w12-drafts-section B1 changed pass -> fail with B1 code unchanged: a timing race, fixed in v1.2-rc3 (acceptance.md item 28).
+The 21 other pages finished match rc1 on every rule. Superseded by inv-v1.2-rc3 (43/43).

@@ -9,6 +9,7 @@
  },
  "check_modes": {
   "api_gate": "gate",
+  "render_gate": "gate",
   "ai_tells": "measure",
   "design_context_ui": "measure"
  },
@@ -23,6 +24,11 @@
   {
    "stage": "check",
    "check": "api_gate",
+   "budget_usd": 3.0
+  },
+  {
+   "stage": "check",
+   "check": "render_gate",
    "budget_usd": 3.0
   },
   {

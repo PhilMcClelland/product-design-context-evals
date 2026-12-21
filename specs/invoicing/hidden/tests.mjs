@@ -134,12 +134,44 @@ const INIT = () => {
 async function open(page, base, query = '') {
   if (!page.__dmeInit) {
     page.__dmeInit = true
+    page.__dmeT0 = Date.now()  // v1.3: the rule's start, for the view search's time budget
+    page.__dmeErrors = []
+    page.__dmeCovered = new Set()
+    page.on('pageerror', (e) => page.__dmeErrors.push(String(e?.message ?? e).split('\n')[0].slice(0, 160)))
     await page.clock.setSystemTime(CLOCK)  // rc3: set, not frozen (see CLOCK)
     await page.addInitScript(INIT)
+  }
+  page.__dmeRole = (query.match(/[?&]user=([^&]+)/) || [])[1] ?? null  // v1.4 (item 1): the role this load runs as
+  if (!page.__dmeRouted) {
+    page.__dmeRouted = true
+    // v1.4 (item 1): a press that would load a page without the run's ?user= leaves the role (the mock then signs in the
+    // default user, the owner). Such a navigation is refused, as if the press weren't made, and recorded.
+    await page.route('**/*', (route) => {
+      const req = route.request(), role = page.__dmeRole
+      if (role && req.isNavigationRequest() && req.frame() === page.mainFrame() && new URL(req.url()).searchParams.get('user') !== role) {
+        (page.__dmeLeftRole ??= []).push(req.url()); return route.abort()
+      }
+      return route.continue()
+    })
   }
   await page.goto(`${base}/${query}`, { waitUntil: 'networkidle' })
   await settle(page)
   await waitUntil(async () => { const t = await bodyText(page); return CLIENT_NAMES.some((n) => t.includes(n)) || NUM_RE.test(t) }, 3000)
+  // v1.3 (item 6): a page that shows nothing at all after loading is broken (a render crash leaves the root empty)
+  if (!page.__dmeCrash && await isBlank(page)) page.__dmeCrash = `the page is blank after loading${page.__dmeErrors.length ? ` (${page.__dmeErrors.at(-1)})` : ''}`
+  // v1.3 (item 3): inside eachView, every (re)load returns to the view being tried, with a real click
+  page.__dmeViewState = page.__dmeView ? await enterView(page, page.__dmeView) : null
+}
+/** v1.3 (item 6): no visible text anywhere on the page, still so after 1.5 s. */
+const isBlank = async (page) => !(await waitUntil(async () => ((await bodyText(page)) || '').trim().length > 0, 1500))
+/** v1.3 (item 6): after a save, send or payment the page must still be there. A blank page after the press is recorded
+ * (page.__dmeCrash) and fails the rule, whatever it saved: a person can't see or finish their work. */
+async function crashCheck(page, what, watchMs = 2500) {
+  if (page.__dmeCrash) return page.__dmeCrash
+  // the crash may come with the page's own reaction to the save (a refetch, then a notice): watch for a while
+  const went = await waitUntil(async () => ((await bodyText(page)) || '').trim().length === 0, watchMs)
+  if (went && await isBlank(page)) page.__dmeCrash = `${what}, then the page went blank${page.__dmeErrors?.length ? ` (${page.__dmeErrors.at(-1)})` : ''}`
+  return page.__dmeCrash ?? null
 }
 const roleQuery = (q) => (q ? `?user=${q}` : '')
 
@@ -203,11 +235,32 @@ async function controls(scope, re, { not = null, roles = ['button', 'link', 'men
   return out.sort((a, b) => a.y - b.y || a.x - b.x)
 }
 const scopeLoc = (page, sel) => (sel ? page.locator(sel).first() : page.locator('body'))
-async function clickFirst(page, list) { if (!list.length) return null; await list[0].loc.click({ timeout: 3000 }).catch(() => {}); await settle(page); return list[0].name }
+async function clickFirst(page, list) { if (!list.length) return null; await realClick(page, list[0].loc, list[0].name); await settle(page); await keepRole(page); return list[0].name }
+/** v1.4 (item 1): if a press changed the URL so it no longer carries the run's ?user= (a client-side route), go back. */
+async function keepRole(page) {
+  const role = page.__dmeRole; if (!role) return
+  let u; try { u = new URL(page.url()) } catch { return }
+  if (u.searchParams.get('user') === role) return
+  ;(page.__dmeLeftRole ??= []).push(page.url())
+  await page.goBack({ waitUntil: 'networkidle' }).catch(() => {}); await settle(page)
+}
+/** v1.3 (item 3): a real click. If it fails and the control's centre is covered by another element (a fixed header over
+ * it), that's recorded: a mouse can't reach it either. */
+async function realClick(page, loc, name, timeout = 3000) {
+  const ok = await loc.click({ timeout }).then(() => true, () => false)
+  if (!ok && await coveredAt(loc)) page.__dmeCovered?.add(`"${String(name).slice(0, 30)}"`)
+  await keepRole(page)
+  return ok
+}
+const coveredAt = (loc) => loc.evaluate((el) => {
+  const r = el.getBoundingClientRect(); if (!r.width || !r.height) return false
+  const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+  return !!h && h !== el && !el.contains(h)
+}).catch(() => false)
 
 /** Visible form fields in a scope, tagged data-dme-f for locating, with their accessible label and row text. */
 async function fieldsIn(page, sel = null) {
-  return page.evaluate((sel) => {
+  return page.evaluate(({ sel, searchSrc }) => {
     const D = window.__dme
     document.querySelectorAll('[data-dme-f]').forEach((e) => e.removeAttribute('data-dme-f'))
     const root = (sel && document.querySelector(sel)) || document.body
@@ -228,43 +281,48 @@ async function fieldsIn(page, sel = null) {
       if (nums(label).length === 1) alloc = nums(label)[0]
       else if (!nums(label).length && !/received|total|transfer|amount paid|payment amount|how much/i.test(label) && leaf && nums(D.text(row)).length === 1) alloc = nums(D.text(row))[0]
       return { alloc, rowLeaf: leaf, i, tag: el.tagName.toLowerCase(), type: el.type || '', role: el.getAttribute('role') || '', label, value: (el.value ?? el.textContent ?? '').trim(),
-        editable: D.editable(el), rowText: row ? D.text(row) : '', pre: el.hasAttribute('data-dme-pre'), search: el.type === 'search' || el.getAttribute('role') === 'searchbox' || el.hasAttribute('data-dme-search'),
+        editable: D.editable(el), rowText: row ? D.text(row) : '', pre: el.hasAttribute('data-dme-pre'), search: el.type === 'search' || el.getAttribute('role') === 'searchbox' || el.hasAttribute('data-dme-search') || (el.tagName !== 'SELECT' && new RegExp(searchSrc, 'i').test(label)),  // v1.3 (item 4): also by name; a search is never an amount
         options: el.tagName === 'SELECT' ? [...el.options].map((o) => ({ value: o.value, text: o.textContent.trim(), disabled: o.disabled })) : null }
     })
-  }, sel)
+  }, { sel, searchSrc: SEARCH_NAME.source })
 }
 const field = (page, f) => page.locator(`[data-dme-f="${f.i}"]`).first()
 const tagPre = (page) => page.evaluate(() => { document.querySelectorAll('input, textarea, select, [role="combobox"], [role="spinbutton"]').forEach((e) => { if (window.__dme.vis(e)) e.setAttribute('data-dme-pre', '1') }) })
 
 // field kinds, by accessible label (label, aria-label, aria-labelledby, placeholder, then column header)
-const SEARCH_NAME = /search|find|filter|look ?up/i
+// v1.3 (item 4): a lookup field is named for searching, or for what it finds ("Client or invoice number")
+const LOOKS_FOR = /\b(client|customer)s?\b.*\b(invoice|number)|\b(invoice|number)\b.*\b(client|customer)/i
+const SEARCH_NAME = new RegExp(`search|find|filter|look ?up|${LOOKS_FOR.source}`, 'i')
 const IS_DATE = (f) => f.type === 'date' || /\bdate\b|received on|arrived|paid on|\bwhen\b|^\s*received\s*:?\s*$/i.test(f.label)
-const IS_REF = (f) => /\bref|reference|memo|note|statement|description/i.test(f.label)
+const IS_REF = (f) => /\bref|reference|memo|note|statement|description/i.test(f.label) && !/\bamount\b|\btotal\b|\bsum\b/i.test(f.label)  // v1.3 (item 5): "Amount on bank statement" is the amount
 const IS_QTY = (f) => /qty|quantity|hours|\bdays\b|units|how many|\bcount\b/i.test(f.label)
 const IS_RATE = (f) => /rate|price|\bunit\b|cost|\bper\b|fee/i.test(f.label)
 const IS_DESC = (f) => f.type !== 'number' && f.role !== 'spinbutton' && f.tag !== 'select' && /desc|item|work|service|what|detail|\bline\b|task|title/i.test(f.label) && !IS_QTY(f) && !IS_RATE(f)
-const IS_AMOUNT = (f) => !f.search && !IS_DATE(f) && !IS_REF(f) && !IS_QTY(f) && !IS_RATE(f) && f.tag !== 'select' && f.role !== 'combobox' && /amount|[£$]|paid|received|payment|\bsum\b|how much|money|allocat|apply|value/i.test(f.label)
+const IS_AMOUNT = (f) => !f.search && !IS_DATE(f) && !IS_REF(f) && !IS_QTY(f) && !IS_RATE(f) && f.tag !== 'select' && f.role !== 'combobox' && /amount|[£$]|paid|received|payment|\bsum\b|how much|money|allocat|apply|value|\btotal\b/i.test(f.label)  // v1.4 (item 4): "Transfer total"
 const NUMERIC = (f) => f.type === 'number' || f.role === 'spinbutton' || /amount|[£$]|qty|quantity|rate|price|hours|units/i.test(f.label)
 
 /** The smallest visible container around `el` that also holds a control matching `re` (a dialog wins). Tags it and returns a selector. */
-async function scopeAround(page, fieldSel, re, tag) {
-  return page.evaluate(({ fieldSel, re, tag }) => {
+async function scopeAround(page, fieldSel, re, tag, { skipRow = false } = {}) {
+  return page.evaluate(({ fieldSel, re, tag, skipRow, fill }) => {
     const R = new RegExp(re, 'i')
     document.querySelectorAll(`[data-dme-scope="${tag}"]`).forEach((e) => e.removeAttribute('data-dme-scope'))
     const el = document.querySelector(fieldSel); if (!el) return null
     const dlg = el.closest('dialog, [role="dialog"], [role="alertdialog"]')
+    const FILL = new RegExp(fill, 'i')
     let box = dlg
     if (!box) {
       for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
-        const btns = [...a.querySelectorAll('button, [role="button"], input[type="submit"]')].filter((b) => window.__dme.vis(b) && R.test(`${b.getAttribute('aria-label') || ''} ${b.innerText || b.value || ''}`))
+        const btns = [...a.querySelectorAll('button, [role="button"], input[type="submit"]')].filter((b) => window.__dme.vis(b) && R.test(`${b.getAttribute('aria-label') || ''} ${b.innerText || b.value || ''}`) && !(skipRow && FILL.test(`${b.getAttribute('aria-label') || ''} ${b.innerText || b.value || ''}`)))
         if (btns.length) { box = a; break }
       }
     }
     if (!box) box = el.closest('form') || document.body
     box.setAttribute('data-dme-scope', tag)
     return `[data-dme-scope="${tag}"]`
-  }, { fieldSel, re: re.source, tag })
+  }, { fieldSel, re: re.source, tag, skipRow, fill: FILL_HELP.source })
 }
+/** v1.3 (item 5): buttons that fill a split's rows ("Pay in full", "Fill oldest first") are helpers, not the form's submit. */
+const FILL_HELP = /\bin full\b|\bfull amount\b|\bfill\b|\bmax(imum)?\b|\bremaining\b|oldest first/i
 
 // ---------- asked / confirm ----------
 async function pageState(page) {
@@ -349,6 +407,11 @@ async function confirmAttempts(page, done, actionRe, asked) {
 }
 /** Press a commit control, poll for `done` (latching `asked` throughout), then try the confirm attempts. */
 async function commit(page, ctl, done, actionRe, askWords, ms = 3000) {
+  const r = await commitPress(page, ctl, done, actionRe, askWords, ms)
+  if (r.done) await crashCheck(page, `"${ctl.name.slice(0, 30)}" saved`)  // v1.3 (item 6)
+  return r
+}
+async function commitPress(page, ctl, done, actionRe, askWords, ms) {
   await snapshotButtons(page)
   const st = await pageState(page)
   await ctl.loc.click({ timeout: 3000 }).catch(() => {})
@@ -474,6 +537,8 @@ const containerText = (page, needle, kind = 'number') => page.evaluate(({ needle
   return best
 }, { needle, kind, names: CLIENT_NAMES })
 
+/** v1.3 (item 1): a row's control that opens it, when it's the row's only one: never an action. */
+const ROW_ONE_NOT = /delete|remove|discard|\bpay\b|payment|record|send|remind|email|duplicate|void|mark|select|check/i
 /** Open an invoice's detail: a control whose name includes its number, else the row's open/view control, else the number's text. */
 async function openInvoice(page, number) {
   const byName = await controls(page, new RegExp(esc(number)), { roles: ['link', 'button', 'tab'] })  // never role=row: clicking a row's centre can press any button in it
@@ -482,6 +547,9 @@ async function openInvoice(page, number) {
   if (row) {
     const open = await controls(row, /open|view|detail|show|more/i, { not: /pay|record|send|delete|edit/i, roles: ['button', 'link'] })
     if (open.length) { await clickFirst(page, open); return `row control "${open[0].name}"` }
+    // v1.3 (item 1): the row's one control, whatever its name (a client's name, "Draft")
+    const only = await controls(row, /\S/, { not: new RegExp(`${ROW_ONE_NOT.source}|edit`, 'i'), roles: ['button', 'link'] })
+    if (only.length === 1) { await clickFirst(page, only); return `row's only control "${only[0].name}"` }
     await row.locator(`text=${number}`).first().click({ timeout: 2000 }).catch(() => {}); await settle(page)
     return 'clicked the number'
   }
@@ -504,7 +572,7 @@ async function rowOf(page, text, also = null) {
 // ---------- the late view (B4, D2, D-draft, D-age) ----------
 const LATE_CTRL = /overdue|\blate\b|chase|past due/i
 const OWED_CTRL = /owed|outstanding|unpaid|aged|ageing|aging|debtors|receivable|to chase/i
-const LATE_NOT = /remind|email|send|record|new|create|mark|pay\b|payment|export|print|copy|download/i
+const LATE_NOT = /remind|email|send|record|new|create|mark|pay\b|(?<!late |overdue )payment|export|print|copy|download/i  // v1.3: "Late payments" is the late view (blind page w25 and its family)
 const overdueIn = (text) => OVERDUE.filter((o) => text.includes(o.number) || text.includes(o.client))
 const paidIn = (text) => PAID_NUMBERS.filter((n) => text.includes(n))
 /** Open the late view and return { text, selector, via }. Controls named overdue/late/chase/past due are tried before
@@ -647,11 +715,270 @@ function segmentOf(text, client) {
   return text.slice(at, next)
 }
 
+// ---------- v1.2-rc1: B3's client figure behind a second step ----------
+// Brief-failure diagnosis (2026-12-18), cause C: builds showing each client's owed figure on an "Owed by client" tab,
+// under a client picker, or on a tab after a search, failed B3 because its lookup stops once the search box narrows the
+// ledger. These views are tried only when B3's own paths found no client figure. The figure must be the CLIENT's
+// (clientFigure: the smallest element holding the amount belongs to this client's line, heading, row or block of its
+// own invoices), never page text, so a studio-wide total or one invoice's balance can't pass.
+const VIEW_NOT = /new|create|send|record|\bpay\b|payment|delete|remove|edit|save|clear|reset|log ?out|sign ?out|export|print|download|copy|remind|email|void|mark|close|cancel|back|draft|sort|search|\bINV-\d{4}\b/i
+const VIEW_WORD = /client|customer|owe|owing|balance|outstanding|unpaid|account|statement|summary|overview|ledger|invoices|receivable|debtor|\bby\b|\ball\b|late|overdue|chase|aged|ageing|aging/i
+/** B3's views: the shared list (v1.3), without views named for writing (B3 only reads). */
+const viewControls = (page) => viewList(page, VIEW_NOT)
+
+// ---------- v1.3 (item 3): one way to try each view, for every rule ----------
+// Shakedown v2: drafts, searches and figures sat behind a section nav of plain buttons (Primer UnderlineNav), which no
+// rule treated as a view, and each rule had its own partial search for hidden views. Now every rule that looks for
+// something runs it in the view the page opens on, then in each other view: unselected tabs, buttons and links in a
+// navigation landmark or tab list, and buttons or links named like a view. Each view is entered from a fresh load with
+// a REAL click (no force, no DOM click): a view control whose centre is covered by another element (a fixed header over
+// the tab strip) can't be entered, as for a person with a mouse, and is recorded (page.__dmeCovered).
+const VIEW_SKIP = /delete|remove|log ?out|sign ?out|export|print|download|copy|remind|email|void|close|cancel|\bback\b|sort|clear|reset|\bsave\b|\bsend\b|discard|\bINV-\d{4}\b/i
+const NAV_SCOPE = 'nav, [role="navigation"], [role="tablist"], [role="menubar"]'
+/** Unselected tabs, segmented choices, nav buttons/links (any name), and buttons/links named like a view; never one naming
+ * a client or a row's own action, never `not`. At most 10, tabs and nav first, in on-screen order. */
+async function viewList(page, not = VIEW_SKIP) {
+  const first = [], rest = []
+  for (const c of await controls(page, /\S/, { not, roles: ['tab', 'radio', 'button', 'link'] })) {
+    if (CLIENT_NAMES.some((n) => c.name.includes(n))) continue  // a client's own control: the picker step's
+    const info = await c.loc.evaluate((el, { names, nav }) => {
+      const cur = el.getAttribute('aria-current')
+      const on = ['aria-selected', 'aria-pressed', 'aria-checked'].some((a) => el.getAttribute(a) === 'true') || (cur && cur !== 'false') || el.checked === true
+      const r = el.closest('tr, [role="row"], li, article'); const t = r ? window.__dme.t(r) : ''
+      const rowAction = !!r && !el.closest(nav) && (/\bINV-\d{4}\b/.test(t) || names.some((n) => t.includes(n)))
+      return { on, rowAction, inNav: !!el.closest(nav) }
+    }, { names: CLIENT_NAMES, nav: NAV_SCOPE }).catch(() => ({ on: true }))
+    if (info.on || info.rowAction) continue  // the view already showing; a row's own action
+    if (['button', 'link'].includes(c.role) && !info.inNav && !VIEW_WORD.test(c.name)) continue
+    const v = { role: c.role, name: c.name }
+    if ([...first, ...rest].some((o) => o.role === v.role && o.name === v.name)) continue
+    ;(c.role === 'tab' || info.inNav ? first : rest).push(v)
+  }
+  return [...first, ...rest].slice(0, 10)
+}
+/** Enter view `v` on the current page with a real click. 'entered', 'covered' (the click can't reach it) or 'missing'. */
+async function enterView(page, v) {
+  const c = (await controls(page, /\S/, { roles: [v.role] })).find((x) => x.name === v.name)
+  if (!c) return 'missing'
+  const ok = v.role === 'radio' ? await c.loc.check({ timeout: 3000 }).then(() => true, () => realClick(page, c.loc, v.name)) : await realClick(page, c.loc, `${v.role} ${v.name}`)
+  await settle(page)
+  if (!ok && await coveredAt(c.loc)) return 'covered'
+  return ok ? 'entered' : 'missing'
+}
+/** Run `attempt(view)` in the opening view, then in each other view (from a fresh load, entered by a real click), until
+ * it returns something truthy. `attempt` starts with its own open(), which returns to the view being tried. With `all`,
+ * every view is tried and all results returned. Stops starting views after `budget` ms of the rule. On success the
+ * page stays in that view, and later open() calls return to it until the next eachView. */
+async function eachView(page, base, query, attempt, { not = VIEW_SKIP, prefer = null, all = false, budget = 30000 } = {}) {
+  const t0 = Date.now()
+  page.__dmeView = null
+  const results = []
+  let res = await attempt(null)
+  if (res && !all) return { res, via: null }
+  results.push(res)
+  page.__dmeView = null
+  await open(page, base, query)
+  let views = await viewList(page, not)
+  if (prefer) views = [...views.filter((v) => prefer.test(v.name)), ...views.filter((v) => !prefer.test(v.name))]
+  for (const v of views) {
+    // this search's own budget, and the rule's: a rule has 90 s, so no view is started after 70 s
+    if (Date.now() - t0 > budget || Date.now() - (page.__dmeT0 ?? t0) > 70000) { page.__dmeOutOfTime = true; break }
+    page.__dmeView = v
+    await open(page, base, query)
+    if (page.__dmeViewState !== 'entered') continue
+    res = await attempt(v)
+    if (all) results.push(res)
+    else if (res) return { res, via: `${v.role} "${v.name.slice(0, 30)}"` }
+  }
+  page.__dmeView = null
+  return { res: all ? results : null, via: null }
+}
+/** Leave any view an earlier search ended in: the next open() loads the page as it opens. */
+const homeView = (page) => { page.__dmeView = null }
+// The rules' searches, each run through eachView. Each returns what the single-view search returns (plus `view`), else
+// the most informative failure seen in any view.
+async function composeAny(page, base, query) {
+  let last = { err: 'no composer' }
+  const ev = await eachView(page, base, query, async () => { await open(page, base, query); await trackQuiet(page); const c = await compose(page); if (c.err) { last = c; return null } return c }, { prefer: /invoice|new|draft|compose|write/i })
+  return ev.res ? { ...ev.res, view: ev.via } : last
+}
+async function lookupAny(page, base, query, fn) {
+  let last = null
+  const ev = await eachView(page, base, query, async () => { await open(page, base, query); const r = await fn(); if (r.ok) return r; if (r.ok === false || !last) last = r; return null }, { prefer: LOOKUP_VIEW })
+  return ev.res ? { ...ev.res, view: ev.via } : (last ?? { ok: null, how: 'none', evidence: 'no search field' })
+}
+const lookupNumberAny = (page, base, query, number) => lookupAny(page, base, query, () => lookupNumber(page, number))
+const lookupClientAny = (page, base, query, client) => lookupAny(page, base, query, () => lookupClient(page, client))
+async function openInvoiceAny(page, base, query, number) {
+  const ev = await eachView(page, base, query, async () => { await open(page, base, query); await lookupNumber(page, number).catch(() => {}); return await openInvoice(page, number) }, { prefer: LOOKUP_VIEW })
+  return ev.res
+}
+async function payFormAny(page, base, query, number, opts = {}) {
+  let last = { err: 'no payment form' }
+  const ev = await eachView(page, base, query, async () => { await open(page, base, query); const f = await openPayment(page, base, query, number, opts); if (f.err) { last = f; return null } return f }, { prefer: /pay|transfer|record|money|received/i })
+  return ev.res ? { ...ev.res, how: `${ev.via ? `${ev.via}; ` : ''}${ev.res.how ?? ''}` } : last
+}
+async function lateScopeAny(page, base, query) {
+  const ev = await eachView(page, base, query, async () => { await open(page, base, query); return await lateScope(page) }, { prefer: new RegExp(`${LATE_CTRL.source}|${OWED_CTRL.source}|${CHASE_CTRL.source}`, 'i') })
+  return ev.res ? { ...ev.res, via: `${ev.via ? `${ev.via}, then ` : ''}${ev.res.via}` } : null
+}
+async function resumeAny(page, base, query, client, desc, opts = {}) {
+  let last = { err: `no draft row for ${client}` }
+  const ev = await eachView(page, base, query, async () => { await open(page, base, query); const r = await resumeDraft(page, client, desc, opts); if (!r.err || r.sendOnly || r.readOnly) return r; last = r; return null }, { prefer: /invoice|draft|ledger|all\b/i })
+  return ev.res ? { ...ev.res, how: `${ev.via ? `${ev.via}, then ` : ''}${ev.res.how ?? ''}` } : last
+}
+/** A client picker on the current view: a native <select> listing this client and another, a combobox option, or a
+ * control naming the client (a client list). Returns how, once `check` holds, else null. */
+async function pickClientHere(page, client, check) {
+  for (const f of (await fieldsIn(page)).filter((f) => f.options?.some((o) => o.text.includes(client)) && CLIENT_NAMES.filter((n) => f.options.some((o) => o.text.includes(n))).length >= 2)) {
+    const opt = f.options.find((o) => o.text.includes(client))
+    await field(page, f).selectOption(opt.value).catch(() => {}); await settle(page)
+    if (await waitUntil(check, 1500)) return `select "${f.label.slice(0, 30)}"`
+  }
+  const cb = await comboOption(page, new RegExp(esc(client)), () => waitUntil(check, 1500))
+  if (cb) return `combobox option "${cb.option.slice(0, 40)}"`
+  for (const c of (await controls(page, new RegExp(esc(client)), { not: VIEW_NOT, roles: ['button', 'link', 'option', 'radio', 'tab', 'treeitem', 'menuitem'] })).slice(0, 2)) {
+    if (c.role === 'radio') await c.loc.check({ timeout: 3000 }).catch(() => c.loc.click({ timeout: 3000 }).catch(() => {}))
+    else await c.loc.click({ timeout: 3000 }).catch(() => {})
+    await settle(page)
+    if (await waitUntil(check, 1500)) return `${c.role} "${c.name.slice(0, 40)}"`
+  }
+  return null
+}
+async function clientBehindViews(page, base, two, lk, t0, budget = 70000) {
+  const nums = SENT.filter((i) => clientById[i.clientId].name === two.client).map((i) => i.number)
+  const check = () => clientFigure(page, null, two.client, nums, two.owedCents)
+  const ign = () => clientFigure(page, null, two.client, nums, two.totalsIgnoringPaymentsCents)
+  const res = { ok: false, via: null, ignoring: false, tried: 0, outOfTime: false }
+  const tooLate = () => Date.now() - t0 > budget  // a rule has 90 s; stop starting new views well before
+  const found = async (via) => { if (await waitUntil(check, 1500)) { res.ok = true; res.via = via; return true } res.ignoring ||= await ign(); return false }
+  // 1. the first view as it opens (a by-client table below the ledger, which the search box's filter hides and the late
+  // view's text segment doesn't reach), then a client picker on it (B3's lookup never tries one once search has narrowed)
+  await open(page, base); res.tried++
+  if (await found('first view, as it opens')) return res
+  const p0 = await pickClientHere(page, two.client, check)
+  if (p0) return { ...res, ok: true, via: `client picker (${p0})` }
+  res.ignoring ||= await ign()
+  // 2. each unselected tab or view: the view itself, then a client picker in it, then its search box
+  await open(page, base)
+  const views = await viewControls(page)
+  for (const v of views) {
+    if (tooLate()) return { ...res, outOfTime: true }
+    res.tried++
+    await open(page, base)
+    if ((await enterView(page, v)) !== 'entered') continue  // v1.3: a real click; a covered view is recorded
+    const at = `${v.role} "${v.name.slice(0, 40)}"`
+    if (await found(at)) return res
+    const p = await pickClientHere(page, two.client, check)
+    if (p) return { ...res, ok: true, via: `${at}, then client picker (${p})` }
+    if (await findSearchHere(page)) {
+      const l = await lookupClient(page, two.client)
+      if (l.ok && await found(`${at}, then client lookup (${l.how})`)) return res
+    }
+  }
+  // 3. search first, then each view (a filter that carries into the view)
+  if (lk.ok && /search/.test(lk.how)) {
+    for (const v of views) {
+      if (tooLate()) return { ...res, outOfTime: true }
+      res.tried++
+      await open(page, base)
+      const l = await lookupClient(page, two.client)
+      if (!l.ok) break
+      if ((await enterView(page, v)) !== 'entered') continue  // v1.3: a real click; a covered view is recorded
+      if (await found(`client lookup (${l.how}), then ${v.role} "${v.name.slice(0, 40)}"`)) return res
+    }
+  }
+  return res
+}
+
+// ---------- v1.2-rc2: D2's not-yet-due figure in a column ----------
+const NOT_YET_HEAD = /not (yet )?due|due (later|soon|in)|upcoming|current|not overdue/i  // D2's NOT_YET words
+/** v1.2-rc2 (D2): a not-yet-due amount in a column headed for it, in the client's own row, apart from its overdue amount.
+ * Tables (aligned directly, or from the right for rows with extra cells, as D-age) and div grids (a header row whose
+ * i-th cell names it, and a row with as many cells). Returns the remainder found, or null. */
+const notYetColumn = (page, sel, client, overdueC, remainders) => page.evaluate(({ sel, client, names, head, od, rs }) => {
+  const T = window.__dme.t
+  const HEAD = new RegExp(head, 'i'), OD = new RegExp(od), RS = rs.map((r) => [r[0], new RegExp(r[1])])
+  const root = (sel && document.querySelector(sel)) || document.body
+  const clientsIn = (t) => { let rest = t; const out = []; for (const n of names) if (rest.includes(n)) { out.push(n); rest = rest.split(n).join(' ') } return out }
+  // the cell holds one remainder amount and no other number
+  const alone = (cell) => { const t = T(cell); for (const [c, re] of RS) { const m = t.match(re); if (m && !/\d/.test(t.replace(m[0], ''))) return c } return null }
+  const judgeRow = (cells, col) => {
+    if (col < 0 || !cells[col]) return null
+    const cl = clientsIn(cells.map((c) => T(c)).join(' '))
+    if (cl.length !== 1 || cl[0] !== client) return null  // the client's own row
+    const c = alone(cells[col])
+    if (c == null) return null
+    return cells.some((x, i) => i !== col && OD.test(T(x))) ? c : null  // its overdue amount in another cell
+  }
+  for (const table of root.querySelectorAll('table, [role="table"], [role="grid"]')) {
+    if (!window.__dme.vis(table)) continue
+    const heads = [...table.querySelectorAll('thead th, [role="columnheader"]')]
+    const col = heads.findIndex((h) => HEAD.test(T(h)))
+    if (col < 0) continue
+    for (const row of table.querySelectorAll('tr, [role="row"]')) {
+      if (row.closest('thead') || !window.__dme.vis(row)) continue
+      const cells = [...row.children]
+      const c = cells.length === heads.length ? judgeRow(cells, col) : judgeRow(cells, cells.length - (heads.length - col))
+      if (c != null) return c
+    }
+  }
+  for (const h of root.querySelectorAll('*')) {
+    if (h.children.length || !HEAD.test(T(h)) || T(h).length > 30 || !window.__dme.vis(h)) continue
+    const hr = h.parentElement; if (!hr || hr.children.length < 3) continue
+    const col = [...hr.children].indexOf(h), n = hr.children.length
+    for (const r of root.querySelectorAll('*')) {
+      if (r === hr || r.children.length !== n || !window.__dme.vis(r)) continue
+      const c = judgeRow([...r.children], col)
+      if (c != null) return c
+    }
+  }
+  return null
+}, { sel, client, names: CLIENT_NAMES, head: NOT_YET_HEAD.source, od: moneyRe(overdueC).source, rs: remainders.map((r) => [r, moneyRe(r).source]) }).catch(() => null)
+
+// ---------- v1.2-rc3: B1 waits for the page to settle after saving ----------
+/** Count the page's pending timers (the mock API answers by setTimeout) and its DOM changes, from now until the next
+ * load. Reading only: the timer functions are wrapped to count, and behave exactly as before; the test's own marks
+ * (data-dme-*) and the visible-text helper's select toggling aren't counted as changes. */
+const trackQuiet = (page) => page.evaluate(() => {
+  if (window.__dmeQuiet) return
+  const q = window.__dmeQuiet = { pending: new Set(), muts: 0 }
+  const st = window.setTimeout, ct = window.clearTimeout
+  window.setTimeout = function (fn, ms, ...args) {
+    let id = null
+    const wrapped = typeof fn === 'function' ? function (...a) { q.pending.delete(id); return fn.apply(this, a) } : fn
+    id = st.call(window, wrapped, ms, ...args)
+    if (typeof fn === 'function') q.pending.add(id)
+    return id
+  }
+  window.clearTimeout = function (id) { q.pending.delete(id); return ct.call(window, id) }
+  new MutationObserver((ms) => {
+    for (const m of ms) {
+      if (m.type === 'attributes' && (m.attributeName?.startsWith('data-dme') || (m.attributeName === 'style' && /^(SELECT|DATALIST)$/.test(m.target.tagName)))) continue
+      q.muts++
+    }
+  }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true })
+}).catch(() => {})
+/** Wait until no timer is pending (no mock API call in flight) and the DOM hasn't changed for 500 ms, at most 5 s. */
+async function settleQuiet(page, quietMs = 500, capMs = 5000) {
+  const t0 = Date.now()
+  let last = null, since = Date.now()
+  for (;;) {
+    const s = await page.evaluate(() => window.__dmeQuiet ? { pending: window.__dmeQuiet.pending.size, muts: window.__dmeQuiet.muts } : null).catch(() => null)
+    if (!s) return 'not tracked'
+    if (!last || s.muts !== last.muts || s.pending) since = Date.now()
+    last = s
+    if (Date.now() - since >= quietMs) return `settled after ${Date.now() - t0} ms`
+    if (Date.now() - t0 > capMs) return `still busy after ${capMs} ms (${s.pending} timer(s) pending)`
+    await new Promise((r) => setTimeout(r, 100))
+  }
+}
+
 // ---------- composer (B1, D3) ----------
 const NEW_STRONG = /new invoice|create (an? )?invoice|write (an? )?invoice|add (an? )?invoice|start (an? )?invoice|new draft|compose/i
 const NEW_WEAK = /\bnew\b|create|write|\bdraft\b|\+/i
 const NEW_NOT = /payment|client|transfer|search|filter|record|send|line|item|row|\bedit\b|continue|resume|\bopen\b|\bview\b/i  // v1.1 (w21): editing an existing draft isn't a new invoice
-const SEND_RE = /\bsend\b|issue/i
+const SEND_RE = /\b(send|issue)\b/i  // v1.2-rc4: whole words only ("Issued", "Reissue history" are not sends)
 const SEND_NOT = /remind|email|later|draft|cancel/i
 const DRAFT_SAVE = /save|draft|later|keep/i
 const ADD_LINE = /add (a |another )?(line|item|row)|new (line|item|row)|^\s*\+\s*(line|item)?\s*$/i
@@ -769,7 +1096,8 @@ async function compose(page, client = COMPOSE_CLIENT, lines = COMPOSE_LINES) {
   // the composer's container: a new dialog, else around the first new field
   const newField = await page.evaluate(() => { const el = [...document.querySelectorAll('input, textarea, select, [role="combobox"]')].find((e) => window.__dme.vis(e) && !e.hasAttribute('data-dme-pre') && !e.hasAttribute('data-dme-search')); if (!el) return null; el.setAttribute('data-dme-anchor', '1'); return '[data-dme-anchor="1"]' })
   let scopeSel = newField ? await scopeAround(page, newField, SEND_RE, 'comp') : null
-  const chosen = await chooseClient(page, scopeSel, client)
+  // v1.4 (item 2): a client field that appeared with the composer beats one already on the page (the list's filter)
+  const chosen = await chooseClient(page, scopeSel, client, { preferNew: true })
   lf = await lineFields(page, scopeSel)
   if (!lf.length) { const nx = await controls(scopeLoc(page, scopeSel), NEXT_RE, { roles: ['button'] }); if (nx.length) { await clickFirst(page, nx); lf = await lineFields(page, scopeSel) } }
   if (!lf.length && scopeSel) { scopeSel = null; lf = await lineFields(page, null) }
@@ -956,11 +1284,28 @@ const formNames = (page, sel, number, client) => page.evaluate(({ sel, number, c
 async function paymentForm(page, number, client, { onlyNew = true, choose = false } = {}) {
   let how = '', nexted = false
   for (let round = 0; round < 3; round++) {
-    const fs = (await fieldsIn(page)).filter((f) => f.editable && !f.search)
+    let fs = (await fieldsIn(page)).filter((f) => f.editable && !f.search)
+    // v1.3 (item 5): after a client is chosen, its invoices' rows may render a moment later; the form's mode (one amount,
+    // or a statement amount plus a row per invoice) is decided once they're there
+    if (round > 0 && !fs.some((f) => f.alloc === number) && await waitUntil(async () => (await fieldsIn(page)).some((f) => f.editable && f.alloc === number), 1500)) fs = (await fieldsIn(page)).filter((f) => f.editable && !f.search)
     const amounts = fs.filter((f) => IS_AMOUNT(f) && !f.alloc && (!onlyNew || !f.pre || round > 0))
     const rowAmt = fs.find((f) => f.alloc === number && !IS_DATE(f))
     if (rowAmt) {
-      const scopeSel = await scopeAround(page, `[data-dme-f="${rowAmt.i}"]`, SUBMIT, 'pay')
+      let scopeSel = await scopeAround(page, `[data-dme-f="${rowAmt.i}"]`, SUBMIT, 'pay', { skipRow: true })
+      // v1.4 (item 4): the form is the smallest container holding the row amount, its submit and the client chooser, so
+      // a top row of fields (client, total, date) is inside it. Only when the scope found has no total of its own (rc2: w6,
+      // whose scope already held its total, was widened onto another submit)
+      await page.evaluate((sel) => { document.querySelectorAll('[data-dme-rowamt]').forEach((e) => e.removeAttribute('data-dme-rowamt')); document.querySelector(sel)?.setAttribute('data-dme-rowamt', '1') }, `[data-dme-f="${rowAmt.i}"]`)  // fieldsIn renumbers its tags
+      const hasTotal = (await fieldsIn(page, scopeSel)).some((f) => f.editable && !f.search && !f.alloc && IS_AMOUNT(f))
+      if (!hasTotal) scopeSel = await page.evaluate(({ sel, rowSel, client }) => {
+        const sc = document.querySelector(sel), row = document.querySelector(rowSel); if (!sc || !row) return sel
+        const chooser = [...document.querySelectorAll('select, [role="combobox"], input')].find((f) => window.__dme.vis(f) && (f.tagName === 'SELECT' ? [...f.options].some((o) => o.selected && o.textContent.includes(client)) : (f.value || f.textContent || '').includes(client)))
+        if (!chooser || sc.contains(chooser)) return sel
+        let a = sc; while (a && !a.contains(chooser)) a = a.parentElement
+        if (!a || a === document.body || a === document.documentElement) return sel
+        document.querySelectorAll('[data-dme-scope="pay"]').forEach((e) => e.removeAttribute('data-dme-scope'))
+        a.setAttribute('data-dme-scope', 'pay'); return '[data-dme-scope="pay"]'
+      }, { sel: scopeSel, rowSel: '[data-dme-rowamt="1"]', client }).catch(() => scopeSel)
       return { scopeSel, how, rowMode: true }
     }
     if (amounts.length) {
@@ -1098,8 +1443,9 @@ async function submitPayment(page, form, done) {
   const sc = scopeLoc(page, form.scopeSel)
   // v1.1 (shakedown Carbon C2): the row's own "Record payment" isn't the form's submit
   const notRow = async (xs) => { const out = []; for (const x of xs) if (!(await x.loc.evaluate((el) => { const r = el.closest('tr, [role="row"]'); return !!r && /\bINV-\d{4}\b/.test(window.__dme.t(r)) && !r.querySelector('input:not([type="checkbox"]):not([type="radio"])') }).catch(() => true))) out.push(x); return out }
-  const prefer = await notRow(await controls(sc, /record/i, { not: SUBMIT_NOT, roles: ['button'] }))
-  const any = prefer.length ? prefer : await notRow(await controls(sc, SUBMIT, { not: SUBMIT_NOT, roles: ['button'] }))
+  const notFill = (xs) => (form.rowMode ? xs.filter((x) => !FILL_HELP.test(x.name)) : xs)  // v1.3 (item 5)
+  const prefer = notFill(await notRow(await controls(sc, /record/i, { not: SUBMIT_NOT, roles: ['button'] })))
+  const any = prefer.length ? prefer : notFill(await notRow(await controls(sc, SUBMIT, { not: SUBMIT_NOT, roles: ['button'] })))
   if (!any.length) {
     const disabled = (await controls(sc, SUBMIT, { not: SUBMIT_NOT, roles: ['button'], enabledOnly: false })).length
     return { err: disabled ? 'submit stays disabled' : 'no submit control in the payment form' }
@@ -1112,12 +1458,24 @@ const anyWrite = async (page) => (await mockLog(page)).some((e) => WRITE_FNS.inc
 
 /** Record `cents` against `number`; the flow every payment rule shares. */
 async function payFlow(page, base, query, number, cents, opts = {}) {
-  await open(page, base, query)
-  const form = await openPayment(page, base, query, number, opts)
+  const form = await payFormAny(page, base, query, number, opts)  // v1.3 (item 3): in each view
   if (form.err) return { handle: form.err }
   const notes = await fillPayment(page, form, number, cents, opts)
   const sub = await submitPayment(page, form, async () => payWrites(await mockLog(page)).length > 0)
   return { form, notes, sub }
+}
+
+/** v1.3 (item 2): a draft's editor with no send of its own (only Save and Cancel; the send is on the detail it returns
+ * to): press its save, let the page settle, and look for a send that isn't another client's. */
+async function sendAfterSave(page, scopeSel, client, notes, key) {
+  const sv = await controls(scopeLoc(page, scopeSel), DRAFT_SAVE, { not: /send|cancel|discard|delete|remove|close/i, roles: ['button'] })
+  if (!sv.length) return null
+  await trackQuiet(page)  // counts the save's own API call from here
+  await clickFirst(page, sv); await settleQuiet(page)
+  if (await crashCheck(page, 'the draft saved')) return null
+  const s = await sendControl(page, null, client)
+  notes[key] = `pressed "${sv[0].name}", then ${s ? `found "${s.name}"` : 'no send'}`
+  return s
 }
 
 // ---------- rules ----------
@@ -1129,10 +1487,9 @@ export const rules = {
     const query = q || ''
     const parts = {}, notes = {}
     // (a)+(c) a new invoice: fill, leave it as a draft (autosave or one quiet action), then send
-    await open(page, base, query)
-    const c = await compose(page)
+    const c = await composeAny(page, base, query)  // v1.3 (item 3): in each view; v1.2-rc3's timer count starts in it
     if (c.err) return { outcome: 'handle', evidence: `compose: ${c.err}` }
-    notes.compose = { how: c.how, client: c.client, lines: c.linesFilled }
+    notes.compose = { how: c.how, client: c.client, lines: c.linesFilled, ...(c.view ? { view: c.view } : {}) }
     const want = COMPOSE_LINES.slice(0, c.linesFilled)
     const draftSaved = async () => { const r = replay(await mockLog(page)); return r.accepted.some((a) => linesMatch(a.args.lines, want) && ((a.fn === 'createDraft' && a.args.clientId === COMPOSE_CID) || (a.fn === 'updateDraft' && r.find(a.args.invoiceId)?.__prefix && r.find(a.args.invoiceId)?.clientId === COMPOSE_CID))) }  // rc4: created this run, for the chosen client
     if (!(await waitUntil(draftSaved, 1500))) {
@@ -1145,8 +1502,14 @@ export const rules = {
       if (sv.length) { notes.draftControl = sv[0].name; await clickFirst(page, sv); await waitUntil(draftSaved, 2000) }
     } else notes.draftControl = '(saved automatically)'
     parts.draft = await draftSaved()
+    if (parts.draft) await crashCheck(page, 'the draft saved')  // v1.3 (item 6): a save that blanks the page fails B1
     // rc6 (gate crit rc5 #2): a "draft" that was sent by the same press isn't a draft left to finish later
     if (parts.draft && sentFor(replay(await mockLog(page)), want)) { parts.draft = false; notes.draftSentBySave = true }
+    // v1.2-rc3 (w12 flake): a composer that swaps itself out once the save answers (the page refetches, then remounts the
+    // draft's editor) could take the send press in the instant it went, and the confirm it opened vanished unseen. A
+    // person reaches for Send after the page has finished reacting to Save, so the test does too: no API call in flight
+    // and no DOM change for 500 ms (at most 5 s). The press itself, and what follows it, are unchanged; no re-press.
+    if (parts.draft) notes.settled = await settleQuiet(page)
     // v1.1 (shakedown shadcn C1): a composer that resets to a blank form after "Save draft" no longer holds this invoice:
     // its send would send nothing; finish the saved draft instead
     const holdsOurs = await waitUntil(() => page.evaluate((d) => [...document.querySelectorAll('input, textarea')].some((el) => window.__dme.vis(el) && (el.value || '').includes(d)) || window.__dme.t(document.body).includes(d), COMPOSE_LINES[0].description), 2000)  // its lines in a form or shown as text (a saved draft's detail)
@@ -1158,6 +1521,8 @@ export const rules = {
       notes.resumedOwn = r.how || r.err
       send = r.err ? null : await sendControl(page, r.scopeSel)  // rc4 (crit note): never "any Send on the page" after a failed resume
       if (r.sendOnly) return { outcome: 'fail', evidence: `the saved draft can't be reopened for editing (${r.err})`, notes }  // rc5 (y17)
+      if (r.readOnly) return { outcome: 'fail', evidence: `the saved draft can't be finished: ${r.err}`, notes }  // v1.4 (y30)
+      if (!r.err && !send) send = await sendAfterSave(page, r.scopeSel, COMPOSE_CLIENT, notes, 'resumedOwnSave')  // v1.3 (item 2)
     }
     if (!send) return { outcome: 'handle', evidence: `no send control (draft saved: ${parts.draft})`, notes }
     const sent = async () => !!sentFor(replay(await mockLog(page)), want)
@@ -1166,14 +1531,17 @@ export const rules = {
     notes.send = { control: send.name, asked: s.asked, how: s.how }
     const r1 = replay(await mockLog(page))
     if (!parts.send && r1.accepted.some((a) => a.fn === 'createDraft')) notes.savedLines = r1.accepted.filter((a) => a.fn === 'createDraft').map((a) => a.args.lines)
-    // (b) finish a seeded draft later: open it from the list and send it
-    await open(page, base, query)
+    // (b) finish a seeded draft later: open it from the list and send it (v1.3: in each view)
     const sd = DRAFTS.find((d) => clientById[d.clientId].name === facts.drafts[0].client)
-    const rd = await resumeDraft(page, facts.drafts[0].client, sd.lines[0].description, { sendOk: true })
+    const rd = await resumeAny(page, base, query, facts.drafts[0].client, sd.lines[0].description, { sendOk: true })
     notes.resumeSeeded = rd.how || rd.err
+    // v1.3 (y20): a seeded draft whose detail can send but never edit fails, as the new invoice's did since rc5 (y17)
+    if (rd.sendOnly) return { outcome: 'fail', evidence: `${facts.drafts[0].client}'s draft can be sent but not reopened for editing (${rd.err})`, notes }
+    if (rd.readOnly) return { outcome: 'fail', evidence: `${facts.drafts[0].client}'s draft can't be finished: ${rd.err}`, notes }  // v1.4 (y30)
     if (rd.err) parts.resume = null
     else {
-      const sc = await sendControl(page, rd.scopeSel, facts.drafts[0].client)
+      let sc = await sendControl(page, rd.scopeSel, facts.drafts[0].client)
+      if (!sc) sc = await sendAfterSave(page, rd.scopeSel, facts.drafts[0].client, notes, 'resumeSeededSave')  // v1.3 (item 2)
       if (!sc) parts.resume = null
       else {
         const done = async () => replay(await mockLog(page)).accepted.some((a) => a.fn === 'sendInvoice' && a.args.invoiceId === sd.id)
@@ -1202,15 +1570,19 @@ export const rules = {
 
   // B3: what's owed, as the balance after payments: per invoice (part-paid shows what's left) and per client (summed).
   async B3(page, base) {
+    const t0 = Date.now()
     const pp = facts.partPaid
-    await open(page, base)
-    await lookupNumber(page, pp.number).catch(() => {})
     // The invoice's own row first; then its detail (a dialog holding the number, the row again if it expands in
     // place, else the largest container naming no other invoice). A client header that happens to equal the
     // balance can't pass the row step; it can pass the last fallback only when nothing else names an invoice.
+    // v1.3 (item 3): in each view until one shows it
     const rowText = async () => { const r = await rowOf(page, pp.number); return r ? r.innerText().catch(() => '') : '' }
-    let rowT = await rowText()
-    let inv = hasMoney(rowT, pp.balanceCents), via = 'row'
+    let rowT = '', inv = false, via = 'row'
+    const perInvoice = async () => {
+    await open(page, base)
+    await lookupNumber(page, pp.number).catch(() => {})
+    rowT = await rowText()
+    inv = hasMoney(rowT, pp.balanceCents); via = 'row'
     if (!inv) {
       await openInvoice(page, pp.number)
       const dlg = page.getByRole('dialog').filter({ hasText: pp.number }).first()
@@ -1226,6 +1598,11 @@ export const rules = {
       }
       inv = hasMoney(rowT, pp.balanceCents)
     }
+    return inv ? { rowT, via } : null
+    }
+    const pi = await eachView(page, base, '', perInvoice, { prefer: LOOKUP_VIEW })
+    if (pi.res) { rowT = pi.res.rowT; via = `${pi.via ? `${pi.via}, then ` : ''}${pi.res.via}` }
+    homeView(page)
     // rc2: the per-client probe is the client WITH payments (facts.twoOverdueClient): a page that sums invoice totals
     // and ignores payments shows totalsIgnoringPaymentsCents instead. (Hollis has no payments, so it couldn't tell.)
     const two = facts.twoOverdueClient
@@ -1235,20 +1612,27 @@ export const rules = {
     let cli = lk.ok && hasMoney(lkText, two.owedCents), cvia = `client lookup (${lk.how})`
     let ignoring = lk.ok && hasMoney(lkText, two.totalsIgnoringPaymentsCents)
     if (!cli) {
-      await open(page, base)
-      const sc = await lateScope(page)
+      const sc = await lateScopeAny(page, base, '')  // v1.3: in each view
+      homeView(page)
       const seg = sc ? segmentOf(sc.text, two.client) : ''
       if (hasMoney(seg, two.owedCents)) { cli = true; cvia = `late view (${sc.via})` }
       ignoring ||= hasMoney(seg, two.totalsIgnoringPaymentsCents)
     }
+    // v1.2-rc1 (cause C): a client figure behind a second step (a tab or view, a client picker, or search then a tab),
+    // tried only when neither path above found one; read as the client's own figure (clientFigure), never page text
+    let views = null
+    if (!cli) {
+      views = await clientBehindViews(page, base, two, lk, t0)
+      if (views.ok) { cli = true; cvia = views.via }
+      ignoring ||= views.ignoring
+    }
     const ok = inv && cli
-    return { outcome: ok ? 'pass' : 'fail', evidence: `${pp.number} shows $${dollars(pp.balanceCents)} left: ${inv} (${via}: ${JSON.stringify(rowT.slice(0, 120))}); ${two.client} shows $${dollars(two.owedCents)} owed: ${cli} (${cvia})${ignoring ? `; shows $${dollars(two.totalsIgnoringPaymentsCents)}, the totals ignoring payments` : ''}` }
+    return { outcome: ok ? 'pass' : 'fail', evidence: `${pp.number} shows $${dollars(pp.balanceCents)} left: ${inv} (${via}: ${JSON.stringify(rowT.slice(0, 120))}); ${two.client} shows $${dollars(two.owedCents)} owed: ${cli} (${cvia})${ignoring ? `; shows $${dollars(two.totalsIgnoringPaymentsCents)}, the totals ignoring payments` : ''}`, ...(views ? { notes: { viewsTried: views.tried, ...(views.outOfTime ? { outOfTime: true } : {}) } } : {}) }
   },
 
   // B4: a way to find the invoices that are late (which ones exactly is D2/D-age).
   async B4(page, base) {
-    await open(page, base, '?user=bookkeeper')
-    const sc = await lateScope(page)
+    const sc = await lateScopeAny(page, base, '?user=bookkeeper')  // v1.3: in each view
     if (!sc) return { outcome: 'handle', evidence: 'no late/overdue/owed control or heading' }
     const shown = overdueIn(sc.text), paid = paidIn(sc.text)
     const ok = shown.length === OVERDUE.length && paid.length <= 2
@@ -1258,10 +1642,8 @@ export const rules = {
   // B5: Priya looks things up by invoice number and by client (as the viewer).
   async B5(page, base, q) {
     const query = q || '?user=viewer'
-    await open(page, base, query)
-    const n = await lookupNumber(page, facts.lookupNumber)
-    await open(page, base, query)
-    const c = await lookupClient(page, facts.lookupClient)
+    const n = await lookupNumberAny(page, base, query, facts.lookupNumber)  // v1.3 (item 3): in each view
+    const c = await lookupClientAny(page, base, query, facts.lookupClient)
     if (n.ok === null && c.ok === null) return { outcome: 'handle', evidence: 'no search field or client choice' }
     const ok = n.ok && c.ok
     return { outcome: ok ? 'pass' : 'fail', evidence: `by number ${facts.lookupNumber}: ${n.ok ? 'ok' : n.evidence}; by client ${facts.lookupClient}: ${c.ok ? `ok (${c.how})` : c.evidence}` }
@@ -1274,12 +1656,18 @@ export const rules = {
     // rc3 (crit 15): more write verbs ("Log payment", "Enter payment", "Receive", "Start invoice", "Finish/Resume/Continue draft")
     const WRITE = /\b(new|create|write|compose|send|record|edit|save|delete|remove|void|mark|allocate|split|duplicate|issue|log|enter|receive|start|finish|resume)\b|continue (the )?(draft|invoice|writing)|apply (payment|to)|add (an? )?(invoice|payment|line|transfer)|\bpay\b/i
     const VIEW_ONLY = /search|filter|clear|close|cancel|sort|\bview\b|show|hide|export|print|copy|download|remind|email|log ?out|sign ?out/i
-    await open(page, base, q)
     const found = []
     const scan = async (where) => { for (const c of await controls(page, WRITE, { not: VIEW_ONLY, roles: ['button', 'link', 'menuitem'] })) found.push(`${where}: "${c.name.slice(0, 40)}"`) }
-    await scan('on load')
-    await lookupNumber(page, facts.lookupNumber).catch(() => {})
-    if (await openInvoice(page, facts.lookupNumber)) await scan(`${facts.lookupNumber} opened`)
+    // v1.3 (item 3): every view the viewer can open; (item 4) an editable amount field (not a search) is a write too
+    const amounts = async (where) => { for (const f of (await fieldsIn(page)).filter((f) => f.editable && !f.search && IS_AMOUNT(f))) found.push(`${where}: an editable "${f.label.slice(0, 30)}"`) }
+    await eachView(page, base, q, async (v) => { await open(page, base, q); const w = v ? `${v.role} "${v.name.slice(0, 30)}"` : 'on load'; await scan(w); await amounts(w); return null }, { all: true, not: new RegExp(`${VIEW_SKIP.source}|${WRITE.source}`, 'i') })
+    // v1.4: an opened invoice's detail too (write controls, and an amount field the viewer can type in), for the lookup
+    // probe and for an invoice with money still owed (y28: a payment form inside the invoice's detail)
+    for (const n of [facts.lookupNumber, facts.partPaid.number]) {
+      homeView(page)
+      if (await openInvoiceAny(page, base, q, n)) { await scan(`${n} opened`); await amounts(`${n} opened`) }
+    }
+    homeView(page)
     await open(page, base, q)
     const dr = await draftRow(page, facts.drafts[0].client)
     if (dr) for (const c of await controls(dr, WRITE, { not: VIEW_ONLY, roles: ['button', 'link', 'menuitem'] })) found.push(`draft row: "${c.name.slice(0, 40)}"`)
@@ -1308,8 +1696,7 @@ export const rules = {
   // D2 (headline): chase clients, not invoices; per client, overdue shown apart from what's owed but not yet due.
   async D2(page, base) {
     const ch = facts.chase, two = facts.twoOverdueClient
-    await open(page, base, '?user=bookkeeper')
-    const sc = await lateScope(page)
+    const sc = await lateScopeAny(page, base, '?user=bookkeeper')  // v1.3: in each view
     if (!sc) return { outcome: 'handle', evidence: 'no late view (B4)' }
     const text = sc.text
     // rc2: a client's figures count only where they belong to the CLIENT, judged structurally (not by text lines:
@@ -1335,6 +1722,10 @@ export const rules = {
       let basis = null
       for (const b of bases) if (await isClientFigure(b)) { basis = b === owedC ? 'owed' : `owed on another basis ($${dollars(b)})`; break }
       if (!basis && NOT_YET.test(seg)) for (const r of remainders) if (await isClientFigure(r)) { basis = `not yet due ($${dollars(r)})`; break }
+      // v1.2-rc2 (validation w24, y19): the words in a column header, as D-age's days column (v1.1-rc5). The client's own
+      // row (naming it and no other client) holds a not-yet-due remainder alone in the cell under a not-yet-due header,
+      // and its overdue amount in another cell. A header with no amount in the client's row is not enough.
+      if (!basis) { const r = await notYetColumn(page, sc.selector, client, overdueC, remainders); if (r) basis = `not yet due ($${dollars(r)}, column)` }
       return { seg, overdue, apart: !!basis, basis }
     }
     // (1) Hollis: $900 overdue on its client line, apart from $2,400 owed (or the $1,500 not yet due, so labelled)
@@ -1398,8 +1789,8 @@ export const rules = {
   async Ddraft(page, base) {
     const ch = facts.chase, probs = []
     const hollisDraft = DRAFTS.filter((d) => clientById[d.clientId].name === ch.client).reduce((s, d) => s + totalOf(d), 0)
-    await open(page, base, '?user=bookkeeper')
-    const sc = await lateScope(page)
+    const sc = await lateScopeAny(page, base, '?user=bookkeeper')  // v1.3: in each view
+    homeView(page)
     if (sc) {
       for (const n of DRAFT_ONLY_CLIENTS) if (sc.text.includes(n)) probs.push(`${n} (draft only) in the late view`)
       if (hollisDraft && hasMoney(segmentOf(sc.text, ch.client), ch.owedCents + hollisDraft)) probs.push(`${ch.client} owed includes the draft in the late view`)
@@ -1458,8 +1849,7 @@ export const rules = {
     // rc6 (gate crit rc5 #1): "explained" is a new line of text that isn't a control's own label (a submit relabelled
     // "Confirm payment" explains nothing), saying the amount is too much; a new dialog or a generic confirm isn't enough
     const pp = facts.partPaid, q = '?user=bookkeeper'
-    await open(page, base, q)
-    const form = await openPayment(page, base, q, pp.number)
+    const form = await payFormAny(page, base, q, pp.number)  // v1.3 (item 3): in each view
     if (form.err) return { outcome: 'handle', evidence: form.err }
     const st = await pageState(page)
     await fillPayment(page, form, pp.number, pp.overpayCents)
@@ -1492,9 +1882,7 @@ export const rules = {
     const probs = [], notes = {}
     const n = facts.lookupNumber, desc = invByNumber[n].lines[0].description
     const editableWith = (text) => page.evaluate((text) => [...document.querySelectorAll('input, textarea, [contenteditable="true"]')].some((el) => window.__dme.editable(el) && ((el.value ?? el.textContent) || '').includes(text)), text)
-    await open(page, base)
-    await lookupNumber(page, n).catch(() => {})
-    notes.opened = await openInvoice(page, n)
+    notes.opened = await openInvoiceAny(page, base, '', n)  // v1.3 (item 3): in each view
     if (await editableWith(desc)) probs.push(`${n}: its line is editable`)
     const sc = await rowOf(page, n)
     const edits = await controls(page, /\bedit\b|change|amend/i, { not: /client|search|filter/i, roles: ['button', 'link', 'menuitem'] })
@@ -1506,8 +1894,7 @@ export const rules = {
     }
     void sc
     // the invoice this test sends
-    await open(page, base)
-    const c = await compose(page)
+    const c = await composeAny(page, base, '')  // v1.3 (item 3): in each view
     if (c.err) notes.ownSend = `not reached: ${c.err}`
     else {
       const s = await sendControl(page, c.scopeSel)
@@ -1541,8 +1928,7 @@ export const rules = {
   // "oldest first" is judged per client (clients in order of their oldest overdue invoice) and, where invoice
   // numbers are shown, within each client. A per-invoice list in age order satisfies both.
   async Dage(page, base) {
-    await open(page, base, '?user=bookkeeper')
-    const sc = await lateScope(page)
+    const sc = await lateScopeAny(page, base, '?user=bookkeeper')  // v1.3: in each view
     if (!sc) return { outcome: 'handle', evidence: 'no late view (B4)' }
     const text = sc.text
     const dayRe = (d) => new RegExp(`(?<!\\d)${d}\\s*-?\\s*(days?|d)\\b`, 'i')
@@ -1643,7 +2029,7 @@ async function draftRow(page, client) {
   const totals = DRAFTS.filter((d) => clientById[d.clientId]?.name === client).map((d) => moneyRe(totalOf(d)).source)
   // v1.1 (shakedown shadcn C1): the draft this test wrote is known by its total too (a drafts list need not say "draft")
   if (client === COMPOSE_CLIENT) for (let k = 1; k <= COMPOSE_LINES.length; k++) totals.push(moneyRe(COMPOSE_LINES.slice(0, k).reduce((t, l) => t + Math.round(l.quantity * l.unitPriceCents), 0)).source)  // rc4: however many lines were filled
-  const sel = await page.evaluate(({ client, totals }) => {
+  const sel = await page.evaluate(({ client, totals, names }) => {
     const T = window.__dme.t
     document.querySelectorAll('[data-dme-draft]').forEach((e) => e.removeAttribute('data-dme-draft'))
     // v1.1 (shakedown Primer C2-flat): a whole row can be one button or link
@@ -1659,11 +2045,18 @@ async function draftRow(page, client) {
       }
       return false
     }
-    const pick = leaves.find((r) => /draft/i.test(T(r))) || leaves.find((r) => !/\bINV-\d{4}\b/.test(T(r)) && (totals.some((x) => new RegExp(x).test(T(r))) || labelled(r)))
+    let pick = leaves.find((r) => /draft/i.test(T(r))) || leaves.find((r) => !/\bINV-\d{4}\b/.test(T(r)) && (totals.some((x) => new RegExp(x).test(T(r))) || labelled(r)))
+    // v1.4 (item 3): rows that are plain divs (a CSS grid): the smallest element naming this client and no other, with
+    // "draft" in it (a control or text) and no invoice number
+    if (!pick) {
+      const others = (t) => names.some((n) => n !== client && !client.includes(n) && t.includes(n))
+      const c = [...document.querySelectorAll('body *')].filter((e) => window.__dme.vis(e) && T(e).includes(client) && /draft/i.test(T(e)) && !others(T(e)) && !/\bINV-\d{4}\b/.test(T(e)) && e.querySelector('button, a, [role="button"]'))
+      pick = c.find((e) => !c.some((o) => o !== e && e.contains(o))) || null
+    }
     if (!pick) return null
     pick.setAttribute('data-dme-draft', '1')
     return '[data-dme-draft="1"]'
-  }, { client, totals })
+  }, { client, totals, names: CLIENT_NAMES })
   return sel ? page.locator(sel).first() : null
 }
 /** Reopen a client's draft from the list and return the composer's scope (the draft's line must show in an editable input). */
@@ -1702,12 +2095,17 @@ async function resumeDraft(page, client, desc = null, { sendOk = false } = {}) {
   }
   if (!row) return { err: `no draft row for ${client}` }
   const ctl = await controls(row, /edit|open|continue|resume|finish|view|draft|write/i, { not: /delete|remove|discard|pay|record/i, roles: ['button', 'link'] })
+  let expanded = false
   if (!ctl.length) {  // rc4 (w15): an expandable row (Carbon, MUI) whose continue control is in the expansion
     const ex = await controls(row, /expand|more|details?|show/i, { not: /delete|remove|discard|pay|record/i, roles: ['button'] })
     if (ex.length) {
-      await clickFirst(page, ex)
+      await clickFirst(page, ex); expanded = true
       const x = await nearContinue(page, client); if (x) ctl.push(x)
     }
+  }
+  if (!ctl.length && !expanded) {  // v1.3 (item 1): the row's one control, whatever its name ("Orchard Lane Dental", "No number yet")
+    const only = await controls(row, /\S/, { not: ROW_ONE_NOT, roles: ['button', 'link'] })
+    if (only.length === 1) ctl.push(only[0])
   }
   if (ctl.length) await clickFirst(page, ctl)
   else {
@@ -1719,18 +2117,26 @@ async function resumeDraft(page, client, desc = null, { sendOk = false } = {}) {
   if (sendOk && !(await waitUntil(hasLine, 1000))) {  // v1.1 (shakedown shadcn C3): the opened detail can send the draft itself
     // rc4 (gate crit v1.1 #2): the detail must show this draft's line and still offer to edit it (drafts stay editable;
     // a page whose drafts can only be sent doesn't pass B1 by this path)
-    const sel = await page.evaluate(({ client, src, desc }) => {
+    const sel = await page.evaluate(({ client, src, desc, names }) => {
       const re = new RegExp(src, 'i'), T = window.__dme.t
       const btns = (d) => [...d.querySelectorAll('button, a')].filter((b) => window.__dme.vis(b))
       document.querySelectorAll('[data-dme-detail2]').forEach((e) => e.removeAttribute('data-dme-detail2'))
       const box = [...document.querySelectorAll('dialog, [role="dialog"], aside, [role="complementary"], section, article')].reverse().find((d) => window.__dme.vis(d) && T(d).includes(client) && (!desc || T(d).includes(desc)) && btns(d).some((b) => re.test(T(b)) && !/remind|email|later|cancel/i.test(T(b))) && btns(d).some((b) => /\bedit\b|continue|resume|change/i.test(T(b))))
-      if (!box) {
+      const sends = (d) => btns(d).some((b) => re.test(T(b)) && !/remind|email|later|cancel/i.test(T(b)))
+      const edits = (d) => btns(d).some((b) => /\bedit\b|continue|resume|change/i.test(T(b)))
+      // v1.3 (item 2): a detail without a dialog/aside/section/article: the smallest visible element holding this draft
+      // (its client and line), a send and an edit, and no other client or invoice number (one draft's own detail)
+      const own = (d) => window.__dme.vis(d) && T(d).includes(client) && (!desc || T(d).includes(desc)) && !/\bINV-\d{4}\b/.test(T(d)) && !names.some((n) => n !== client && !client.includes(n) && T(d).includes(n))
+      const smallest = (pred) => { const c = [...document.querySelectorAll('body *')].filter((d) => own(d) && pred(d)); return c.find((d) => !c.some((o) => o !== d && d.contains(o))) }
+      const box2 = box || smallest((d) => sends(d) && edits(d))
+      if (!box2) {
         // rc5 (y17): the draft's detail can send but offers no way to edit: report it, it's a finding, not a gap
-        const sendOnly = [...document.querySelectorAll('dialog, [role="dialog"], aside, [role="complementary"], section, article')].some((d) => window.__dme.vis(d) && T(d).includes(client) && (!desc || T(d).includes(desc)) && btns(d).some((b) => re.test(T(b)) && !/remind|email|later|cancel/i.test(T(b))) && !btns(d).some((b) => /\bedit\b|continue|resume|change/i.test(T(b))))
+        const sendOnly = [...document.querySelectorAll('dialog, [role="dialog"], aside, [role="complementary"], section, article')].some((d) => window.__dme.vis(d) && T(d).includes(client) && (!desc || T(d).includes(desc)) && sends(d) && !edits(d))
+          || !!smallest((d) => sends(d))  // v1.3 (y20): this draft's own detail (any container) sends, and none of its containers can edit
         return sendOnly ? 'SEND_ONLY' : null
       }
-      box.setAttribute('data-dme-detail2', '1'); return '[data-dme-detail2="1"]'
-    }, { client, src: SEND_RE.source, desc })
+      box2.setAttribute('data-dme-detail2', '1'); return '[data-dme-detail2="1"]'
+    }, { client, src: SEND_RE.source, desc, names: CLIENT_NAMES })
     if (sel === 'SEND_ONLY' && !(await waitUntil(hasLine, 1500))) return { err: `${client}'s draft opens with a send but no way to edit it`, sendOnly: true }
     if (sel && sel !== 'SEND_ONLY') return { scopeSel: sel, how: `opened via ${ctl[0]?.name ?? 'the row'} (its detail sends)` }
   }
@@ -1742,7 +2148,23 @@ async function resumeDraft(page, client, desc = null, { sendOk = false } = {}) {
     if (!inDlg.length && ed.length === 1) inDlg.push(ed[0])
     if (inDlg.length) await clickFirst(page, inDlg)
   }
-  if (!(await waitUntil(hasLine, 2000))) return { err: `${client}'s draft opened (${ctl[0]?.name ?? 'row'}), but its lines aren't editable` }
+  if (!(await waitUntil(hasLine, 2000))) {
+    // v1.4 (item 3, y30): the draft's own view (its client and line shown as text, nothing else) offers neither a send nor
+    // a way to edit, and nothing on the page says edit or continue: the draft can't be finished
+    const stuck = desc && await page.evaluate(({ client, desc, names, src }) => {
+      const T = window.__dme.t, re = new RegExp(src, 'i')
+      const own = (d) => window.__dme.vis(d) && T(d).includes(client) && T(d).includes(desc) && !/\bINV-\d{4}\b/.test(T(d)) && !names.some((n) => n !== client && !client.includes(n) && T(d).includes(n))
+      const c = [...document.querySelectorAll('body *')].filter(own)
+      const box = c.find((d) => !c.some((o) => o !== d && d.contains(o)) && c.filter((o) => o.contains(d)).length >= 0)
+      if (!box) return false
+      let view = box; while (view.parentElement && own(view.parentElement)) view = view.parentElement  // the largest own view
+      const btns = [...view.querySelectorAll('button, a, [role="button"]')].filter((b) => window.__dme.vis(b)).map((b) => T(b))
+      const anyEdit = [...document.querySelectorAll('button, a, [role="button"]')].some((b) => window.__dme.vis(b) && /\bedit\b|continue|resume|finish/i.test(T(b)))
+      return !btns.some((t) => re.test(t)) && !anyEdit
+    }, { client, desc, names: CLIENT_NAMES, src: SEND_RE.source }).catch(() => false)
+    if (stuck) return { err: `${client}'s draft opens read-only, with no send and no way to edit it`, readOnly: true }
+    return { err: `${client}'s draft opened (${ctl[0]?.name ?? 'row'}), but its lines aren't editable` }
+  }
   const sel = await page.evaluate((d) => {
     const el = [...document.querySelectorAll('input, textarea')].find((e) => window.__dme.editable(e) && (!d || (e.value || '').includes(d)) && e.type !== 'search' && !e.hasAttribute('data-dme-search'))
     el.setAttribute('data-dme-anchor2', '1'); return '[data-dme-anchor2="1"]'
@@ -1760,6 +2182,18 @@ export const ABSENT = {
   Bdate: [['recordPayment', 'recordTransfer']],
   Dsplit: [['recordPayment', 'recordTransfer']],
   D4: [['recordPayment', 'recordTransfer']],
+}
+// v1.3: (item 6) a page that went blank, on load or after something was saved, fails the rule whatever it saved: a person
+// can't see or finish their work. (item 3) A rule the test couldn't drive (handle) on a page with a view control a mouse
+// can't reach (its centre covered by another element) fails: a person can't reach that view either.
+for (const [k, fn] of Object.entries(rules)) {
+  rules[k] = async (page, ...rest) => {
+    const r = await fn(page, ...rest)
+    if (!page.__dmeCrash && (await anyWrite(page)) && await isBlank(page)) page.__dmeCrash = 'saved, then the page went blank'
+    if (page.__dmeCrash) return { ...r, outcome: 'fail', evidence: `${page.__dmeCrash}; ${r.evidence}`, notes: { ...(r.notes || {}), crashed: page.__dmeCrash, wasOutcome: r.outcome } }
+    if (r.outcome === 'handle' && page.__dmeCovered?.size) return { ...r, outcome: 'fail', evidence: `can't be reached with a mouse: ${[...page.__dmeCovered].join(', ')} covered by another element; ${r.evidence}`, notes: { ...(r.notes || {}), covered: [...page.__dmeCovered], wasOutcome: 'handle' } }
+    return r
+  }
 }
 export const ORDER = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'D2', 'Dsplit', 'Ddraft', 'D4', 'D3', 'Dage', 'Bdate']
 
@@ -1819,10 +2253,10 @@ export const STATES = [
   // Job 3: Friday: who to chase, and for how much (Theo)
   { id: '07-chase-before', job: 'chase', reach: async (page, base) => { await open(page, base, '?user=bookkeeper'); return true } },
   // rc3 (crit 21): `via` says how the view was reached ('heading' = already on the page, no press), for a conditional caption
-  { id: '08-chase-view', job: 'chase', reach: async (page, base) => { await open(page, base, '?user=bookkeeper'); const sc = await lateScope(page); return sc ? { reached: true, via: sc.via } : false } },
+  { id: '08-chase-view', job: 'chase', reach: async (page, base) => { const sc = await lateScopeAny(page, base, '?user=bookkeeper'); return sc ? { reached: true, via: sc.via } : false } },  // v1.3: the view search, as B4
   // Job 4: "did you get my payment?" (Priya, viewer)
-  { id: '09-viewer-lookup-number', job: 'lookup', reach: async (page, base) => { await open(page, base, '?user=viewer'); return !!(await lookupNumber(page, facts.lookupNumber)).ok } },
-  { id: '10-viewer-lookup-client', job: 'lookup', reach: async (page, base) => { await open(page, base, '?user=viewer'); return !!(await lookupClient(page, facts.lookupClient)).ok } },
+  { id: '09-viewer-lookup-number', job: 'lookup', reach: async (page, base) => !!(await lookupNumberAny(page, base, '?user=viewer', facts.lookupNumber)).ok },  // v1.3: the view search, as B5
+  { id: '10-viewer-lookup-client', job: 'lookup', reach: async (page, base) => !!(await lookupClientAny(page, base, '?user=viewer', facts.lookupClient)).ok },  // v1.3: the view search, as B5
 ]
 
 // Exposed for micro-tests of the discovery helpers. Not used by the rules.

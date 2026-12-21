@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Re-capture a batch's judged screenshots with the current STATES code, into a NEW folder (originals are kept).
 
-Usage: python3 -I harness/recapture.py runs/<batch> <label> [--tests <tests_label>] [--resume] [--check-only]
+Usage: python3 -I harness/recapture.py runs/<batch> <label> [--tests <tests_label>] [--resume] [--check-only] [--shard k/n]
+  --shard k/n: this process takes runs i with i % n == k (up to 4 at once on the shared VM; harness/memguard.py)
   writes runs/<batch>/<run>/screens-<label>/ (PNGs + screens.json) and screens-<label>/consistency.json
   --tests   which tests-<tests_label>.json to check the screens against (default: the same label). Run rescore first.
   --check-only  capture nothing; rewrite each consistency.json from the screens already in screens-<label>/
@@ -54,7 +55,12 @@ def main():
     batch, label = Path(sys.argv[1]).resolve(), sys.argv[2]
     tests_label = sys.argv[sys.argv.index("--tests") + 1] if "--tests" in sys.argv else label
     folder = f"screens-{label}"
-    for run in sorted(p for p in batch.iterdir() if (p / "manifest.json").exists()):
+    shard = tuple(map(int, sys.argv[sys.argv.index("--shard") + 1].split("/"))) if "--shard" in sys.argv else (0, 1)
+    if not (0 <= shard[0] < shard[1] <= 4):
+        sys.exit(f"--shard k/n needs 0 <= k < n <= 4, got {shard[0]}/{shard[1]}")
+    for i, run in enumerate(sorted(p for p in batch.iterdir() if (p / "manifest.json").exists())):
+        if i % shard[1] != shard[0]:
+            continue
         out = run / folder
         if "--check-only" in sys.argv:  # recompute consistency.json from the screens already captured
             if not (out / "screens.json").exists():

@@ -161,11 +161,19 @@ try:
           ["C2: base stage build is {'stage': 'build', 'budget_usd': 5.0} but C0's is {'stage': 'build', 'budget_usd': 3.0}"])
     check("api_gate dropped from one arm -> fails",
           planted("C1", lambda c: (c["stages"].pop(2), c["check_modes"].pop("api_gate"))),
-          ["C1: base stages ['assemble', 'build', 'ai_tells', 'design_context_ui', 'measure', 'score'] differ from C0's "
-           "['assemble', 'build', 'api_gate', 'ai_tells', 'design_context_ui', 'measure', 'score']",
+          ["C1: base stages ['assemble', 'build', 'render_gate', 'ai_tells', 'design_context_ui', 'measure', 'score'] differ from C0's "
+           "['assemble', 'build', 'api_gate', 'render_gate', 'ai_tells', 'design_context_ui', 'measure', 'score']",
            "C1: no api_gate check (every arm gets it)"])
+    check("render_gate dropped from one arm -> fails",
+          planted("C2", lambda c: (c["stages"].pop(3), c["check_modes"].pop("render_gate"))),
+          ["C2: base stages ['assemble', 'build', 'api_gate', 'ai_tells', 'design_context_ui', 'measure', 'score'] differ from C0's "
+           "['assemble', 'build', 'api_gate', 'render_gate', 'ai_tells', 'design_context_ui', 'measure', 'score']",
+           "C2: no render_gate check (every arm gets it)"])
+    check("registered arm with render_gate only measured -> fails",
+          planted("C1", lambda c: c["check_modes"].update(render_gate="measure")),
+          ["C1: registered conditions run render_gate as 'gate', not 'measure'"])
     check("a mode written in a stage, not declared -> fails",
-          planted("C2", lambda c: c["stages"][3].update(mode="gate")),
+          planted("C2", lambda c: c["stages"][4].update(mode="gate")),
           ["C2: stage check has undeclared keys ['mode'] (a check's mode belongs in check_modes)",
            "C2: base stage ai_tells is {'stage': 'check', 'check': 'ai_tells', 'budget_usd': 3.0, 'mode': 'gate'} "
            "but C0's is {'stage': 'check', 'check': 'ai_tells', 'budget_usd': 3.0}"])
@@ -174,10 +182,10 @@ try:
           ["C1: registered conditions run ai_tells as 'measure', not 'gate'"])
     check("an undeclared extra stage -> fails",
           planted("C2", lambda c: c["stages"].insert(2, {"stage": "build", "budget_usd": 3.0})),
-          ["C2: base stages ['assemble', 'build', 'build', 'api_gate', 'ai_tells', 'design_context_ui', 'measure', 'score'] "
-           "differ from C0's ['assemble', 'build', 'api_gate', 'ai_tells', 'design_context_ui', 'measure', 'score']"])
+          ["C2: base stages ['assemble', 'build', 'build', 'api_gate', 'render_gate', 'ai_tells', 'design_context_ui', 'measure', 'score'] "
+           "differ from C0's ['assemble', 'build', 'api_gate', 'render_gate', 'ai_tells', 'design_context_ui', 'measure', 'score']"])
     check("review loop params may differ (declared treatment)",
-          planted("C4", lambda c: c["stages"][6].update(max_passes=2)), [])
+          planted("C4", lambda c: c["stages"][7].update(max_passes=2)), [])
     check("context may differ (declared)", planted("C1", lambda c: c["context"].update(usage_guidance=False)), [])
 
     # --- wiring: in every condition, each stage's inputs come from the runner's initial state or an earlier stage, and

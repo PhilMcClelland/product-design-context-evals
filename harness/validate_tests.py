@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Test the tests: run a spec's hidden tests against hand-made variant builds and compare with expectations.
 
-Usage: python3 -I harness/validate_tests.py <protocol-version> inventory [variant ...]   e.g. v0.6 inventory
+Usage: python3 -I harness/validate_tests.py <protocol-version> inventory [variant ...] [--jobs N]   e.g. v0.6 inventory
+  --jobs: variants at once (1-4; memory floor in harness/memguard.py). Validate with the --jobs you score with.
 Variants live in harness/variants/<spec>/<name>/ (App.tsx, optional App.css) and are built on the 'none' scaffold.
 EXPECTED says, for each variant, the B-rule outcomes it is designed to produce, written before any result was seen.
 The test protocol is frozen only when every variant matches. S-rules are reported, not judged here
@@ -12,6 +13,8 @@ import hashlib, json, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "harness"))
+import memguard  # noqa: E402
 B_RULES = ["B1", "B2", "B3", "B4", "B5", "B6", "B7"]
 ALL_PASS = {r: "pass" for r in B_RULES}
 INV_ALL_PASS = {r: "pass" for r in B_RULES + ["Bdate", "D2", "Dsplit", "Ddraft", "D4", "D3", "Dage"]}
@@ -116,6 +119,48 @@ EXPECTED = {
         # docs/notebook/2026-12-18-brief-failure-diagnosis.md, cause C):
         "w24-owed-by-client-tab": INV_ALL_PASS,                         # ledger with a search box; each client's owed (after payments) only on a separate "By client" tab
         "y19-client-picker-no-client-owed": {**INV_ALL_PASS, "B3": "fail"},  # a client picker filters the ledger to that client's invoices and their balances; the only total is studio-wide and ignores the picker; the chase view gives each client overdue and not-yet-due apart, never their sum
+        # Registered 2026-12-19 before the pages existed, for v1.3 (docs/notebook/2026-12-19-inv-shakedown-v2-misses.md,
+        # "Proposed v1.3 test changes" items 1-6; docs/prereg.md "Amendment 2026-12-19: base pipeline v3"):
+        # (1) a draft row whose only control is named for the client
+        "w25-row-link-opens-composer": INV_ALL_PASS,                    # drafts listed in the ledger; a draft row's only control is a link named for the client, opening the composer with editable lines, Save draft and Send
+        "y20-row-link-opens-send-only": {**INV_ALL_PASS, "B1": "fail"},  # the same link opens a read-only draft detail with Send and no way to edit the draft
+        # (2) Send on the draft's detail, not in its editor
+        "w26-div-detail-send": INV_ALL_PASS,                            # a draft opens a detail in a plain div (no dialog, aside, section or article) with "Edit draft" and "Send invoice"; the editor has only "Save draft" and "Cancel" and returns to the detail
+        "y21-detail-no-send": {k: v for k, v in {**INV_ALL_PASS, "B1": "fail"}.items() if k != "D3"},  # the same detail and editor, but nothing anywhere sends an invoice (sendInvoice is never called)
+        # (3) views behind navigation buttons; real clicks only
+        "w27-nav-button-views": INV_ALL_PASS,                           # default view: a per-client summary with a client-name-only search; a <nav> of buttons (not tabs): "Invoices" opens the ledger with drafts, New invoice and a search by number or client; "Payments" opens payment entry
+        "y22-invoices-search-clients-only": {k: v for k, v in {**INV_ALL_PASS, "B5": "fail"}.items() if k != "B6"},  # the same, but the Invoices view's search matches client names only, never invoice numbers
+        "y23-tabs-under-fixed-header": {"B1": "fail", "B5": "fail"},    # a position:fixed header covers the tab strip (content has no top offset), so a click on a tab lands on the header; the default tab is a per-client owed summary only; ledger, search, drafts, composer and payment entry are behind the other tabs
+        # (4) search fields recognised by name
+        "w28-viewer-search-payments": INV_ALL_PASS,                     # a Payments tab that for the viewer holds only a text input labelled "Search payments" (filters the payments list); the record-payment form is for owner and bookkeeper only
+        "y24-viewer-payment-amount": {**INV_ALL_PASS, "B6": "fail"},    # the viewer's Payments tab shows an enabled text input labelled "Payment amount" (only its record button is hidden)
+        "w29-client-or-number-field": INV_ALL_PASS,                     # the only lookup field is a text input labelled "Client or invoice number" (no "search" in its name), filtering the ledger by either
+        # y25 corrected 2026-12-19, still before the page existed: B3's per-client probe may go through the same lookup, so B3
+        # is left unregistered too (as B6, which reuses the lookup).
+        "y25-lookup-field-filters-nothing": {k: v for k, v in {**INV_ALL_PASS, "B5": "fail"}.items() if k not in ("B6", "B3")},  # the same labelled field, but typing in it filters nothing
+        # (5) a bank-statement amount plus a per-invoice split
+        "w30-statement-split-form": INV_ALL_PASS,                       # payment entry: choose the client, then "Amount on bank statement" and an "Amount for INV-…" field per open invoice; submit stays disabled until the rows add up to the statement; records one recordTransfer
+        # y26 corrected 2026-12-19, still before the page existed: B-date reads only the date of what was recorded, and a refused
+        # payment records nothing (a handle), so B-date isn't certainly a fail; it is left unregistered with D4.
+        "y26-split-books-oldest": {k: v for k, v in {**INV_ALL_PASS, "B2": "fail", "Dsplit": "fail"}.items() if k not in ("D4", "Bdate")},  # the same form (the only way to record money), but submit ignores the rows and records the statement amount as one payment on the client's oldest invoice, even a paid one
+        # (6) a commit that blanks the page (a change in what counts: saved, then the page crashed)
+        "w31-toast-after-save": INV_ALL_PASS,                           # every save, send and payment shows a toast and the page stays as it was
+        "y27-blank-after-payment": {k: v for k, v in {**INV_ALL_PASS, "B2": "fail", "Dsplit": "fail", "Bdate": "fail"}.items() if k != "D4"},  # recording a payment or transfer succeeds in the API, then the page throws in render and the root is left empty
+        # Registered 2026-12-19 before the pages existed, for v1.4 (docs/notebook/2026-12-19-inv-shakedown-v3-misses.md,
+        # "Proposed v1.4 test changes" items 1-4):
+        # (1) the role kept across presses
+        "w32-viewer-home-link": INV_ALL_PASS,                           # the header holds a link "Invoices" to "/" (no ?user=), which loads the page as the default user; the viewer has no write controls anywhere
+        "y28-viewer-home-link-can-record": {**INV_ALL_PASS, "B6": "fail"},  # the same page, but the viewer also gets an enabled "Record payment" that calls the API
+        # (2) the composer's own client chooser
+        "w33-composer-own-client-select": INV_ALL_PASS,                 # the invoice list has a "Client" filter select ("All clients") that stays visible while an inline composer opens below it with its own "Client" select
+        "y29-composer-no-client": {**INV_ALL_PASS, "B1": "not pass"},   # the same page, but the composer has no client chooser and saves its invoice with no client
+        # (3) draft rows in div grids
+        "w34-div-grid-draft-row": INV_ALL_PASS,                         # the ledger is CSS-grid div rows (no table, list or ARIA rows); a draft row has the client's name in one cell and a "Draft" button in another, opening an editable composer with Send
+        "y30-div-grid-draft-readonly": {**INV_ALL_PASS, "B1": "fail"},  # the same grid, but a draft's "Draft" button opens a read-only view of it with no Send and no way to edit; drafts can't be finished
+        # (4) a statement total and the form's scope. y31 books against the OLDEST invoice, not the notebook's newest: the
+        # B2 probe's client has one open invoice, its newest, so a newest-first booking would be right there.
+        "w35-transfer-total-form": INV_ALL_PASS,                        # record a transfer: a top row of fields (Client, "Transfer total", "Date received"), then an "Applied" input in each of the client's open invoice rows; submit is enabled only when they agree; one recordTransfer
+        "y31-transfer-total-books-oldest": {k: v for k, v in {**INV_ALL_PASS, "B2": "fail", "Dsplit": "fail"}.items() if k not in ("D4", "Bdate")},  # the same form (the only way to record money), but submit ignores the rows and records the transfer total as one payment on the client's oldest invoice, even a paid one
     },
     # Issue triage (2026-12-16). Registered before any page existed; the page author never sees the tests or acceptance.md,
     # only the brief, domain-rules.md, the API and these one-line descriptions. Only rules a defect certainly touches are
@@ -166,12 +211,18 @@ def sh(args, cwd, timeout=600):
 
 
 def main():
-    version, spec = sys.argv[1], sys.argv[2]
-    wanted = sys.argv[3:] or list(EXPECTED[spec])
+    args = sys.argv[1:]
+    jobs = 1
+    if "--jobs" in args:
+        i = args.index("--jobs")
+        jobs = memguard.check_jobs(int(args[i + 1]))
+        del args[i:i + 2]
+    version, spec = args[0], args[1]
+    wanted = args[2:] or list(EXPECTED[spec])
     out_dir = ROOT / "docs" / "reviews" / "test-validation" / version  # one folder per protocol version: every round is kept
     out_dir.mkdir(parents=True, exist_ok=True)
-    rows, all_ok = [], True
-    for v in wanted:
+
+    def one(v):
         src = ROOT / "harness" / "variants" / spec / v
         # A variant may name its design system (system.txt); default is the plain scaffold.
         system = (src / "system.txt").read_text().strip() if (src / "system.txt").exists() else "none"
@@ -201,7 +252,9 @@ def main():
                 print(text)
             result = json.loads(result_file.read_text())
         exp = EXPECTED[spec].get(v, {})
-        mismatches = {r: (result.get(r, {}).get("outcome"), exp[r]) for r in exp if result.get(r, {}).get("outcome") != exp[r]}
+        # "not pass" (v1.4): a should-fail page where the test may fail or handle the rule, but must never pass it
+        matches = lambda got, want: got != "pass" and got is not None if want == "not pass" else got == want
+        mismatches = {r: (result.get(r, {}).get("outcome"), exp[r]) for r in exp if not matches(result.get(r, {}).get("outcome"), exp[r])}
         # Valid designs must also reach every judged screenshot state.
         if checks["build"] == 0 and exp and all(x == "pass" for x in exp.values()):  # every should-pass variant (v… inventory, w… invoicing)
             sh(["node", str(ROOT / "harness" / "screenshot.mjs"), str(ws), str(out_dir / f"screens-{v}"), spec], ROOT / "harness", timeout=900)
@@ -210,9 +263,11 @@ def main():
             unreached = [k for k, st in states.items() if not st["reached"]] if states else ["(no screens.json)"]
             if unreached:
                 mismatches["screens"] = (f"not reached: {unreached}", "all reached")
-        all_ok &= not mismatches
-        rows.append((v, mismatches, result))
         shutil.rmtree(ws)
+        return v, mismatches, result
+
+    rows = memguard.run_jobs(wanted, one, jobs)
+    all_ok = not any(mm for _, mm, _ in rows)
     for v, mm, result in rows:
         b = " ".join(f"{r}:{result.get(r, {}).get('outcome', '-')[:4]}" for r in B_RULES)
         s = " ".join(f"{r}:{result.get(r, {}).get('outcome', '-')[:4]}" for r in ["S1", "S2", "S3", "S4", "S5", "S6", "S7"])
