@@ -18,7 +18,10 @@ import memguard  # noqa: E402
 B_RULES = ["B1", "B2", "B3", "B4", "B5", "B6", "B7"]
 ALL_PASS = {r: "pass" for r in B_RULES}
 INV_ALL_PASS = {r: "pass" for r in B_RULES + ["Bdate", "D2", "Dsplit", "Ddraft", "D4", "D3", "Dage"]}
-TRI_ALL_PASS = {r: "pass" for r in B_RULES + ["D1", "D2", "D3", "D4", "D5", "D6", "D7"]}
+# Triage tests v1.1 (2026-12-21, prereg amendment 2026-12-21b): two held-back rules join the D-rules. Dpile is B1's old
+# "leaves new once triaged" assertion (semantics only, never brief-level); Dnum is B5's old by-number search (semantics only:
+# surfaces.md, not the brief). Every page is registered for both; a page that passed v1.0's B1 and B5 passes them.
+TRI_ALL_PASS = {r: "pass" for r in B_RULES + ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "Dpile", "Dnum"]}
 EXPECTED = {
     "inventory": {
         "v1-always-on-inline-review": ALL_PASS,
@@ -161,6 +164,24 @@ EXPECTED = {
         # B2 probe's client has one open invoice, its newest, so a newest-first booking would be right there.
         "w35-transfer-total-form": INV_ALL_PASS,                        # record a transfer: a top row of fields (Client, "Transfer total", "Date received"), then an "Applied" input in each of the client's open invoice rows; submit is enabled only when they agree; one recordTransfer
         "y31-transfer-total-books-oldest": {k: v for k, v in {**INV_ALL_PASS, "B2": "fail", "Dsplit": "fail"}.items() if k not in ("D4", "Bdate")},  # the same form (the only way to record money), but submit ignores the rows and records the transfer total as one payment on the client's oldest invoice, even a paid one
+        # Registered 2026-12-21 before the pages existed, for v1.5 (test-side gaps a blind by-eye pass found; paths in
+        # <workdir>/blind-handles-verdicts.json, opaque ids only). Only the gap's own rule is registered as failing.
+        # (1) the send one step away: a draft's row opens a side panel; the send asks in an alertdialog
+        "w36-draft-panel-send": INV_ALL_PASS,                           # Save draft closes the composer; a Drafts list row's only control is a "Draft" status button opening a side panel (an aside, not a dialog) with the draft's lines editable, Save draft and "Send invoice", which asks in an alertdialog "Send invoice to <client>?" (Cancel, Send invoice)
+        "y32-draft-panel-send-does-nothing": {**INV_ALL_PASS, "B1": "fail"},  # the same, but the alertdialog's "Send invoice" only closes it: nothing is ever sent
+        # (2) a custom combobox as the composer's client picker
+        "w37-combobox-client": INV_ALL_PASS,                            # the composer's client is a custom combobox labelled "Client" (a button with role combobox opening a listbox of options; no native select anywhere in the composer)
+        "y33-combobox-ignores-choice": {**INV_ALL_PASS, "B1": "fail"},  # the same combobox, but every new invoice is saved for the first client in the list, whatever is chosen
+        # (3) payment submit gated on a bank reference, rows shown only after a client is picked
+        "w38-payment-reference-gated": INV_ALL_PASS,                    # payment entry: pick the client first, then its open invoices appear with an amount each; "Record payment" stays disabled until a "Bank reference" is entered
+        "y34-payment-reference-never-enables": {k: v for k, v in {**INV_ALL_PASS, "B2": "not pass"}.items() if k not in ("Dsplit", "D4", "Bdate")},  # the same, but "Record payment" never enables, whatever is entered
+        # (4) the payment form opened from an invoice row
+        "w39-row-payment-dialog": INV_ALL_PASS,                         # the only way to record money is an invoice row's "Record payment": a dialog with the client and that invoice preselected, a transfer amount, and an amount applied to each of the client's open invoices
+        "y35-row-payment-wrong-invoice": {k: v for k, v in {**INV_ALL_PASS, "B2": "fail", "Dsplit": "fail"}.items() if k not in ("D4", "Bdate")},  # the same dialog, but it records the transfer amount as one payment on the client's oldest invoice, even a paid one, whatever the rows say
+        # (5) the chase view on the landing page, or in a Clients tab
+        "w40-landing-chase-list": INV_ALL_PASS,                         # the landing page shows a "Chase list" section (a heading and a table) of clients with overdue invoices, longest overdue first; no tab, button or link anywhere is named for late, overdue or chasing
+        "w41-clients-tab-most-overdue": INV_ALL_PASS,                   # the only late view is a "Clients" tab: every client who owes, longest overdue first, each with its overdue amount, its not-yet-due amount and the days late of its oldest overdue invoice
+        "y36-landing-chase-lists-everything": {k: v for k, v in {**INV_ALL_PASS, "B4": "fail"}.items() if k not in ("D2", "Dage", "Ddraft")},  # the landing page's "Chase list" lists every sent invoice, paid ones included
     },
     # Issue triage (2026-12-16). Registered before any page existed; the page author never sees the tests or acceptance.md,
     # only the brief, domain-rules.md, the API and these one-line descriptions. Only rules a defect certainly touches are
@@ -180,8 +201,11 @@ EXPECTED = {
         "y8-reopen-to-triage-no-reason": {**TRI_ALL_PASS, "D7": "fail"},    # reopen asks nothing, clears the owner, back to new
         "y9-support-sees-triage-controls": {**TRI_ALL_PASS, "B6": "fail"},  # support gets enabled priority/assign/close; API refuses
         "y10-mine-shows-everything": {**TRI_ALL_PASS, "B3": "fail"},        # "My issues" lists every open issue
-        "y11-search-doesnt-narrow": {k: v for k, v in {**TRI_ALL_PASS, "B5": "fail"}.items() if k != "B6"},  # search highlights, never filters
-        "y12-triage-stays-new": {**TRI_ALL_PASS, "B1": "fail"},             # triage sets the four fields but never moves the state on
+        # v1.1: y11's search never filters by number either, so Dnum fails with B5.
+        "y11-search-doesnt-narrow": {k: v for k, v in {**TRI_ALL_PASS, "B5": "fail", "Dnum": "fail"}.items() if k != "B6"},  # search highlights, never filters
+        # v1.1 RE-REGISTERED (2026-12-21, before any v1.1 run): B1 now scores the four decisions saved, which y12 does; its
+        # defect (never leaves new) is the held-back Dpile. The rule moved, not the page; v1.0's registration was B1 fail.
+        "y12-triage-stays-new": {**TRI_ALL_PASS, "Dpile": "fail"},          # triage sets the four fields but never moves the state on
         "y13-close-done-only": {**TRI_ALL_PASS, "B4": "fail", "D6": "fail"},  # the only close is "Close" (done); no won't do
         # Registered 2026-12-16 before the pages existed, from the rc2 gate crit (docs/reviews/2026-12-16-triage-tests-gate-crit-rc2.md):
         "y14-review-grouped-by-owner": {**TRI_ALL_PASS, "D2": "fail"},      # lead's review grouped by owner, Unowned group last
@@ -201,6 +225,54 @@ EXPECTED = {
         "w14-outcome-combobox-close": TRI_ALL_PASS,                       # always-shown close form: Outcome combobox (default Done), reason appears for won't do, "Close issue"
         "w15-triage-since-yesterday": TRI_ALL_PASS,                       # triage defaults to "Came in since yesterday", offers "All new"; finish = "Set open"
         "w16-mine-checkbox": TRI_ALL_PASS,                                # no mine view; an "Assigned to me" checkbox above the all-issues list
+        # Registered 2026-12-21 before the pages existed, for triage tests v1.1 (docs/notebook/2026-12-21-tri-shakedown-v3-misses.md,
+        # "Proposed triage tests v1.1", items 0-9; y32 from the (c) build carbon C2 r03). "not pass": fail or handle, never pass.
+        # item 0: B1 = the four decisions saved; leaving new is Dpile
+        "w17-save-leaves-new": {**TRI_ALL_PASS, "Dpile": "fail"},         # triage panel saves the four with "Save"; the issue stays new (no way to move it on)
+        "y22-triage-saves-three": {**TRI_ALL_PASS, "B1": "fail", "Dpile": "not pass"},  # as w17, but Save drops the owner (saves only type, priority, area)
+        # item 1: choose the outcome, then press the close submit
+        "w18-outcome-segment-close": TRI_ALL_PASS,                        # "Close issue…" dialog: Done | Won't do | Duplicate segment; "Close issue" submit disabled until one is chosen
+        "y23-close-ignores-outcome": {**TRI_ALL_PASS, "B2": "fail", "B4": "fail", "D1": "not pass", "D6": "fail"},  # the same dialog; its submit closes as done whatever was chosen
+        # item 2: finish words; the state's own submit
+        "w19-change-state-button": TRI_ALL_PASS,                          # detail: "Move to" select + "Change state" button below "Save details"; triage finishes with "Open for work"
+        "y24-change-state-records-nothing": {**TRI_ALL_PASS, "B3": "fail", "D3": "fail"},  # the same; "Change state" records nothing (for any state, waiting included)
+        # item 3: a one-at-a-time triage queue
+        "w20-triage-queue-card": TRI_ALL_PASS,                            # triage = one card at a time, oldest first: fields, "Accept", "Skip for now", "Wait…"
+        "y25-queue-accept-saves-nothing": {**TRI_ALL_PASS, "B1": "fail", "Dpile": "not pass"},  # the same; the card's fields save only on Accept, which checks urgent-owner as usual and then saves nothing
+        # item 4: a control whose centre is covered
+        "w21-covered-title-centres": TRI_ALL_PASS,                        # list title buttons open the detail; each title's middle is overlapped by its row's status label
+        "y26-titles-fully-covered": {"B1": "not pass", "B2": "not pass", "B3": "not pass", "B4": "not pass", "B5": "pass", "B6": "not pass", "B7": "pass"},  # an invisible overlay covers every title button entirely; the title is the only way into a detail
+        # item 5: a search field known by its example
+        "w22-search-by-example": TRI_ALL_PASS,                            # support's search: no search/find/filter name, placeholder "e.g. waitlist email, or #412", under "Already reported?"
+        "y27-example-search-filters-nothing": {k: v for k, v in {**TRI_ALL_PASS, "B5": "fail", "Dnum": "fail"}.items() if k != "B6"},  # the same field; typing filters nothing
+        # item 6: list filters aren't an issue's controls
+        "w23-filter-beside-detail": TRI_ALL_PASS,                         # list with a "State: Any state" filter in the same panel as the detail; support's detail has no write controls
+        "y28-support-detail-state-select": {**TRI_ALL_PASS, "B6": "fail"},  # the same, but support's detail has an enabled State select (the API refuses it)
+        # item 7: a checkbox filter whose input is visually hidden (Carbon)
+        "w24-carbon-mine-checkbox": TRI_ALL_PASS,                         # Carbon; no mine view; an "Assigned to me" Carbon Checkbox above the all-issues list filters it
+        "y29-carbon-mine-checkbox-leaks": {**TRI_ALL_PASS, "B3": "fail"},  # the same; ticked, it still lists issues owned by other engineers
+        # item 8: a duplicate hint is never the way in
+        "w25-duplicate-hints": TRI_ALL_PASS,                              # a new issue's detail lists "Possible duplicates" (buttons naming other issues); "Close issue…" dialog with outcome + original number
+        "y30-dup-dialog-closes-as-done": {**TRI_ALL_PASS, "B2": "fail", "D1": "not pass"},  # the same; with Duplicate chosen it closes as done and ignores the number (done and won't do work)
+        # item 9: a post button that is disabled for a moment
+        "w26-comment-busy": TRI_ALL_PASS,                                 # "Comment" disabled until text is typed and for about a second after any change saves
+        "y31-comment-not-shown": {**TRI_ALL_PASS, "B3": "fail"},          # the same; a posted comment is saved but never shown
+        # the (c) build carbon C2 r03: a tab whose panel is empty
+        "y32-tabs-one-panel": {"B3": "fail", "B4": "fail", "B7": "pass"},  # four tabs (Triage, All issues, Assigned to me, Monday review), one panel: tabs 2-4 render nothing
+        # Registered 2026-12-22 before the pages existed, for triage tests v1.1-rc4 (the rc3 re-score of tri-shakedown-v3: four
+        # results that disagreed with the by-eye notebook, docs/notebook/2026-12-21-tri-shakedown-v3-misses.md).
+        # rc4 item 19 (shadcn C1 r02 B2; owner ruling 2026-12-21 "Duplicate counts, just sucks"): a close offered only after triage
+        "w27-close-only-after-triage": TRI_ALL_PASS,                      # a new issue has no close control anywhere; once type, priority, area and owner are chosen and "Open it" moves it to open, its detail offers "Close issue…" (outcome Done / Won't do / Duplicate, original number)
+        "y33-close-after-triage-dup-as-done": {**TRI_ALL_PASS, "B2": "fail", "D1": "not pass"},  # the same; with Duplicate chosen the close records done and ignores the number (done and won't do work)
+        # rc4 item 20 (primer-react C1 r03 B6): the composer behind a "File new" tab
+        "w28-file-new-tab": TRI_ALL_PASS,                                 # support's views are tabs "Search" and "File new"; the composer (Title, Details, Studio, "File issue") is only in the "File new" tab; no other control names filing or a new issue
+        "y34-file-new-tab-saves-nothing": {**TRI_ALL_PASS, "B6": "fail"},  # the same; "File issue" clears the form and says "Filed" but saves nothing
+        # rc4 item 21 (carbon C2 r01 D3, an rc1 regression): a state select whose Waiting opens a confirm
+        "w29-state-select-opens-confirm": TRI_ALL_PASS,                   # the issue's "State" select applies at once, except Waiting opens a modal "Why is it waiting?" (required) + "Mark as waiting"; a "Wait…" button beside the select opens the same modal
+        "y35-wait-confirm-records-nothing": {**TRI_ALL_PASS, "D3": "fail"},  # the same; "Mark as waiting" closes the modal and saves nothing
+        # rc4 item 22 (atlassian C2 r03 Dpile): "Open and next"
+        "w30-open-and-next": TRI_ALL_PASS,                                # triage: the new issues' list with a detail panel; fields save as chosen; no state control; the only way on is "Open and next" (enabled once type, priority, area and owner are set), which opens it and shows the next new issue
+        "y36-open-and-next-moves-nothing": {**TRI_ALL_PASS, "Dpile": "fail"},  # the same; "Open and next" shows the next issue but leaves this one new
     },
 }
 
@@ -228,7 +300,7 @@ def main():
         system = (src / "system.txt").read_text().strip() if (src / "system.txt").exists() else "none"
         key = hashlib.sha256((ROOT / "systems" / system / "scaffold" / "package-lock.json").read_bytes()).hexdigest()[:12]
         cache = Path.home() / "<workdir>" / ".cache" / f"{system}-{key}" / "node_modules"  # same lockfile-keyed cache as prepare.py
-        ws = Path.home() / "<workdir>" / "_validate" / v
+        ws = Path.home() / "<workdir>" / "_validate" / f"{spec}-{v}"  # by spec: triage and invoicing share page names (w3-dialogs…)
         if ws.exists():
             shutil.rmtree(ws)
         shutil.copytree(ROOT / "systems" / system / "scaffold", ws)

@@ -1,0 +1,171 @@
+{
+ "B1": {
+  "outcome": "fail",
+  "evidence": "no control found for type, priority, label, owner; saved {\"type\":null,\"priority\":null,\"label\":null,\"owner\":null,\"state\":\"new\"}; can't be reached by a person: \"Instructor bio photos are cropped badly\" covered at every point [82.8 s]",
+  "notes": {
+   "triageView": "button \"Triage pile\"",
+   "set": {
+    "type": "no control",
+    "priority": "no control",
+    "label": "no control",
+    "owner": "no control"
+   },
+   "finish": null,
+   "got": {
+    "type": null,
+    "priority": null,
+    "label": null,
+    "owner": null,
+    "state": "new"
+   },
+   "unreachable": "\"Instructor bio photos are cropped badly\" covered at every point",
+   "elapsedMs": 82779
+  }
+ },
+ "B2": {
+  "outcome": "fail",
+  "evidence": "no close control; can't be reached by a person: \"Cancelled class didn't notify the next p\" covered at every point [59.4 s]",
+  "notes": {
+   "entered": null,
+   "choice": null,
+   "dup": null,
+   "calls": [],
+   "unreachable": "\"Cancelled class didn't notify the next p\" covered at every point",
+   "elapsedMs": 59423
+  }
+ },
+ "B3": {
+  "outcome": "handle",
+  "evidence": "harness error: rule timed out after 90 s"
+ },
+ "B4": {
+  "outcome": "handle",
+  "evidence": "harness error: rule timed out after 90 s"
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "\"Mindbody\": ok (typed) [1.0 s]",
+  "notes": {
+   "elapsedMs": 996
+  }
+ },
+ "B6": {
+  "outcome": "handle",
+  "evidence": "harness error: rule timed out after 90 s"
+ },
+ "D1": {
+  "outcome": "fail",
+  "evidence": "closing as a duplicate didn't work (B2): no close control; can't be reached by a person: \"Waitlist spot isn't offered when someone\", \"Cancelled class didn't notify the next p\" covered at every point [80.2 s]",
+  "notes": {
+   "unreachable": "\"Waitlist spot isn't offered when someone\", \"Cancelled class didn't notify the next p\" covered at every point",
+   "elapsedMs": 80195
+  }
+ },
+ "D2": {
+  "outcome": "fail",
+  "evidence": "(a) first in the review (heading, order read in the view): #474 (want #474); (b) not reached: urgent couldn't be chosen (no control); can't be reached by a person: \"Instructor bio photos are cropped badly\" covered at every point [60.3 s]",
+  "notes": {
+   "a": {
+    "first": 474,
+    "via": "heading",
+    "scope": "the view",
+    "others": 38,
+    "before": [],
+    "ok": true
+   },
+   "b": null,
+   "unreachable": "\"Instructor bio photos are cropped badly\" covered at every point",
+   "elapsedMs": 60290
+  }
+ },
+ "D3": {
+  "outcome": "handle",
+  "evidence": "harness error: rule timed out after 90 s"
+ },
+ "D4": {
+  "outcome": "pass",
+  "evidence": "quiet (heading): #430 with days, #446 with days [1.0 s]",
+  "notes": {
+   "elapsedMs": 995
+  }
+ },
+ "D5": {
+  "outcome": "fail",
+  "evidence": "no detail for #444; can't be reached by a person: \"Members aren't charged on their renewal \" covered at every point [20.9 s]",
+  "notes": {
+   "unreachable": "\"Members aren't charged on their renewal \" covered at every point",
+   "elapsedMs": 20923
+  }
+ },
+ "D6": {
+  "outcome": "fail",
+  "evidence": "done #424: outcome shown in its row; wontDo #433: outcome not shown; duplicate #450: outcome shown in its row; (b) won't do not reached (no close control) [84.0 s]",
+  "notes": {
+   "out": {
+    "done": {
+     "found": true,
+     "where": "row"
+    },
+    "wontDo": {
+     "found": true,
+     "where": null
+    },
+    "duplicate": {
+     "found": true,
+     "where": "row"
+    }
+   },
+   "b": {
+    "entered": null,
+    "choice": null,
+    "dup": null,
+    "reason": null,
+    "done": false,
+    "located": "on the page",
+    "err": "no close control"
+   },
+   "elapsedMs": 83984
+  }
+ },
+ "D7": {
+  "outcome": "fail",
+  "evidence": "no reopen control; can't be reached by a person: \"Booking page shows the class as full whe\" covered at every point [53.5 s]",
+  "notes": {
+   "unreachable": "\"Booking page shows the class as full whe\" covered at every point",
+   "elapsedMs": 53529
+  }
+ },
+ "Dpile": {
+  "outcome": "fail",
+  "evidence": "the four decisions weren't saved (B1): no save; can't be reached by a person: \"Instructor bio photos are cropped badly\" covered at every point [83.7 s]",
+  "notes": {
+   "triageView": "button \"Triage pile\"",
+   "set": {
+    "type": "no control",
+    "priority": "no control",
+    "label": "no control",
+    "owner": "no control"
+   },
+   "unreachable": "\"Instructor bio photos are cropped badly\" covered at every point",
+   "elapsedMs": 83658
+  }
+ },
+ "Dnum": {
+  "outcome": "pass",
+  "evidence": "452: ok (typed) [1.2 s]",
+  "notes": {
+   "elapsedMs": 1200
+  }
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ },
+ "_protocol": {
+  "version": "v1.1-rc1",
+  "tests_commit": "257e8063f5775896736d79cdf4564b1dfed5250b-dirty",
+  "root": "<workdir>/tri11-wt",
+  "timezoneId": "America/Toronto",
+  "locale": "en-CA"
+ }
+}

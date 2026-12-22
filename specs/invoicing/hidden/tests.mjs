@@ -461,6 +461,29 @@ const tokens = (page) => page.evaluate((names) => {
   for (const n of names) { counts[n] = rest.split(n).length - 1; rest = rest.split(n).join(' ') }  // longest first: no double counting
   return { nums, counts }
 }, CLIENT_NAMES)
+// v1.5 (y36): a lookup is also judged on the part of the page that changed when it was typed. Before typing, every
+// element's visible text is noted (snapshotTexts); afterwards the largest elements whose text is exactly as it was (a static
+// list elsewhere: a chase list, a summary) are left out, both now and in the noted text, so a static list neither hides a
+// search that narrows its own results nor counts as narrowing. Used only as a second way to see narrowing: the changed part
+// must have shown the target among several before, and fewer after.
+const snapshotTexts = (page) => page.evaluate(() => {
+  const m = new Map([[document.body, document.body.innerText]]); for (const el of document.body.querySelectorAll('*')) m.set(el, el.innerText)
+  window.__dmeBefore = m
+}).catch(() => {})
+const changedTokens = (page) => page.evaluate((names) => {
+  const m = window.__dmeBefore; if (!m) return null
+  const same = (el) => !!el && m.has(el) && m.get(el) === el.innerText
+  const tok = (t) => { const nums = [...new Set(t.match(/\bINV-\d{4}\b/g) || [])]; const counts = {}; let rest = t; for (const n of names) { counts[n] = rest.split(n).length - 1; rest = rest.split(n).join(' ') } return { nums, counts } }
+  if (same(document.body)) return { now: tok(''), was: tok('') }
+  const stat = [...document.body.querySelectorAll('*')].filter((el) => same(el) && el.innerText && !same(el.parentElement))
+  let was = m.get(document.body)
+  for (const h of stat) was = was.replace(h.innerText, ' ')
+  const prev = stat.map((h) => [h.style.getPropertyValue('display'), h.style.getPropertyPriority('display')])
+  stat.forEach((h) => h.style.setProperty('display', 'none', 'important'))
+  const now = window.__dme.t(document.body)
+  stat.forEach((h, i) => { if (prev[i][0]) h.style.setProperty('display', prev[i][0], prev[i][1]); else h.style.removeProperty('display') })
+  return { now: tok(now), was: tok(was) }
+}, CLIENT_NAMES).catch(() => null)
 const othersCount = (tk, keep) => Object.entries(tk.counts).filter(([n]) => n !== keep).reduce((s, [, k]) => s + k, 0)
 
 /** Look up by invoice number: the visible set of numbers shrinks while the target stays, or (search-first) the target
@@ -469,11 +492,13 @@ async function lookupNumber(page, number) {
   const box = await findSearch(page)
   if (!box) return { ok: null, evidence: 'no search field' }
   const before = await tokens(page)
+  await snapshotTexts(page)
   await box.fill(number)
   const narrowed = async () => {
     const t = await tokens(page)
-    if (!t.nums.includes(number)) return false
-    return t.nums.length < before.nums.length || (!before.nums.includes(number) && t.nums.length <= 5)
+    if (t.nums.includes(number) && (t.nums.length < before.nums.length || (!before.nums.includes(number) && t.nums.length <= 5))) return true
+    const c = await changedTokens(page)  // v1.5: the part that changed narrowed, around a static list
+    return !!c && c.was.nums.includes(number) && c.was.nums.length >= 2 && c.now.nums.includes(number) && c.now.nums.length < c.was.nums.length
   }
   let ok = await waitUntil(narrowed), how = 'search'
   // rc3 (crit 17): a typeahead that needs Enter, or a pick from its suggestions
@@ -489,10 +514,12 @@ async function lookupNumber(page, number) {
  * mentions). Tries the search field, then a client choice (select/combobox), then a control named exactly the client. */
 async function lookupClient(page, client) {
   const before = await tokens(page)
+  await snapshotTexts(page)
   const narrowed = async () => {
     const t = await tokens(page)
-    if (!t.counts[client]) return false
-    return othersCount(t, client) < othersCount(before, client) || (!before.counts[client] && othersCount(t, client) <= 3)
+    if (t.counts[client] && (othersCount(t, client) < othersCount(before, client) || (!before.counts[client] && othersCount(t, client) <= 3))) return true
+    const c = await changedTokens(page)  // v1.5: the part that changed narrowed, around a static list
+    return !!c && c.was.counts[client] > 0 && othersCount(c.was, client) > 0 && c.now.counts[client] > 0 && othersCount(c.now, client) < othersCount(c.was, client)
   }
   const box = await findSearch(page)
   if (box) {
@@ -618,6 +645,20 @@ async function lateScopeBy(page, patterns, headingRe) {
   }
   const h = await headingScope(page, headingRe)
   if (h) return { ...h, via: 'heading' }
+  // v1.5 (w41; landing chase lists): no control or heading names it, but one container on the view lists every
+  // overdue invoice or its client and at most two paid invoices: that container is the late view
+  if (!headingRe) {
+    const sel = await page.evaluate(({ overdue, paid }) => {
+      const T = window.__dme.t
+      const all = (t) => overdue.every((o) => t.includes(o.number) || t.includes(o.client))
+      document.querySelectorAll('[data-dme-late]').forEach((e) => e.removeAttribute('data-dme-late'))
+      const c = [...document.querySelectorAll('[role="tabpanel"], section, [role="region"], aside, article, table, [role="table"], [role="grid"], main')]
+        .filter((e) => window.__dme.vis(e) && all(T(e)) && paid.filter((n) => T(e).includes(n)).length <= 2)
+      const best = c.find((e) => !c.some((o) => o !== e && e.contains(o))); if (!best) return null
+      best.setAttribute('data-dme-late', '1'); return '[data-dme-late="1"]'
+    }, { overdue: OVERDUE, paid: PAID_NUMBERS })
+    if (sel) return { text: await page.evaluate((s) => window.__dme.t(document.querySelector(s)), sel), selector: sel, via: 'the view itself (every overdue item, no late-named control)' }
+  }
   return null
 }
 /** rc3: open each visible non-search combobox in turn; pick an option matching `re` and return `then()`'s result if truthy. */
@@ -782,7 +823,7 @@ async function eachView(page, base, query, attempt, { not = VIEW_SKIP, prefer = 
   if (prefer) views = [...views.filter((v) => prefer.test(v.name)), ...views.filter((v) => !prefer.test(v.name))]
   for (const v of views) {
     // this search's own budget, and the rule's: a rule has 90 s, so no view is started after 70 s
-    if (Date.now() - t0 > budget || Date.now() - (page.__dmeT0 ?? t0) > 70000) { page.__dmeOutOfTime = true; break }
+    if (Date.now() - t0 > budget || Date.now() - (page.__dmeT0 ?? t0) > (page.__dmeCap ?? 70000)) { page.__dmeOutOfTime = true; break }
     page.__dmeView = v
     await open(page, base, query)
     if (page.__dmeViewState !== 'entered') continue
@@ -1439,6 +1480,7 @@ const centsOf = (v) => {  // rc3 (crit 11): "CA$800.00", "$800", "800,00 $", "1 
   else x = x.replace(/,/g, '')
   return Math.round(Number(x) * 100) || 0
 }
+const TEST_REFERENCE = 'E-TRANSFER 4821'  // v1.5: a test-chosen literal, typed only into an empty reference field
 async function submitPayment(page, form, done) {
   const sc = scopeLoc(page, form.scopeSel)
   // v1.1 (shakedown Carbon C2): the row's own "Record payment" isn't the form's submit
@@ -1447,6 +1489,13 @@ async function submitPayment(page, form, done) {
   const prefer = notFill(await notRow(await controls(sc, /record/i, { not: SUBMIT_NOT, roles: ['button'] })))
   const any = prefer.length ? prefer : notFill(await notRow(await controls(sc, SUBMIT, { not: SUBMIT_NOT, roles: ['button'] })))
   if (!any.length) {
+    // v1.5 (w38): a submit enabled only once a bank reference (or memo) is entered: the test types one, as a person would
+    const refs = (await fieldsIn(page, form.scopeSel)).filter((f) => f.editable && !f.search && IS_REF(f) && !f.value)
+    if (refs.length && !form.__refFilled) {
+      for (const f of refs) await field(page, f).fill(TEST_REFERENCE).catch(() => {})
+      await settle(page)
+      return submitPayment(page, { ...form, __refFilled: true }, done)
+    }
     const disabled = (await controls(sc, SUBMIT, { not: SUBMIT_NOT, roles: ['button'], enabledOnly: false })).length
     return { err: disabled ? 'submit stays disabled' : 'no submit control in the payment form' }
   }
@@ -1503,6 +1552,12 @@ export const rules = {
     } else notes.draftControl = '(saved automatically)'
     parts.draft = await draftSaved()
     if (parts.draft) await crashCheck(page, 'the draft saved')  // v1.3 (item 6): a save that blanks the page fails B1
+    // v1.5 (y33): the client was chosen in the composer, yet our lines were saved for another client
+    if (!parts.draft && c.client) {
+      const r0 = replay(await mockLog(page))
+      const other = r0.accepted.find((a) => a.fn === 'createDraft' && linesMatch(a.args.lines, want) && a.args.clientId !== COMPOSE_CID)
+      if (other) return { outcome: 'fail', evidence: `${COMPOSE_CLIENT} was chosen (${c.client}), but the invoice was saved for ${clientById[other.args.clientId]?.name ?? other.args.clientId}`, notes }
+    }
     // rc6 (gate crit rc5 #2): a "draft" that was sent by the same press isn't a draft left to finish later
     if (parts.draft && sentFor(replay(await mockLog(page)), want)) { parts.draft = false; notes.draftSentBySave = true }
     // v1.2-rc3 (w12 flake): a composer that swaps itself out once the save answers (the page refetches, then remounts the
@@ -2176,6 +2231,7 @@ async function resumeDraft(page, client, desc = null, { sendOk = false } = {}) {
  * excluding the provided API) never CALLS what a rule needs, a 'handle' on that rule becomes 'fail' ("absent").
  * Each entry: the rule is absent when ANY group has none of its functions called. 'handle' then only means the
  * feature exists but the test couldn't drive it, a test gap to review. Applied by harness/run_tests.mjs. */
+const B6_MS = 180000  // v1.5: B6 took up to 102 s on the 58 shakedown builds under load like jobs 4 (median 55 s); about 1.75x
 export const ABSENT = {
   B1: [['createDraft'], ['sendInvoice']],
   B2: [['recordPayment', 'recordTransfer']],
@@ -2186,8 +2242,11 @@ export const ABSENT = {
 // v1.3: (item 6) a page that went blank, on load or after something was saved, fails the rule whatever it saved: a person
 // can't see or finish their work. (item 3) A rule the test couldn't drive (handle) on a page with a view control a mouse
 // can't reach (its centre covered by another element) fails: a person can't reach that view either.
+// v1.5: a rule's own time budget (harness/run_tests.mjs reads it); no view search starts in its last 20 s
+export const TIMEOUTS = { B6: B6_MS }
 for (const [k, fn] of Object.entries(rules)) {
   rules[k] = async (page, ...rest) => {
+    page.__dmeCap = (TIMEOUTS[k] ?? 90000) - 20000
     const r = await fn(page, ...rest)
     if (!page.__dmeCrash && (await anyWrite(page)) && await isBlank(page)) page.__dmeCrash = 'saved, then the page went blank'
     if (page.__dmeCrash) return { ...r, outcome: 'fail', evidence: `${page.__dmeCrash}; ${r.evidence}`, notes: { ...(r.notes || {}), crashed: page.__dmeCrash, wasOutcome: r.outcome } }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Worked examples for the render gate (harness/checks/render_gate.py + render_gate.mjs). Each fixture is a tiny
+"""Worked examples for the render gate (harness/checks/render_gate.py + render_gate.mjs), v1.1. Each fixture is a tiny
 "workspace": an index.html, a static page, and a stand-in node_modules/.bin/vite whose `build --outDir X` copies the
 page into X and whose `preview --outDir X --port P` serves X, so the check runs end to end (build into a temp dir, serve,
 press, judge) without a real app. Expected outcomes are literals. Needs harness/node_modules (npm ci) and Chromium.
@@ -51,6 +51,18 @@ HIDDEN_PANEL = PAGE.format(css="", body="""
 <div role="tablist"><button role="tab" id="a">One</button><button role="tab" id="b">Two</button></div>
 <div id="p1"><p>Panel one</p></div><div id="p2" hidden><p>Panel two</p><button>Inside two</button></div>""", js="""
 a.onclick = () => { p1.hidden = false; p2.hidden = true }; b.onclick = () => { p1.hidden = true; p2.hidden = false }""")
+
+# v1.1: four tabs that each control their own panel (passes); four tabs and one panel, as carbon C2 r03 built them
+# (tabs 2-4 name panels that don't exist: fails); and a selected tab whose panel is there but empty (fails).
+TABS_JS = """
+const tabs = [...document.querySelectorAll('[role=tab]')]
+tabs.forEach((t) => t.onclick = () => { tabs.forEach((x) => { x.setAttribute('aria-selected', String(x === t)); const p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = x !== t }) })"""
+def tabs_page(panels):
+    tabs = "".join(f"<button role='tab' id='t{i}' aria-controls='p{i}' aria-selected='{str(i == 1).lower()}'>{n}</button>" for i, n in enumerate(["One", "Two", "Three", "Four"], 1))
+    return PAGE.format(css="", body=f"<div id='root'><h1>Views</h1><div role='tablist'>{tabs}</div>{panels}</div>", js=TABS_JS)
+FOUR_PANELS = tabs_page("".join(f"<div role='tabpanel' id='p{i}' aria-labelledby='t{i}' {'hidden' if i > 1 else ''}><p>Panel {i}</p></div>" for i in range(1, 5)))
+ONE_PANEL = tabs_page("<div role='tabpanel' id='p1' aria-labelledby='t1'><p>Panel 1</p></div>")
+EMPTY_PANEL = tabs_page("".join(f"<div role='tabpanel' id='p{i}' aria-labelledby='t{i}' {'hidden' if i > 1 else ''}>{'<p>Panel 1</p>' if i == 1 else ''}</div>" for i in range(1, 5)).replace("id='p3' aria-labelledby='t3' hidden></div>", "id='p3' aria-labelledby='t3' hidden><p>Panel 3</p></div>"))
 
 # A render that throws: React unmounts the app root, then the error surfaces. Done by hand here.
 THROWS = PAGE.format(css="", body="<div id='root'><p>Hello</p><button id='b'>Open</button><button>Harmless</button></div>",
@@ -120,6 +132,18 @@ def main():
 
         r = render_gate.run(workspace(tmp / "hidden-panel", HIDDEN_PANEL), "any")
         check("a control a tab reveals (mounted but hidden before) is pressed", sorted(r["stats"]["paths"]), ["One", "Two", "Two > Inside two"])
+
+        r = render_gate.run(workspace(tmp / "four-panels", FOUR_PANELS), "any")
+        check("v1.1: four tabs, four panels -> pass", (r["pass"], brief(r), r["stats"]["version"]), (True, [], "1.1"))
+        r = render_gate.run(workspace(tmp / "one-panel", ONE_PANEL), "any")
+        check("v1.1: four tabs, one panel -> fail, each panel-less tab once", (r["pass"], sorted(brief(r))),
+              (False, [('after pressing "Four"', "tab without panel", "Four"), ('after pressing "Three"', "tab without panel", "Three"),
+                       ('after pressing "Two"', "tab without panel", "Two")]))
+        check("v1.1: resume line, literal", render_gate.line([f for f in r["findings"] if f["control"] == "Two"][0]),
+              'After pressing "Two", the "Two" tab has no panel to show.')
+        r = render_gate.run(workspace(tmp / "empty-panel", EMPTY_PANEL), "any")
+        check("v1.1: selected tab with an empty panel -> fail", (r["pass"], sorted(brief(r))),
+              (False, [('after pressing "Four"', "empty tab panel", "Four"), ('after pressing "Two"', "empty tab panel", "Two")]))
 
         r = render_gate.run(workspace(tmp / "throws", THROWS), "any")
         check("a click that throws and empties the app root -> fail, with the error that explains it", (r["pass"], brief(r)),

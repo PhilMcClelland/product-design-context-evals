@@ -1,0 +1,160 @@
+{
+ "capture": {
+  "file": "tests.mjs",
+  "version": null
+ },
+ "states": {
+  "01-triage-pile": {
+   "reached": true,
+   "via": "heading",
+   "dialogs": [],
+   "axe": {
+    "moderate": 46,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-triage-deciding": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 46,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "03-triage-after": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 40,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "04-duplicate-before": {
+   "reached": true,
+   "via": "typed 456 into \"Original issue number\"",
+   "dialogs": [],
+   "axe": {
+    "moderate": 10,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "05-mine": {
+   "reached": true,
+   "via": "button \"Assigned to me\"",
+   "dialogs": [],
+   "axe": {
+    "moderate": 57,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "06-issue-detail": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 10,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [
+    {
+     "tag": "section",
+     "visible_px": 852,
+     "content_px": 966
+    }
+   ],
+   "errors": []
+  },
+  "07-wont-do-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 10,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [
+    {
+     "tag": "section",
+     "visible_px": 852,
+     "content_px": 896
+    }
+   ],
+   "errors": []
+  },
+  "08-monday-review": {
+   "reached": true,
+   "via": "button \"Monday\"",
+   "dialogs": [],
+   "axe": {
+    "moderate": 219,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "09-support-search": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 10,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-support-reopen": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 406,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [
+    {
+     "tag": "section",
+     "visible_px": 852,
+     "content_px": 995
+    }
+   ],
+   "errors": []
+  }
+ }
+}

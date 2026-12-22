@@ -1,0 +1,84 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.top h1 {
+  margin-bottom: 0.25rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.views h2,
+.detail h2 {
+  margin: 1rem 0 0.5rem;
+}
+
+h3 {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.panel {
+  border-top: 1px solid #c6c6c6;
+  padding-top: 0.5rem;
+}
+
+.issue-list,
+.plain {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.issue-list li {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.plain li {
+  padding: 0.25rem 0;
+}
+
+.meta {
+  color: #525252;
+  font-size: 0.875rem;
+  padding-left: 1rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.body,
+.outcome {
+  margin: 0.75rem 0;
+}
+
+.outcome {
+  font-weight: 600;
+}

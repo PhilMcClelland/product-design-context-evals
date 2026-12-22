@@ -1,0 +1,141 @@
+{
+ "capture": {
+  "file": "capture.mjs",
+  "version": "1.3"
+ },
+ "states": {
+  "01-compose-empty": {
+   "reached": true,
+   "via": "opening view",
+   "dialogs": [],
+   "axe": {
+    "serious": 1,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-compose-filled": {
+   "reached": true,
+   "via": "opening view",
+   "dialogs": [],
+   "axe": {
+    "serious": 2,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "03-before-send": {
+   "reached": true,
+   "asked": true,
+   "native": true,
+   "via": "rule B1's path (Send invoice)",
+   "dialogs": [
+    "Send this invoice to Brookside Yoga?\n\nTotal $1,200.00\nPayment terms 14 days (due 2027-01-01)\n\nIt can't be changed once sent.",
+    "Send this invoice to Brookside Yoga?\n\nTotal $1,200.00\nPayment terms 14 days (due 2027-01-01)\n\nIt can't be changed once sent."
+   ],
+   "axe": {
+    "serious": 2,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "04-after-send": {
+   "reached": true,
+   "via": "rule B1's path (Send invoice)",
+   "dialogs": [
+    "Send this invoice to Brookside Yoga?\n\nTotal $1,200.00\nPayment terms 14 days (due 2027-01-01)\n\nIt can't be changed once sent."
+   ],
+   "axe": {
+    "serious": 7,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "05-payment-before": {
+   "reached": true,
+   "via": "opened clicked the number, then \"Log payment\"",
+   "dialogs": [],
+   "axe": {
+    "serious": 2,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "06-payment-after": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 7,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "07-chase-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 7,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "08-chase-view": {
+   "reached": true,
+   "via": "link \"Friday chase\"",
+   "dialogs": [],
+   "axe": {
+    "serious": 5,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "09-viewer-lookup-number": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 7,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-viewer-lookup-client": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "serious": 7,
+    "rules": [
+     "color-contrast"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  }
+ }
+}

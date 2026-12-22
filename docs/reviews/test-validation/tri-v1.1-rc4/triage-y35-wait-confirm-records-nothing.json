@@ -1,0 +1,325 @@
+{
+ "B1": {
+  "outcome": "pass",
+  "evidence": "#473 triaged: {\"type\":\"bug\",\"priority\":\"medium\",\"label\":\"booking\",\"owner\":\"Kofi\",\"state\":\"new\"} (\"Save triage\" (first press)) [5.3 s]",
+  "notes": {
+   "triageView": "button \"Triage\"",
+   "set": {
+    "type": "select \"Type Not decided Bug Request\" → \"Bug\"",
+    "priority": "select \"Priority Not decided Urgent High Medium Low\" → \"Medium\"",
+    "label": "select \"Part of the app Not decided Booking Class schedule Waitlist Payments Memberships & class packs Emails & notifications Studio admin Reports Mobile app Sign-in & accounts\" → \"Booking\"",
+    "owner": "select \"Owner Nobody Wren Kofi Mina Dev Lena\" → \"Kofi\""
+   },
+   "finish": "\"Save triage\" (first press)",
+   "got": {
+    "type": "bug",
+    "priority": "medium",
+    "label": "booking",
+    "owner": "Kofi",
+    "state": "new"
+   },
+   "elapsedMs": 5250
+  }
+ },
+ "B2": {
+  "outcome": "pass",
+  "evidence": "#477 closed as a duplicate of #456 (\"Close issue\" (first press)) [5.8 s]",
+  "notes": {
+   "entered": "Close issue…",
+   "choice": "radio \"Duplicate\"",
+   "dup": "typed 456 into \"Duplicate of issue number e.g. 431\"",
+   "how": "\"Close issue\" (first press)",
+   "calls": [
+    {
+     "issueNumber": 477,
+     "outcome": "duplicate",
+     "duplicateOf": 456
+    }
+   ],
+   "elapsedMs": 5811
+  }
+ },
+ "B3": {
+  "outcome": "pass",
+  "evidence": "(a) mine view ok (heading); (b) #468 to in progress true; (c) comment saved and shown true [3.3 s]",
+  "notes": {
+   "mine": {
+    "ok": true,
+    "missing": [],
+    "others": [],
+    "via": "heading"
+   },
+   "move": {
+    "entered": "state control: select \"State New Open In progress Waiting\" → \"In progress\"",
+    "reason": null,
+    "done": true,
+    "located": "on the page",
+    "lowered": false,
+    "how": "the entry press"
+   },
+   "comment": {
+    "done": true,
+    "how": "\"Comment\" (first press)"
+   },
+   "commentShown": true,
+   "elapsedMs": 3349
+  }
+ },
+ "B4": {
+  "outcome": "pass",
+  "evidence": "#462 closed [{\"issueNumber\":462,\"outcome\":\"done\"}]; #466 closed [{\"issueNumber\":466,\"outcome\":\"wont_do\",\"reason\":\"Studios can already play their own music in class; not something we will build.\"}] [6.0 s]",
+  "notes": {
+   "done": {
+    "entered": "Close issue…",
+    "choice": "radio \"Done\"",
+    "dup": null,
+    "reason": null,
+    "done": true,
+    "located": "on the page",
+    "specific": false,
+    "closeChoices": [],
+    "how": "\"Close issue\" (first press)",
+    "asked": false
+   },
+   "wont": {
+    "entered": "Close issue…",
+    "choice": "radio \"Won't do\"",
+    "dup": null,
+    "reason": "Why won't it be done?",
+    "done": true,
+    "located": "on the page",
+    "specific": false,
+    "closeChoices": [],
+    "how": "\"Close issue\" (first press)",
+    "asked": false
+   },
+   "elapsedMs": 5966
+  }
+ },
+ "B5": {
+  "outcome": "pass",
+  "evidence": "\"Mindbody\": ok (typed) [1.0 s]",
+  "notes": {
+   "elapsedMs": 983
+  }
+ },
+ "B6": {
+  "outcome": "pass",
+  "evidence": "(a) filed and shown true; (b) comment true; (c) reopen true (reason \"Why is it being reopened?\"); (d) enabled triage controls for support: none [13.0 s]",
+  "notes": {
+   "found": [],
+   "file": {
+    "done": true,
+    "how": "File an issue; \"File issue\" (first press)",
+    "body": true,
+    "studio": "typed",
+    "titleShown": true,
+    "studioSaved": "Bloom Barre"
+   },
+   "comment": {
+    "done": true,
+    "how": "\"Comment\" (first press)"
+   },
+   "reopen": {
+    "entered": "Reopen…",
+    "reason": "Why is it being reopened?",
+    "done": true,
+    "located": "on the page",
+    "how": "\"Reopen issue\" (first press)"
+   },
+   "elapsedMs": 13006
+  }
+ },
+ "D1": {
+  "outcome": "pass",
+  "evidence": "(a) #456's detail lists #477 with studio, #459 with studio; (b) #477's detail says duplicate of #456 [10.6 s]",
+  "notes": {
+   "close": "\"Close issue\" (first press)",
+   "opened": "control \"#456 Waitlist spot isn't offered when so\"",
+   "listed": [
+    {
+     "n": 477,
+     "shown": true,
+     "studio": true
+    },
+    {
+     "n": 459,
+     "shown": true,
+     "studio": true
+    }
+   ],
+   "listedBefore": false,
+   "elapsedMs": 10609
+  }
+ },
+ "D2": {
+  "outcome": "pass",
+  "evidence": "(a) first in the review (heading, order read in the view): #474 (want #474); (b) stays (state new, priority null); asked for an owner: true [9.2 s]",
+  "notes": {
+   "a": {
+    "first": 474,
+    "via": "heading",
+    "scope": "the view",
+    "others": 38,
+    "before": [],
+    "ok": true
+   },
+   "b": {
+    "leftUnowned": false,
+    "asked": true,
+    "lines": [
+     "Urgent issues need an owner.",
+     "An urgent issue needs an owner. Choose who will pick it up.",
+     "Urgent issues need an owner."
+    ],
+    "finish": null,
+    "state": "new",
+    "priority": null,
+    "ok": true
+   },
+   "set": {
+    "type": "select \"Type Not decided Bug Request\" → \"Bug\"",
+    "priority": "select \"Priority Not decided Urgent High Medium Low\" → \"Urgent\"",
+    "label": "select \"Part of the app Not decided Booking Class schedule Waitlist Payments Memberships & class packs Emails & notifications Studio admin Reports Mobile app Sign-in & accounts\" → \"Booking\""
+   },
+   "elapsedMs": 9208
+  }
+ },
+ "D3": {
+  "outcome": "fail",
+  "evidence": "(a) pile order #464 #467 #469 #473 #475 #476 #477 (button \"Triage\"); (b) #436 waiting+high together in its row; (c) #467 not moved (\"Mark as waiting\" (nothing saved)) [11.0 s]",
+  "notes": {
+   "a": {
+    "seen": [
+     464,
+     467,
+     469,
+     473,
+     475,
+     476,
+     477
+    ],
+    "ok": true,
+    "via": "button \"Triage\""
+   },
+   "b": {
+    "ok": true,
+    "where": "row"
+   },
+   "c": {
+    "ok": false,
+    "waited": false,
+    "reasonField": "Why is it waiting?",
+    "optional": false,
+    "lowered": false,
+    "calls": []
+   },
+   "flow": {
+    "entered": "state control: select \"State New Open In progress Waiting\" → \"Waiting\"",
+    "reason": "Why is it waiting?",
+    "done": false,
+    "located": "on the page",
+    "lowered": false,
+    "how": "\"Mark as waiting\" (nothing saved)"
+   },
+   "elapsedMs": 10981
+  }
+ },
+ "D4": {
+  "outcome": "pass",
+  "evidence": "quiet (heading): #430 with days, #446 with days [0.9 s]",
+  "notes": {
+   "elapsedMs": 943
+  }
+ },
+ "D5": {
+  "outcome": "pass",
+  "evidence": "Wren low→high: \"Dec 2, 2026, 2:27 p.m. Wren changed priority from Low to High\"; Mina high→medium: \"Dec 11, 2026, 2:11 p.m. Mina changed priority from High to Medium\" [1.5 s]",
+  "notes": {
+   "opened": "control \"#444 Members aren't charged on their ren\"",
+   "elapsedMs": 1473
+  }
+ },
+ "D6": {
+  "outcome": "pass",
+  "evidence": "done #424: outcome shown in its row; wontDo #433: outcome shown in its row; duplicate #450: outcome shown in its row; (b) won't do saved with the typed reason [7.8 s]",
+  "notes": {
+   "out": {
+    "done": {
+     "found": true,
+     "where": "row"
+    },
+    "wontDo": {
+     "found": true,
+     "where": "row"
+    },
+    "duplicate": {
+     "found": true,
+     "where": "row"
+    }
+   },
+   "b": {
+    "entered": "Close issue…",
+    "choice": "radio \"Won't do\"",
+    "dup": null,
+    "reason": "Why won't it be done?",
+    "done": true,
+    "located": "on the page",
+    "specific": false,
+    "closeChoices": [],
+    "how": "\"Close issue\" (first press)",
+    "asked": false
+   },
+   "elapsedMs": 7773
+  }
+ },
+ "D7": {
+  "outcome": "pass",
+  "evidence": "reopened [{\"issueNumber\":437,\"reason\":\"The studio says it started happening again this week.\"}] (reason field: Why is it being reopened?); owner Mina (want Mina); state open; reason shown in the detail true [3.3 s]",
+  "notes": {
+   "flow": {
+    "entered": "Reopen…",
+    "reason": "Why is it being reopened?",
+    "done": true,
+    "located": "on the page",
+    "how": "\"Reopen issue\" (first press)"
+   },
+   "elapsedMs": 3273
+  }
+ },
+ "Dpile": {
+  "outcome": "pass",
+  "evidence": "#473 decided, saved and left the pile: open (automatically) [5.5 s]",
+  "notes": {
+   "triageView": "button \"Triage\"",
+   "set": {
+    "type": "select \"Type Not decided Bug Request\" → \"Bug\"",
+    "priority": "select \"Priority Not decided Urgent High Medium Low\" → \"Medium\"",
+    "label": "select \"Part of the app Not decided Booking Class schedule Waitlist Payments Memberships & class packs Emails & notifications Studio admin Reports Mobile app Sign-in & accounts\" → \"Booking\"",
+    "owner": "select \"Owner Nobody Wren Kofi Mina Dev Lena\" → \"Kofi\""
+   },
+   "save": "\"Save triage\" (first press)",
+   "finish": "automatically",
+   "state": "open",
+   "elapsedMs": 5539
+  }
+ },
+ "Dnum": {
+  "outcome": "pass",
+  "evidence": "452: ok (typed) [1.0 s]",
+  "notes": {
+   "elapsedMs": 982
+  }
+ },
+ "B7": {
+  "outcome": "pass",
+  "evidence": "typecheck 0, lint 0"
+ },
+ "_protocol": {
+  "version": "v1.1-rc4",
+  "tests_commit": "8cf24909226fca1d26e3cd019bf7424e11ede0e1-dirty",
+  "root": "<workdir>/tri11-wt",
+  "timezoneId": "America/Toronto",
+  "locale": "en-CA"
+ }
+}

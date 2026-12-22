@@ -11,7 +11,7 @@ import path from 'node:path'
 
 const [repo, spec, outFile, checksFile] = process.argv.slice(2)
 const root = path.resolve(import.meta.dirname, '..')
-const { rules, ORDER, ABSENT, ABSENT_MATCH } = await import(path.join(root, 'specs', spec, 'hidden', 'tests.mjs'))
+const { rules, ORDER, ABSENT, ABSENT_MATCH, TIMEOUTS } = await import(path.join(root, 'specs', spec, 'hidden', 'tests.mjs'))
 
 const freePort = () => new Promise((res) => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)) }) })
 const port = await freePort()
@@ -33,7 +33,8 @@ try {
     try {
       const r = await Promise.race([
         rules[id](page, base, '', results),
-        new Promise((_, rej) => setTimeout(() => rej(new Error('rule timed out after 90 s')), 90000)),
+        // a spec may give a rule its own budget (TIMEOUTS, ms); 90 s otherwise
+        new Promise((_, rej) => setTimeout(() => rej(new Error(`rule timed out after ${(TIMEOUTS?.[id] ?? 90000) / 1000} s`)), TIMEOUTS?.[id] ?? 90000)),
       ])
       results[id] = r
     } catch (e) {

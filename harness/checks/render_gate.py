@@ -2,8 +2,9 @@
 
 The built app is loaded headless and every visible, enabled button and tab is pressed once, each on a fresh load
 (harness/render_gate.mjs has the procedure and the cap). It fails ONLY on a blank page (the app root empty, or no visible
-text, after the load or after a press: what React leaves when a render throws) or a tab or navigation control whose
-centre point is covered by another element. Page errors, console errors and role=alert text are recorded as measures
+text, after the load or after a press: what React leaves when a render throws), a tab or navigation control whose
+centre point is covered by another element, or (v1.1, base pipeline v3.1, prereg "Amendment 2026-12-21b") a selected tab
+whose panel is empty or missing. Page errors, console errors and role=alert text are recorded as measures
 (result["measures"]) and never decide pass/fail: a validation message or a shown API refusal is correct behaviour, and a
 correct refusal can surface as an unhandled rejection while the page carries on (Phil, 2026-12-19). As a gate, a
 failure gets one resume with a fixed message naming what was pressed and, for a blank page, the error the page raised as
@@ -59,7 +60,9 @@ def _run(repo: Path, t0: float) -> dict:
             return {"pass": False, "harness_error": f"render_gate.mjs wrote no result (exit {p.returncode}): {(p.stderr or p.stdout)[-400:]}",
                     "findings": [], "output": "harness error", "seconds": round(time.monotonic() - t0, 1)}
         r = json.loads(out.read_text())
-    stats = {k: r[k] for k in ("controls", "pressed", "cap", "skippedByCap", "notPressable", "paths")}
+    if r.get("harness_error"):  # the gate couldn't look at the page (server never answered): never a finding, never a resume
+        return {"pass": False, "harness_error": r["harness_error"], "findings": [], "output": "harness error", "seconds": round(time.monotonic() - t0, 1)}
+    stats = {k: r[k] for k in ("version", "controls", "pressed", "cap", "skippedByCap", "notPressable", "paths")}
     return {"pass": r["pass"], "findings": r["findings"], "output": f"{len(r['findings'])} finding(s); pressed {r['pressed']} of cap {r['cap']}",
             "measures": r["measures"], "stats": stats, "seconds": round(time.monotonic() - t0, 1)}
 
@@ -73,6 +76,10 @@ def measures(result: dict) -> dict | None:
 def line(f: dict) -> str:
     if f["kind"] == "covered control":
         return f"On load, the control \"{f['control']}\" is covered by another element at its centre, so it can't be clicked."
+    if f["kind"] in ("empty tab panel", "tab without panel"):  # v1.1
+        where = f["where"][0].upper() + f["where"][1:]
+        what = "shows an empty panel" if f["kind"] == "empty tab panel" else "has no panel to show"
+        return f"{where}, the \"{f['control']}\" tab {what}."
     if f["kind"] == "build error":
         return f"The app didn't build: \"{f['error']}\"."
     where = f["where"][0].upper() + f["where"][1:]

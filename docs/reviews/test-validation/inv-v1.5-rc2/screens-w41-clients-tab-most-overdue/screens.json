@@ -1,0 +1,112 @@
+{
+ "capture": {
+  "file": "capture.mjs",
+  "version": "1.3"
+ },
+ "states": {
+  "01-compose-empty": {
+   "reached": true,
+   "via": "opening view",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-compose-filled": {
+   "reached": true,
+   "via": "opening view",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "03-before-send": {
+   "reached": true,
+   "asked": true,
+   "native": false,
+   "via": "rule B1's path (Send invoice)",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "04-after-send": {
+   "reached": true,
+   "via": "rule B1's path (Send invoice)",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "05-payment-before": {
+   "reached": true,
+   "via": "page control \"Record payment\"; chose Ashby Architects (select \"Client\"); ",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "06-payment-after": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "07-chase-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "08-chase-view": {
+   "reached": true,
+   "via": "tab \"Clients\", then the view itself (every overdue item, no late-named control)",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "09-viewer-lookup-number": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 1,
+    "rules": [
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-viewer-lookup-client": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 1,
+    "rules": [
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  }
+ }
+}

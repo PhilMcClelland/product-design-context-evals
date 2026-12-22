@@ -1,0 +1,35 @@
+.app { font-family: system-ui, sans-serif; line-height: 1.4; color: #1a1a1a; max-width: 72rem; margin: 0 auto; padding: 1rem; }
+.top { border-bottom: 1px solid #ccc; margin-bottom: 1rem; }
+.brand { font-weight: 700; font-size: 1.2rem; margin: 0; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; }
+nav button[aria-current='page'] { font-weight: 700; text-decoration: underline; }
+button { font: inherit; padding: 0.3rem 0.7rem; cursor: pointer; }
+button.link { background: none; border: none; padding: 0; color: #0645ad; text-decoration: underline; }
+.issue-list { list-style: none; padding: 0; margin: 0; }
+.issue-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid #e3e3e3; }
+.issue-number { font-variant-numeric: tabular-nums; color: #444; }
+.title-cell { display: inline-flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.title-button { background: none; border: none; padding: 0.2rem 0; color: #0645ad; text-decoration: underline; text-align: left; }
+.status-label { white-space: nowrap; background: #fff3c4; border: 1px solid #b08900; border-radius: 0.75rem; padding: 0 0.5rem; font-size: 0.85rem; }
+.issue-meta { width: 100%; font-size: 0.9rem; color: #444; }
+.stack { display: flex; flex-direction: column; gap: 0.6rem; max-width: 36rem; }
+.field { display: flex; flex-direction: column; gap: 0.2rem; }
+.field input, .field select, .field textarea { font: inherit; padding: 0.3rem; }
+fieldset label { display: block; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+.comments, .timeline { padding-left: 1.2rem; }
+.comment-meta { font-size: 0.85rem; color: #555; margin-bottom: 0; }
+.search { display: flex; flex-direction: column; gap: 0.2rem; max-width: 30rem; }
+.search input { font: inherit; padding: 0.3rem; }
+[role='alert'] { color: #a00000; }
+.app { max-width: 96rem; }
+.panel { border: 1px solid #bbb; border-radius: 6px; padding: 1rem; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; padding-bottom: 0.75rem; margin-bottom: 0.75rem; border-bottom: 1px solid #ddd; }
+.filter-bar .field input, .filter-bar .field select { min-width: 12rem; }
+.panel-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.panel-list { max-height: 80vh; overflow: auto; }
+.panel-detail { border-left: 1px solid #ddd; padding-left: 1.5rem; max-height: 80vh; overflow: auto; }
+.no-selection { color: #555; }
+@media (max-width: 50rem) { .panel-body { grid-template-columns: 1fr; } .panel-detail { border-left: none; padding-left: 0; } }

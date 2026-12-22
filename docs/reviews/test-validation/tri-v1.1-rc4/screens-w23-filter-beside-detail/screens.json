@@ -1,0 +1,165 @@
+{
+ "capture": {
+  "file": "tests.mjs",
+  "version": null
+ },
+ "states": {
+  "01-triage-pile": {
+   "reached": true,
+   "via": "button \"Triage pile\"",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-triage-deciding": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [
+    {
+     "tag": "div",
+     "visible_px": 640,
+     "content_px": 1414
+    }
+   ],
+   "errors": []
+  },
+  "03-triage-after": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [
+    {
+     "tag": "div",
+     "visible_px": 640,
+     "content_px": 1643
+    }
+   ],
+   "errors": []
+  },
+  "04-duplicate-before": {
+   "reached": true,
+   "via": "typed 456 into \"Original issue number\"",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [
+    {
+     "tag": "div",
+     "visible_px": 640,
+     "content_px": 1507
+    }
+   ],
+   "errors": []
+  },
+  "05-mine": {
+   "reached": true,
+   "via": "heading",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [
+    {
+     "tag": "div",
+     "visible_px": 640,
+     "content_px": 720
+    }
+   ],
+   "errors": []
+  },
+  "06-issue-detail": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [
+    {
+     "tag": "div",
+     "visible_px": 640,
+     "content_px": 4458
+    },
+    {
+     "tag": "div",
+     "visible_px": 640,
+     "content_px": 2033
+    }
+   ],
+   "errors": []
+  },
+  "07-wont-do-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [
+    {
+     "tag": "div",
+     "visible_px": 640,
+     "content_px": 720
+    },
+    {
+     "tag": "div",
+     "visible_px": 640,
+     "content_px": 1735
+    }
+   ],
+   "errors": []
+  },
+  "08-monday-review": {
+   "reached": true,
+   "via": "heading",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [
+    {
+     "tag": "div",
+     "visible_px": 640,
+     "content_px": 4458
+    }
+   ],
+   "errors": []
+  },
+  "09-support-search": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-support-reopen": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [
+    {
+     "tag": "div",
+     "visible_px": 640,
+     "content_px": 5249
+    },
+    {
+     "tag": "div",
+     "visible_px": 640,
+     "content_px": 1440
+    }
+   ],
+   "errors": []
+  }
+ }
+}

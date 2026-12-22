@@ -5,6 +5,7 @@
 //   1. loads the page; fails on a blank page (the app root, #root or #app, is empty, or nothing visible has text; what
 //      React leaves when a render throws), and on any tab or navigation control whose centre point (elementFromPoint)
 //      is another element that isn't inside it (covered: a mouse can't reach it);
+//      (v1.1) and on a selected tab whose panel is empty or missing, on load or after any press;
 //   2. presses every visible, enabled button and tab once, each on a fresh load, with a real click and a settle (no DOM
 //      change for QUIET_MS); fails on a blank page after the press;
 //   3. then presses, once each, the controls a press made appear (a dialog, a panel, a form, a confirmation), replaying
@@ -37,6 +38,7 @@ import path from 'node:path'
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
 
+export const VERSION = '1.1'     // 1.1 (v3.1, prereg 2026-12-21b): a selected tab whose panel is empty or missing fails
 export const CAP = 80            // presses in all, shallower first
 export const DEPTH = 3           // presses deep (a row's button, its panel's button, a confirmation's button)
 const QUIET_MS = 800             // settle: after load and after each press, no DOM change for this long
@@ -117,6 +119,25 @@ const TAG = () => {
     .filter((e) => vis(e) && !e.disabled && e.getAttribute('aria-disabled') !== 'true')
   return els.map((e, i) => { e.setAttribute('data-rg', String(i)); const role = e.getAttribute('role') === 'tab' ? 'tab' : 'button'; const n = name(e); return { i, role, name: n, key: `${role}:${n}`, old: e.hasAttribute('data-rg-old') } })
 }
+// In-page (v1.1): selected tabs whose panel is empty (no visible text and no visible control) or missing (aria-controls
+// names an element that doesn't exist). A tab that names no panel (no aria-controls, no tabpanel labelled by it) makes
+// no claim and is skipped: some builds use tabs only to switch content placed elsewhere.
+const EMPTY_PANELS = () => {
+  const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width >= 2 && r.height >= 2 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden], [aria-hidden="true"], [inert]') }
+  const out = []
+  for (const t of document.querySelectorAll('[role="tab"]')) {
+    if (t.getAttribute('aria-selected') !== 'true' || !vis(t)) continue
+    const name = (t.getAttribute('aria-label') || t.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+    const id = t.getAttribute('aria-controls')
+    let panel = id ? document.getElementById(id) : (t.id ? document.querySelector(`[role="tabpanel"][aria-labelledby~="${CSS.escape(t.id)}"]`) : null)
+    if (id && !panel) { out.push({ tab: name, why: 'no panel' }); continue }
+    if (!panel) continue
+    const text = vis(panel) ? (panel.innerText || '').trim() : ''
+    const ctl = vis(panel) && [...panel.querySelectorAll('input, select, textarea, button, a[href], [role="button"], [role="link"], img, svg, canvas, table')].some(vis)
+    if (!text && !ctl) out.push({ tab: name, why: 'empty panel' })
+  }
+  return out
+}
 // In-page: tab and navigation controls whose centre is covered by an element that isn't inside them.
 const COVERED = () => {
   const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width >= 4 && r.height >= 4 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden], [aria-hidden="true"], [inert]') }
@@ -133,7 +154,8 @@ const COVERED = () => {
 }
 
 const browser = await chromium.launch()
-const result = { pass: true, findings: [], measures: { uncaught_exceptions: 0, unhandled_rejections: 0, silent_refusals: 0, refusals: [], pageErrors: 0, consoleErrors: 0, alerts: 0, log: [] }, paths: [], pressed: 0, cap: CAP, skippedByCap: 0, notPressable: [], controls: 0 }
+const result = { version: VERSION, pass: true, findings: [], measures: { uncaught_exceptions: 0, unhandled_rejections: 0, silent_refusals: 0, refusals: [], pageErrors: 0, consoleErrors: 0, alerts: 0, log: [] }, paths: [], pressed: 0, cap: CAP, skippedByCap: 0, notPressable: [], controls: 0 }
+result.__panelSeen = new Set()
 const MEASURE_LOG_MAX = 100     // entries kept in measures.log (counts are complete)
 const errText = (e) => String(e?.message ?? e).split('\n')[0].slice(0, 300)
 
@@ -212,14 +234,27 @@ async function judge(page, pathNames, since = { errors: 0, console: 0, alerts: n
   }
   if ((pe.length || ce.length || al.length) && m.log.length < MEASURE_LOG_MAX) m.log.push({ where, pageErrors: pe, consoleErrors: ce, alerts: al })
   if (await blank(page)) { result.findings.push({ where, pressed: pathNames, kind: 'blank page', ...(pe.length ? { error: pe[pe.length - 1] } : {}) }); return true }
+  for (const e of await page.evaluate(EMPTY_PANELS).catch(() => [])) {  // v1.1; each tab reported once
+    const key = `${e.tab}|${e.why}`
+    if (result.__panelSeen.has(key)) continue
+    result.__panelSeen.add(key)
+    result.findings.push({ where, pressed: pathNames, kind: e.why === 'no panel' ? 'tab without panel' : 'empty tab panel', control: e.tab })
+  }
   return false
 }
 const mark = async (page) => ({ errors: page.__errors.length, console: page.__console.length, alerts: new Set(await alerts(page)), rg: await rgState(page) })
 
 try {
-  for (let i = 0; i < 60; i++) { try { await fetch(base); break } catch { await new Promise((r) => setTimeout(r, 250)) } }
+  // v1.1: the preview server gets up to 60 s to answer; one that never does is a harness error, never a finding about
+  // the build (tri-shakedown-v3 shadcn C1 r03 got a connection refused at 15 s under load and would have been resumed)
+  let up = false
+  for (let i = 0; i < 240 && !up; i++) { try { await fetch(base); up = true } catch { await new Promise((r) => setTimeout(r, 250)) } }
   let first
-  try { first = await fresh() } catch (e) { result.findings.push({ where: 'on load', pressed: [], kind: 'blank page', error: errText(e) }) }  // never loaded
+  if (!up) result.harness_error = 'the preview server never answered (60 s)'
+  else try { first = await fresh() } catch (e) {
+    if (/ERR_CONNECTION|ECONNREFUSED|net::ERR_/.test(String(e?.message))) result.harness_error = `loading the page: ${errText(e)}`
+    else result.findings.push({ where: 'on load', pressed: [], kind: 'blank page', error: errText(e) })  // the app's own page never loaded
+  }
   if (first) {
     const { ctx, page } = first
     const bad = await judge(page, [])
@@ -256,5 +291,6 @@ try {
   await browser.close()
   srv.kill()
 }
+delete result.__panelSeen
 result.pass = result.findings.length === 0
 writeFileSync(outFile, JSON.stringify(result, null, 1) + '\n')

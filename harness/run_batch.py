@@ -39,11 +39,27 @@ PLANS = {
     # ordered by repetition, then one Primer React C3 and C4 so the gate's overlap with the review loop is seen. 29 builds.
     "inv-shakedown-v2": [(s, c, rep) for rep in range(1, 4) for s in INV_SYSTEMS for c in ["C1", "C2", "C2-flat"]]
                         + [("primer-react", "C3", 1), ("primer-react", "C4", 1)],
+    # Issue-triage batch (registered 2026-12-16: 13 per system for C1 and C2 = 104), on pipeline v3.1 after the accepted
+    # tri-shakedown-v31 (24/24 by eye, 2026-12-22). Ordered by repetition, so a batch cut short stays balanced.
+    "tri-batch": [(s, c, rep) for rep in range(1, 14) for s in ["primer-react", "atlassian", "carbon", "shadcn"] for c in ["C1", "C2"]],
+    # 2026-12-21b: issue triage on pipeline v3.1 (lint gate, render gate 1.1), the same 24 cells (prereg amendment 2026-12-21b).
+    "tri-shakedown-v31": [(s, c, rep) for rep in range(1, 4) for s in ["primer-react", "atlassian", "carbon", "shadcn"] for c in ["C1", "C2"]],
+    # 2026-12-21: issue triage on pipeline v3, 4 systems x {C1, C2} x n=3 (24), ordered by repetition (prereg amendment 2026-12-21).
+    "tri-shakedown-v3": [(s, c, rep) for rep in range(1, 4) for s in ["primer-react", "atlassian", "carbon", "shadcn"] for c in ["C1", "C2"]],
     # 2026-12-19: pipeline v3 (the render gate added to every arm); the same 29 cells as v2, scored on invoicing tests v1.3.
     "inv-shakedown-v3": [(s, c, rep) for rep in range(1, 4) for s in INV_SYSTEMS for c in ["C1", "C2", "C2-flat"]]
                         + [("primer-react", "C3", 1), ("primer-react", "C4", 1)],
 }
-PURPOSE = {"inv-shakedown-v3": "Protocol development, not evidence. The same 29 invoicing cells as inv-shakedown-v2, on base pipeline v3 "
+PURPOSE = {"tri-batch": "Issue-triage batch on base pipeline v3.1: {Primer React, Atlassian, Carbon, shadcn} x {C1, C2} x n=13 (104 builds); "
+                        "Haiku. Scored on triage tests frozen before any score is read (v1.1, or later, developed only on shakedown builds). "
+                        "52 C2-vs-C1 pairs toward H3, pooled with invoicing. Accepted shakedown: tri-shakedown-v31.",
+           "tri-shakedown-v31": "Protocol development, not evidence. Issue triage on base pipeline v3.1 (typecheck-and-lint gate; render gate "
+                                "1.1), the same 24 cells as tri-shakedown-v3, scored on triage tests v1.1. Acceptance as registered 2026-12-21. "
+                                "Excluded from all hypothesis results.",
+           "tri-shakedown-v3": "Protocol development, not evidence. Issue triage on base pipeline v3, {Primer React, Atlassian, Carbon, shadcn} x "
+                               "{C1, C2} x n=3 (24 builds), scored on triage tests v1.0. Acceptance as registered 2026-12-21. Excluded from all "
+                               "hypothesis results.",
+           "inv-shakedown-v3": "Protocol development, not evidence. The same 29 invoicing cells as inv-shakedown-v2, on base pipeline v3 "
                                "(the v2 pipeline plus the render gate in every arm: harness/checks/render_gate.py), scored on invoicing "
                                "tests v1.3. Registered acceptance: docs/prereg.md, amendment 2026-12-19. Expectations go in the notebook "
                                "before results are read. Excluded from all hypothesis results.",
@@ -72,7 +88,7 @@ PURPOSE = {"inv-shakedown-v3": "Protocol development, not evidence. The same 29 
                     "No confirmatory hypothesis verdicts (score-sheet E)."}
 
 
-BLIND = {"inv-batch"}  # batches whose pairs a human rates: the log shows opaque ids; the key is batch-key.json
+BLIND = {"inv-batch", "tri-batch"}  # batches whose pairs a human rates: the log shows opaque ids; the key is batch-key.json
 
 
 def blind_id(run_id):

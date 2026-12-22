@@ -1,0 +1,155 @@
+{
+ "capture": {
+  "file": "tests.mjs",
+  "version": null
+ },
+ "states": {
+  "01-triage-pile": {
+   "reached": true,
+   "via": "heading",
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-triage-deciding": {
+   "reached": false,
+   "dialogs": [],
+   "axe": null,
+   "clipped": [],
+   "errors": [
+    "harness: state timed out"
+   ]
+  },
+  "03-triage-after": {
+   "reached": false,
+   "dialogs": [],
+   "axe": null,
+   "clipped": [],
+   "errors": [
+    "harness: state timed out"
+   ]
+  },
+  "04-duplicate-before": {
+   "reached": true,
+   "via": "typed 456 into \"Original issue number\"",
+   "dialogs": [],
+   "axe": {
+    "moderate": 2,
+    "rules": [
+     "region"
+    ]
+   },
+   "clipped": [
+    {
+     "tag": "section",
+     "visible_px": 800,
+     "content_px": 912
+    }
+   ],
+   "errors": []
+  },
+  "05-mine": {
+   "reached": true,
+   "via": "tab \"Assigned to me\"",
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "06-issue-detail": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [
+    {
+     "tag": "section",
+     "visible_px": 800,
+     "content_px": 1256
+    }
+   ],
+   "errors": []
+  },
+  "07-wont-do-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 2,
+    "rules": [
+     "region"
+    ]
+   },
+   "clipped": [
+    {
+     "tag": "section",
+     "visible_px": 800,
+     "content_px": 945
+    }
+   ],
+   "errors": []
+  },
+  "08-monday-review": {
+   "reached": true,
+   "via": "tab \"Monday review\"",
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "09-support-search": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 3,
+    "rules": [
+     "landmark-one-main",
+     "region"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-support-reopen": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 2,
+    "rules": [
+     "region"
+    ]
+   },
+   "clipped": [
+    {
+     "tag": "section",
+     "visible_px": 800,
+     "content_px": 1015
+    }
+   ],
+   "errors": []
+  }
+ }
+}

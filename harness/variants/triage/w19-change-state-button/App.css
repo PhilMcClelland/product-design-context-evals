@@ -1,0 +1,24 @@
+.app { max-width: 72rem; margin: 0 auto; padding: 1rem; font-family: system-ui, sans-serif; line-height: 1.4; }
+.app-header { border-bottom: 1px solid #ccc; margin-bottom: 1rem; }
+.app-name { font-weight: 700; font-size: 1.25rem; margin: 0; }
+.signed-in { margin: 0.25rem 0; color: #444; }
+.nav-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; }
+.nav-button[aria-current='page'] { font-weight: 700; text-decoration: underline; }
+.link { background: none; border: none; padding: 0; color: #0645ad; text-decoration: underline; cursor: pointer; font: inherit; text-align: left; }
+.link[aria-current='true'] { font-weight: 700; }
+.meta { color: #555; }
+.issue-list { padding-left: 1.25rem; }
+.issue-list li { margin: 0.35rem 0; }
+.empty, .hint { color: #555; font-style: italic; }
+.field { display: flex; flex-direction: column; margin: 0.5rem 0; max-width: 32rem; }
+.fields-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1rem; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+.triage-layout { display: grid; grid-template-columns: minmax(16rem, 1fr) 2fr; gap: 1.5rem; }
+.triage-card { border: 1px solid #bbb; border-radius: 6px; padding: 1rem; max-width: 48rem; }
+.actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.timeline, .comments { padding-left: 1.25rem; }
+.back { margin-bottom: 1rem; }
+[role='alert'] { color: #a00; }
+@media (max-width: 48rem) { .triage-layout { grid-template-columns: 1fr; } }

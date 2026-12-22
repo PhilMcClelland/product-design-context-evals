@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1d1d1f; background: #fafafa; }
+.app { max-width: 1400px; margin: 0 auto; padding: 1rem; }
+.top h1 { margin: 0 0 .25rem; }
+.who { margin: 0 0 .75rem; color: #555; }
+nav { display: flex; gap: .5rem; flex-wrap: wrap; }
+button { font: inherit; padding: .35rem .75rem; border: 1px solid #888; border-radius: 6px; background: #fff; cursor: pointer; }
+button[aria-pressed='true'] { background: #2b4c7e; color: #fff; border-color: #2b4c7e; }
+button:disabled { opacity: .5; cursor: default; }
+button.link { border: none; background: none; padding: 0; color: #2b4c7e; text-decoration: underline; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; margin-top: 1rem; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+.detail { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; align-self: start; }
+.issues { list-style: none; padding: 0; margin: 0; }
+.row { padding: .5rem; border-bottom: 1px solid #e3e3e3; }
+.row.selected { background: #eaf0fa; }
+.row-button { border: none; background: none; padding: 0; text-align: left; font-weight: 600; }
+.num { color: #666; }
+.meta { font-size: .85rem; color: #555; margin-top: .2rem; }
+.quiet { color: #a33; }
+.muted { color: #666; }
+.error { color: #a00; }
+.msg { background: #eef7ee; padding: .4rem .6rem; border-radius: 4px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+.fields { display: grid; grid-template-columns: max-content 1fr; gap: .4rem .75rem; align-items: center; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; margin: .75rem 0; align-items: center; }
+.actions h3 { flex-basis: 100%; margin: 0; }
+.stack { display: flex; flex-direction: column; gap: .4rem; max-width: 40rem; }
+input, select, textarea { font: inherit; padding: .3rem; }
+label.inline { display: inline-flex; gap: .3rem; align-items: center; margin-right: 1rem; }
+fieldset { border: 1px solid #ccc; border-radius: 6px; }
+.timeline { padding-left: 1.2rem; font-size: .9rem; }
+.timeline time { color: #666; margin-right: .4rem; }
+.backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: grid; place-items: center; }
+.dialog { background: #fff; padding: 1.25rem; border-radius: 8px; width: min(32rem, 92vw); }
+.dialog h2 { margin-top: 0; }

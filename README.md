@@ -68,6 +68,12 @@ Pre-registered, from [`docs/prereg.md`](docs/prereg.md):
 
 Ratings go first where prior work has no answer: H3, then whether review loops improve design quality (H4, H5), then H3b. Correctness, docs versus package, and run-to-run spread come from the hidden tests at no rating cost.
 
+## Limits
+
+- **One builder model.** Every build is Claude Haiku, so results speak for that model, not for coding agents in general.
+- **Public design systems only.** Primer, Carbon, shadcn and Atlassian are all in the models' training data. A private system isn't, which is where usage guidance should matter most ([Gusto's eval-driven design systems posts](docs/prior-art/README.md)), so the difference between components alone and components with usage guidance may understate it.
+- **Hidden tests miss some working steps.** On builds they weren't developed on, they score steps a person can complete as unfinished. Completion is always reported two ways: as the tests score it, and with blind by-eye verdicts applied.
+
 ## How it works
 
 - **Conditions** are config files, one per condition ([`conditions/`](conditions/)): what context the agent gets, which steps run, and whether each check only measures or sends the build back. A CI check fails unless conditions differ only where declared.

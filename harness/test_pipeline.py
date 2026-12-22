@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent_env  # noqa: E402
 import conditions  # noqa: E402
 import pipeline  # noqa: E402
-from checks import api_gate, design_context_ui  # noqa: E402
+from checks import api_gate, checks_gate, design_context_ui  # noqa: E402
 
 bad = []
 
@@ -146,6 +146,38 @@ try:
         check("measure: no agent record", json.loads((st["out"] / "stages" / "0-check-api_gate" / "stage.json").read_text())["agent"], None)
         check("measure: workspace untouched", tree_hash(st["repo"]), before)
         check("measure: failure recorded", (st["checks"]["api_gate"]["before"]["pass"], st["checks"]["api_gate"]["resumed"]), (False, False))
+
+        # --- checks_gate (v3.1): a lint error triggers one resume with the tool's own output; the fix passes ----------
+        # The workspace's own scripts, as B7 runs them: lint fails while src/App.tsx holds "var ", typecheck passes.
+        lint_ws = workspace(tmp / "lintws", {
+            "package.json": json.dumps({"name": "w", "private": True, "scripts": {"typecheck": "node -e \"\"", "lint": "node lint.cjs"}}),
+            "lint.cjs": "const s = require('fs').readFileSync('src/App.tsx', 'utf8');\n"
+                        "if (s.includes('var ')) { console.log('src/App.tsx:1:1: error no-var: Unexpected var, use let or const instead.'); process.exit(1) }\n",
+            "src/App.tsx": "var x = 1\nexport default x\n"})
+        calls.clear()
+
+        def fixing_agent(args, cwd, home, prompt, stream_path, fresh=True, timeout=1800):
+            calls.append({"resume": args[args.index("--resume") + 1] if "--resume" in args else None, "prompt": prompt, "fresh": fresh})
+            (cwd / "src" / "App.tsx").write_text("const x = 1\nexport default x\n")  # the builder fixes the lint error
+            stream_path.write_text(json.dumps({"type": "result", "session_id": "sess-3", "total_cost_usd": 0.01, "num_turns": 2}) + "\n")
+            return 0
+        agent_env.run_agent = fixing_agent
+        c = copy.deepcopy(conditions.load("C1"))
+        c["stages"] = [{"stage": "check", "check": "checks_gate", "budget_usd": 3.0}]
+        c["check_modes"] = {"checks_gate": "gate"}
+        out = tmp / "out-lint"; out.mkdir()
+        st = {"spec": "invoicing", "system": "carbon", "model": "haiku", "out": out, "repo": lint_ws, "home": tmp / "home-lint",
+              "condition": c, "session": "sess-1", "cost_turns": []}
+        pipeline.run(st, c)
+        g = st["checks"]["checks_gate"]
+        check("checks_gate: lint failure found, typecheck ok", (g["before"]["pass"], g["before"]["exits"]), (False, {"typecheck": 0, "lint": 1}))
+        check("checks_gate: one resume with the fixed text and the tool's own output, literal", calls, [{"resume": "sess-1", "fresh": False, "prompt":
+              "`npm run lint` fails on the app as it stands. Both `npm run typecheck` and `npm run lint` have to pass.\n\n"
+              "`npm run lint` (exit 1):\n```\nsrc/App.tsx:1:1: error no-var: Unexpected var, use let or const instead.\n```\n\n"
+              "Fix the cause, then run `npm run typecheck` and `npm run lint` again."}])
+        check("checks_gate: the fix passes after the resume", (g["resumed"], g["after"]["pass"], g["summary"]), (True, True, "fail -> pass after resume"))
+        clean = checks_gate.run(lint_ws, "invoicing")
+        check("checks_gate: a clean workspace passes, no findings", (clean["pass"], clean["findings"], clean["output"]), (True, [], "typecheck ok, lint ok"))
     finally:
         agent_env.run_agent = real_agent
 
@@ -161,19 +193,27 @@ try:
           ["C2: base stage build is {'stage': 'build', 'budget_usd': 5.0} but C0's is {'stage': 'build', 'budget_usd': 3.0}"])
     check("api_gate dropped from one arm -> fails",
           planted("C1", lambda c: (c["stages"].pop(2), c["check_modes"].pop("api_gate"))),
-          ["C1: base stages ['assemble', 'build', 'render_gate', 'ai_tells', 'design_context_ui', 'measure', 'score'] differ from C0's "
-           "['assemble', 'build', 'api_gate', 'render_gate', 'ai_tells', 'design_context_ui', 'measure', 'score']",
+          ["C1: base stages ['assemble', 'build', 'render_gate', 'checks_gate', 'ai_tells', 'design_context_ui', 'measure', 'score'] differ from C0's "
+           "['assemble', 'build', 'api_gate', 'render_gate', 'checks_gate', 'ai_tells', 'design_context_ui', 'measure', 'score']",
            "C1: no api_gate check (every arm gets it)"])
     check("render_gate dropped from one arm -> fails",
           planted("C2", lambda c: (c["stages"].pop(3), c["check_modes"].pop("render_gate"))),
-          ["C2: base stages ['assemble', 'build', 'api_gate', 'ai_tells', 'design_context_ui', 'measure', 'score'] differ from C0's "
-           "['assemble', 'build', 'api_gate', 'render_gate', 'ai_tells', 'design_context_ui', 'measure', 'score']",
+          ["C2: base stages ['assemble', 'build', 'api_gate', 'checks_gate', 'ai_tells', 'design_context_ui', 'measure', 'score'] differ from C0's "
+           "['assemble', 'build', 'api_gate', 'render_gate', 'checks_gate', 'ai_tells', 'design_context_ui', 'measure', 'score']",
            "C2: no render_gate check (every arm gets it)"])
+    check("checks_gate dropped from one arm -> fails",
+          planted("C2", lambda c: (c["stages"].pop(4), c["check_modes"].pop("checks_gate"))),
+          ["C2: base stages ['assemble', 'build', 'api_gate', 'render_gate', 'ai_tells', 'design_context_ui', 'measure', 'score'] differ from C0's "
+           "['assemble', 'build', 'api_gate', 'render_gate', 'checks_gate', 'ai_tells', 'design_context_ui', 'measure', 'score']",
+           "C2: no checks_gate check (every arm gets it)"])
+    check("registered arm with checks_gate only measured -> fails",
+          planted("C1", lambda c: c["check_modes"].update(checks_gate="measure")),
+          ["C1: registered conditions run checks_gate as 'gate', not 'measure'"])
     check("registered arm with render_gate only measured -> fails",
           planted("C1", lambda c: c["check_modes"].update(render_gate="measure")),
           ["C1: registered conditions run render_gate as 'gate', not 'measure'"])
     check("a mode written in a stage, not declared -> fails",
-          planted("C2", lambda c: c["stages"][4].update(mode="gate")),
+          planted("C2", lambda c: c["stages"][5].update(mode="gate")),
           ["C2: stage check has undeclared keys ['mode'] (a check's mode belongs in check_modes)",
            "C2: base stage ai_tells is {'stage': 'check', 'check': 'ai_tells', 'budget_usd': 3.0, 'mode': 'gate'} "
            "but C0's is {'stage': 'check', 'check': 'ai_tells', 'budget_usd': 3.0}"])
@@ -182,10 +222,10 @@ try:
           ["C1: registered conditions run ai_tells as 'measure', not 'gate'"])
     check("an undeclared extra stage -> fails",
           planted("C2", lambda c: c["stages"].insert(2, {"stage": "build", "budget_usd": 3.0})),
-          ["C2: base stages ['assemble', 'build', 'build', 'api_gate', 'render_gate', 'ai_tells', 'design_context_ui', 'measure', 'score'] "
-           "differ from C0's ['assemble', 'build', 'api_gate', 'render_gate', 'ai_tells', 'design_context_ui', 'measure', 'score']"])
+          ["C2: base stages ['assemble', 'build', 'build', 'api_gate', 'render_gate', 'checks_gate', 'ai_tells', 'design_context_ui', 'measure', 'score'] "
+           "differ from C0's ['assemble', 'build', 'api_gate', 'render_gate', 'checks_gate', 'ai_tells', 'design_context_ui', 'measure', 'score']"])
     check("review loop params may differ (declared treatment)",
-          planted("C4", lambda c: c["stages"][7].update(max_passes=2)), [])
+          planted("C4", lambda c: c["stages"][8].update(max_passes=2)), [])
     check("context may differ (declared)", planted("C1", lambda c: c["context"].update(usage_guidance=False)), [])
 
     # --- wiring: in every condition, each stage's inputs come from the runner's initial state or an earlier stage, and

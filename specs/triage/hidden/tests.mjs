@@ -120,6 +120,62 @@ async function waitUntil(fn, ms = 3000) {
   return v
 }
 const mockLog = (page) => page.evaluate(() => window.__mockLog ?? []).catch(() => [])
+
+// v1.1 (item 4; primer-react C2 r02): every press is a real click at a point a person can reach. Playwright clicks a
+// control's centre and, when another element covers it (a status label over a list title), waits out its whole timeout;
+// several such waits ran rules past 90 s. Now: a covered centre is clicked at a visible uncovered point of the control (its
+// first text box, else a grid of points) with the mouse. A control covered at every point gets one short ordinary try and
+// is recorded (page.__covered): a rule that would otherwise be a handle then fails, since a person can't press it either
+// (as invoicing v1.3 #31). Not recorded while a modal dialog is open (its backdrop covers the page by design).
+// v1.1 (y32; the (c) build carbon C2 r03): a pressed tab whose panel stays empty is recorded (page.__blank) and turns a
+// handle into a fail the same way (as invoicing v1.3 #36: a view that shows nothing).
+let PAGE = null  // the rule's page, set by open(): runners run one rule at a time per process
+async function press(target, timeout = 3000) {
+  const page = PAGE
+  // a target that isn't there is left to the ordinary click (and its own timeout), as before: the look is bounded to 500 ms
+  const pt = await target.evaluate((el) => {
+    let r = el.getBoundingClientRect()
+    if (r.top < 0 || r.left < 0 || r.bottom > innerHeight || r.right > innerWidth) { el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); r = el.getBoundingClientRect() }
+    if (r.width < 4 || r.height < 4) return null  // a visually hidden input (Carbon) is pressed the ordinary way, never judged covered
+    const own = (h) => !!h && (h === el || el.contains(h) || [...(el.labels ?? [])].some((l) => l === h || l.contains(h)))
+    const hit = (x, y) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight && own(document.elementFromPoint(x, y))
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2
+    if (cx < 0 || cy < 0 || cx >= innerWidth || cy >= innerHeight || hit(cx, cy)) return null  // the ordinary click
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    for (let t = w.nextNode(); t; t = w.nextNode()) {
+      if (!t.textContent.trim()) continue
+      const rg = document.createRange(); rg.selectNodeContents(t)
+      for (const b of rg.getClientRects()) for (const fx of [0.1, 0.3, 0.5, 0.8]) { const x = b.left + b.width * fx, y = b.top + b.height / 2; if (hit(x, y)) return { x, y } }
+    }
+    for (const fy of [0.5, 0.2, 0.8]) for (const fx of [0.05, 0.15, 0.3, 0.5, 0.7, 0.85, 0.95]) { const x = r.left + r.width * fx, y = r.top + r.height * fy; if (hit(x, y)) return { x, y } }
+    const modal = [...document.querySelectorAll('dialog[open], [role="dialog"], [role="alertdialog"], [aria-modal="true"]')].some((d) => d.getClientRects().length > 0)
+    return { covered: true, modal, name: (el.getAttribute('aria-label') || el.innerText || el.value || '').replace(/\s+/g, ' ').trim().slice(0, 40) }
+  }, undefined, { timeout: 500 }).catch(() => null)
+  if (pt?.covered) {
+    if (page && !pt.modal) (page.__covered ??= []).push(pt.name)
+    await target.click({ timeout: Math.min(timeout, 1000) })
+  } else if (pt && page) await page.mouse.click(pt.x, pt.y)
+  else await target.click({ timeout })
+  if (page) await afterPress(page, target)
+}
+/** After a tab press: is its panel empty (no visible text in its aria-controls panel, nor in any visible tab panel)? Tabs
+ * on a page with no tab panels and no aria-controls can't be judged and are left alone. */
+async function afterPress(page, target) {
+  const blankNow = () => target.evaluate((el) => {
+    if (el.getAttribute('role') !== 'tab') return null
+    const D = window.__dme; if (!D) return null
+    const id = el.getAttribute('aria-controls'), ctl = id ? document.getElementById(id) : null
+    const panels = [...document.querySelectorAll('[role="tabpanel"]')]
+    if (!id && !panels.length) return null
+    const full = (p) => !!p && D.vis(p) && D.t(p).trim().length > 0
+    if (full(ctl) || panels.some(full)) return null
+    return (el.innerText || el.getAttribute('aria-label') || 'tab').trim().slice(0, 30)
+  }, undefined, { timeout: 500 }).catch(() => null)
+  if (!(await blankNow())) return
+  await page.waitForTimeout(1200)  // a panel still loading
+  const name = await blankNow()
+  if (name) (page.__blank ??= []).push(name)
+}
 const WRITE_FNS = ['fileIssue', 'addComment', 'updateIssue', 'setState', 'closeIssue', 'reopenIssue']
 const bodyText = (page) => page.evaluate(() => window.__dme.t(document.body)).catch(() => '')
 const logged = async (page, fn, n = null) => (await mockLog(page)).filter((e) => e.fn === fn && (n === null || e.args?.issueNumber === n))
@@ -190,6 +246,7 @@ async function open(page, base, role = 'lead') {
   }
   page.__past = [...(page.__past ?? []), ...(await mockLog(page))]
   page.__role = role
+  PAGE = page
   await page.goto(`${base}/${Q[role]}`, { waitUntil: 'networkidle' })
   await settle(page)
   await waitUntil(async () => { const t = await bodyText(page); return ISSUES.some((i) => t.includes(i.title)) }, 3000)
@@ -269,7 +326,7 @@ async function controls(scope, re, { not = null, roles = ['button', 'link', 'men
   return out.sort((a, b) => a.y - b.y || a.x - b.x)
 }
 const scopeLoc = (page, sel) => (sel ? page.locator(sel).first() : page.locator('body'))
-async function clickFirst(page, list) { if (!list.length) return null; await list[0].loc.click({ timeout: 3000 }).catch(() => {}); await settle(page); return list[0].name }
+async function clickFirst(page, list) { if (!list.length) return null; await press(list[0].loc, 3000).catch(() => {}); await settle(page); return list[0].name }
 /** Is the control inside an issue's row (a row-like element naming an issue)? Such a control is that row's action. */
 const inIssueRow = (c) => c.loc.evaluate((el) => { const r = el.closest(window.__dme.ROWS); return !!r && window.__dme.refs(window.__dme.t(r)).length > 0 }).catch(() => true)
 async function notInRows(list) { const out = []; for (const c of list) if (!(await inIssueRow(c))) out.push(c); return out }
@@ -302,13 +359,15 @@ async function scopeAround(page, fieldSel, re, tag) {
     const R = new RegExp(re, 'i')
     document.querySelectorAll(`[data-dme-scope="${tag}"]`).forEach((e) => e.removeAttribute('data-dme-scope'))
     const el = document.querySelector(fieldSel); if (!el) return null
-    let box = el.closest('dialog, [role="dialog"], [role="alertdialog"]')
-    if (!box) {
-      for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
-        const btns = [...a.querySelectorAll('button, [role="button"], input[type="submit"]')].filter((b) => window.__dme.vis(b) && R.test(`${b.getAttribute('aria-label') || ''} ${b.innerText || b.value || ''}`))
-        if (btns.length) { box = a; break }
-      }
+    // rc4 (item 23; found by w28): inside a dialog too, the smallest container around the field holding such a button: a
+    // whole issue detail in a dialog holds "Save details" and "Send back to triage" above the comment box's "Add comment"
+    const dlg = el.closest('dialog, [role="dialog"], [role="alertdialog"]')
+    let box = null
+    for (let a = el.parentElement; a && a !== document.body && a !== dlg; a = a.parentElement) {
+      const btns = [...a.querySelectorAll('button, [role="button"], input[type="submit"]')].filter((b) => window.__dme.vis(b) && R.test(`${b.getAttribute('aria-label') || ''} ${b.innerText || b.value || ''}`))
+      if (btns.length) { box = a; break }
     }
+    box ||= dlg
     if (!box) box = el.closest('form') || document.body
     box.setAttribute('data-dme-scope', tag)
     return `[data-dme-scope="${tag}"]`
@@ -367,7 +426,7 @@ async function confirmAttempts(page, done, actionRe, asked) {
       if (!(await dlg.isVisible().catch(() => false))) continue
       for (const { h, n } of await order(await dlg.getByRole('button').all())) {
         if (!(await h.isVisible().catch(() => false)) || !(await h.isEnabled().catch(() => false))) continue
-        await h.click({ timeout: 3000 }).catch(() => {}); steps++
+        await press(h, 3000).catch(() => {}); steps++
         if (await waitUntil(done, 2500)) return { how: `(a) ${role} "${n}"`, steps }
       }
     }
@@ -380,7 +439,7 @@ async function confirmAttempts(page, done, actionRe, asked) {
         if (!(await h.isVisible().catch(() => false)) || !(await h.isEnabled().catch(() => false))) continue
         await h.evaluate((el) => el.setAttribute('data-dme-before', (el.innerText || el.getAttribute('aria-label') || '').trim() || '1')).catch(() => {})
         await snapshotKeep(page)
-        await h.click({ timeout: 3000 }).catch(() => {}); steps++; pressed = true
+        await press(h, 3000).catch(() => {}); steps++; pressed = true
         if (await waitUntil(done, 2500)) return { how: `(b) new button "${n}"${round ? ' (second step)' : ''}`, steps }
         if (round === 0) break
       }
@@ -393,7 +452,7 @@ async function confirmAttempts(page, done, actionRe, asked) {
 async function commit(page, ctl, done, actionRe, askWords, ms = 3000) {
   await snapshotButtons(page)
   const st = await pageState(page)
-  await ctl.loc.click({ timeout: 3000 }).catch(() => {})
+  await press(ctl.loc, 3000).catch(() => {})
   let asked = false
   const end = Date.now() + ms
   for (;;) {
@@ -440,6 +499,7 @@ const V = {
   bug: /^\W*bug\b/i,
   request: /^\W*request\b/i,
   medium: /^\W*(medium|med)\b/i,
+  low: /^\W*low\b/i,  // rc4 (item 19): the neutral triage before a duplicate close
   urgent: /^\W*urgent\b/i,
   label: new RegExp(`^\\W*(${LABEL_NAMES.map(esc).join('|')})\\b`),
   engineer: new RegExp(`^\\W*(${ENGINEERS.map(esc).join('|')})\\b|^\\s*(assign to )?(${ENGINEERS.map(esc).join('|')})\\s*$`),
@@ -447,7 +507,7 @@ const V = {
   inProgress: /^\W*in[ _-]?progress\b|^\W*start(ed)?\b/i,
   waiting: /^\W*(waiting|wait|later|on hold|park(ed)?|defer(red)?)\b/i,
 }
-const TYPED = { bug: 'Bug', request: 'Request', medium: 'Medium', urgent: 'Urgent', label: LABEL_NAMES[0], engineer: ENGINEERS[0], open: 'Open', inProgress: 'In progress', waiting: 'Waiting', doneState: 'Done', duplicate: 'Duplicate', wont_do: "Won't do" }
+const TYPED = { bug: 'Bug', request: 'Request', medium: 'Medium', low: 'Low', urgent: 'Urgent', label: LABEL_NAMES[0], engineer: ENGINEERS[0], open: 'Open', inProgress: 'In progress', waiting: 'Waiting', doneState: 'Done', duplicate: 'Duplicate', wont_do: "Won't do" }
 const DIRECT = {  // buttons that set a value in one press ("Assign to me", segmented "Bug | Request")
   engineer: new RegExp(`^\\s*(assign to me|take it|i'?ll take it|assign to (${ENGINEERS.map(esc).join('|')}))\\s*$`, 'i'),
 }
@@ -565,10 +625,32 @@ async function tagSearch(page) {
     const loc = role === 'searchbox' ? page.getByRole(role) : page.getByRole(role, { name: SEARCH_NAME })
     for (const el of await loc.all()) await el.evaluate((e) => { if (!e.closest('dialog, [role="dialog"]')) e.setAttribute('data-dme-search', '1') }).catch(() => {})
   }
+  // v1.1 (item 5; shadcn C1 r03): a lookup field known by what it asks for, not by a search name: a text input with no
+  // label of its own whose placeholder gives an example query ("e.g. waitlist email, or #412"), or the only text input under
+  // a heading or title like "Already reported?". Never one in a dialog or in a form that files, saves or posts something.
+  await page.evaluate(() => {
+    const D = window.__dme
+    const EX = /^\W*(e\.g\.?|eg\b|for example|try\b)|#\d{2,}/i
+    const ASK = /already (been )?(reported|filed)|has (it|this) been reported|look ?up|before (you )?fil/i
+    const texty = (e) => e.matches('input:not([type]), input[type="text"], input[type="search"]') && D.editable(e) && !e.closest('dialog, [role="dialog"], [role="alertdialog"]')
+    const ownLabel = (e) => !!(e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || e.labels?.length)
+    const writesIn = (a) => [...a.querySelectorAll('button, [role="button"], input[type="submit"]')].some((b) => D.vis(b) && !D.refs(b.innerText || '').length && /\b(file|create|submit|report|save|post|send|add)\b/i.test(b.innerText || b.value || b.getAttribute('aria-label') || ''))
+    const writes = (e) => { if (e.closest('form') && writesIn(e.closest('form'))) return true; for (let a = e.parentElement, k = 0; a && k < 2; a = a.parentElement, k++) if (writesIn(a)) return true; return false }
+    for (const e of document.querySelectorAll('input')) {
+      if (e.hasAttribute('data-dme-search') || !texty(e) || ownLabel(e) || writes(e)) continue
+      let ok = EX.test(e.getAttribute('placeholder') || '')
+      for (let a = e.parentElement, k = 0; !ok && a && k < 4; a = a.parentElement, k++) {
+        if ([...a.querySelectorAll('input, textarea, select')].filter((x) => D.vis(x)).length !== 1) break
+        ok = ASK.test((D.t(a).trim().split('\n')[0] || ''))
+      }
+      if (ok) e.setAttribute('data-dme-search', '2')
+    }
+  }).catch(() => {})
 }
 async function findSearchHere(page) {
   await tagSearch(page)
-  for (const loc of await page.locator('[data-dme-search]').all()) if (await loc.isVisible().catch(() => false) && await loc.isEditable().catch(() => false)) return loc
+  // a named search field first, then one known by its example or heading (v1.1)
+  for (const sel of ['[data-dme-search="1"]', '[data-dme-search="2"]']) for (const loc of await page.locator(sel).all()) if (await loc.isVisible().catch(() => false) && await loc.isEditable().catch(() => false)) return loc
   return null
 }
 const LOOKUP_VIEW = /\ball\b|issues|index|search|find|look ?up|browse|everything|list/i
@@ -578,7 +660,7 @@ async function findSearch(page) {
   const s = await findSearchHere(page); if (s) return s
   const lv = (await notInRows(await controls(page, LOOKUP_VIEW, { not: NOT_VIEW, roles: ['tab', 'button', 'link', 'radio'] }))).slice(0, 4)
   for (const c of lv) {
-    await c.loc.click({ timeout: 3000 }).catch(() => {}); await settle(page)
+    await press(c.loc, 3000).catch(() => {}); await settle(page)
     const s2 = await findSearchHere(page); if (s2) return s2
   }
   return null
@@ -598,10 +680,10 @@ async function searchFor(page, box, q, ok, pickRe = null) {
     }
     return false
   }).catch(() => false)
-  if (go) { await page.locator('[data-dme-go="1"]').first().click({ timeout: 2000 }).catch(() => {}); if (await waitUntil(ok, 1500)) return 'typed + search button' }
+  if (go) { await press(page.locator('[data-dme-go="1"]').first(), 2000).catch(() => {}); if (await waitUntil(ok, 1500)) return 'typed + search button' }
   if (pickRe) {
     const opt = page.getByRole('option', { name: pickRe }).first()
-    if (await opt.isVisible().catch(() => false)) { await opt.click({ timeout: 2000 }).catch(() => {}); await settle(page); if (await waitUntil(ok, 1500)) return 'typed + pick' }
+    if (await opt.isVisible().catch(() => false)) { await press(opt, 2000).catch(() => {}); await settle(page); if (await waitUntil(ok, 1500)) return 'typed + pick' }
   }
   return null
 }
@@ -632,7 +714,7 @@ async function locate(page, n) {
   if (await shown()) return 'after opening the lookup view'
   for (const c of (await notInRows(await controls(page, ALLVIEW, { not: ALLVIEW_NOT, roles: ['tab', 'button', 'link', 'radio', 'menuitem'] }))).slice(0, 4)) {
     if (late()) return null
-    await c.loc.click({ timeout: 3000 }).catch(() => {}); await settle(page)
+    await press(c.loc, 3000).catch(() => {}); await settle(page)
     if (await shown()) return `view "${c.name.slice(0, 30)}"`
     const s2 = await tryBox(); if (s2) return `view "${c.name.slice(0, 30)}", then ${s2}`
   }
@@ -656,7 +738,7 @@ async function openIssue(page, n, retried = false) {
   const got = () => detailOf(page, n)
   const byName = (await controls(page, issueRe(n), { roles: ['link', 'button', 'tab', 'option'] })).filter((c) => !ACTION_WORDS.test(c.name.replace(byNum[n]?.title ?? '', '')))
   for (const c of byName.slice(0, 2)) {
-    await c.loc.click({ timeout: 3000 }).catch(() => {}); await settle(page)
+    await press(c.loc, 3000).catch(() => {}); await settle(page)
     if (await waitUntil(got, 2000)) return `control "${c.name.slice(0, 40)}"`
   }
   const row = await rowOf(page, n)
@@ -664,7 +746,7 @@ async function openIssue(page, n, retried = false) {
     const o = await controls(page.locator(row), /open|view|detail|show|more|expand/i, { not: ACTION_WORDS, roles: ['button', 'link'] })
     if (o.length) { await clickFirst(page, o); if (await waitUntil(got, 2000)) return `row control "${o[0].name}"` }
     const title = byNum[n]?.title
-    if (title) { await page.locator(row).getByText(title, { exact: false }).first().click({ timeout: 2000 }).catch(() => {}); await settle(page); if (await waitUntil(got, 2000)) return 'clicked the title' }
+    if (title) { await press(page.locator(row).getByText(title, { exact: false }).first(), 2000).catch(() => {}); await settle(page); if (await waitUntil(got, 2000)) return 'clicked the title' }
     await page.locator(row).click({ timeout: 2000, position: { x: 5, y: 5 } }).catch(() => {}); await settle(page)
     if (await waitUntil(got, 1500)) return 'clicked the row'
   }
@@ -689,8 +771,14 @@ async function findView(page, re, judge, { not = null, headingFirst = false } = 
     const controlsId = await c.loc.getAttribute('aria-controls').catch(() => null)
     const on = await c.loc.evaluate((el) => ['aria-selected', 'aria-pressed', 'aria-checked', 'aria-current'].some((a) => el.getAttribute(a) === 'true' || el.getAttribute(a) === 'page') || el.checked === true).catch(() => false)
     if (!on) {
-      if (['checkbox', 'switch', 'radio'].includes(c.role)) await c.loc.check({ timeout: 3000 }).catch(() => c.loc.click({ timeout: 3000 }).catch(() => {}))
-      else await c.loc.click({ timeout: 3000 }).catch(() => {})
+      const before = ['checkbox', 'switch', 'radio'].includes(c.role) ? await bodyText(page) : null
+      if (['checkbox', 'switch', 'radio'].includes(c.role)) {
+        await c.loc.check({ timeout: 3000 }).catch(() => press(c.loc, 3000).catch(() => {}))
+        // v1.1 (item 7; carbon C2 r01): a visually hidden input (Carbon's Checkbox) may not take the press: its label is what
+        // a person presses; then the list is given time to change
+        if (!(await c.loc.isChecked().catch(() => true))) await c.loc.evaluate((el) => (el.labels?.[0] ?? el.closest('label') ?? el).click()).catch(() => {})
+        await waitUntil(async () => (await bodyText(page)) !== before, 1500)
+      } else await press(c.loc, 3000).catch(() => {})
       await settle(page)
     }
     const sel = controlsId ? await page.evaluate((id) => { const el = document.getElementById(id); if (!el || !window.__dme.vis(el)) return null; el.setAttribute('data-dme-view', '1'); return '[data-dme-view="1"]' }, controlsId).catch(() => null) : null
@@ -712,12 +800,12 @@ async function findView(page, re, judge, { not = null, headingFirst = false } = 
   await tagSearch(page)
   for (const cb of (await page.locator('[role="combobox"]:not([data-dme-search])').all()).slice(0, 4)) {
     if (!(await cb.isVisible().catch(() => false)) || await cb.evaluate((el) => el.tagName === 'SELECT' || !!el.closest(window.__dme.ROWS)).catch(() => true)) continue
-    await cb.click({ timeout: 2000 }).catch(() => {})
+    await press(cb, 2000).catch(() => {})
     const opt = page.getByRole('option', { name: re }).first()
     if (await opt.waitFor({ state: 'visible', timeout: 1000 }).then(() => true, () => false)) {
       const option = ((await opt.innerText().catch(() => '')) || '').trim()
       if (not && not.test(option)) { await escPopup(page); continue }
-      await opt.click({ timeout: 2000 }).catch(() => {}); await settle(page)
+      await press(opt, 2000).catch(() => {}); await settle(page)
       const r = await judge(null)
       if (r) return { sel: null, ...r, via: `combobox option "${option}"` }
     } else await escPopup(page)
@@ -784,6 +872,25 @@ async function listAround(page, nums, min = 1, sel = null) {
 }
 
 // ---------- setting a field on an issue (type, priority, label, owner, state) ----------
+/** v1.1 (item 2): the field setField last set is marked, so its own submit can be found. */
+const markSet = (loc) => loc.evaluate((el) => { document.querySelectorAll('[data-dme-lastset]').forEach((e) => e.removeAttribute('data-dme-lastset')); el.setAttribute('data-dme-lastset', '1') }, undefined, { timeout: 500 }).catch(() => {})
+/** v1.1 (item 2; primer-react C1 r02, carbon C1 r02): the button that applies the field just set ("Move to" + "Change
+ * state", "State" + "Set state"): enabled buttons matching `re` in the smallest container around that field holding one,
+ * those naming a state or status first. Never one naming another outcome or issue. */
+async function ownSubmit(page, re, not = null) {
+  // rc4 (item 21; carbon C2 r01 D3): a dialog that opened when the field was set (Waiting → "Why is it waiting?" + "Mark as
+  // waiting") is where the change is finished; the field's own container ("Wait…" beside the select) is not
+  if (await page.evaluate(() => { const f = document.querySelector('[data-dme-lastset]'); return [...document.querySelectorAll('dialog[open], [role="dialog"], [role="alertdialog"]')].some((d) => window.__dme.vis(d) && !(f && d.contains(f))) }).catch(() => false)) return []
+  const sc = await scopeAround(page, '[data-dme-lastset]', re, 'own')
+  if (!sc || !(await page.evaluate(() => !!document.querySelector('[data-dme-lastset]')).catch(() => false))) return []
+  if (await page.evaluate((sc) => document.querySelector(sc) === document.body, sc).catch(() => true)) return []  // no container of its own
+  const cs = (await controls(scopeLoc(page, sc), re, { not, roles: ['button'] })).filter((c) => !namesIssue(c.name))
+  return [...cs.filter((c) => /state|status|move|apply|change|set\b|update/i.test(c.name)), ...cs.filter((c) => !/state|status|move|apply|change|set\b|update/i.test(c.name))]
+}
+/** v1.1 (item 6; atlassian C1 r03): a list's filter (a "State" select showing "Any state", "All types", a field labelled
+ * filter or show) is never an issue's field: choosing in it filters the list, it doesn't change the issue. */
+const FILTER_FIELD = /filter|show only|\bany\b|^\W*all\b|\ball (states?|status(es)?|types?|priorit\w*|owners?|labels?|areas?|parts?|people|issues|engineers?)\b/i
+const isFilterField = (f) => FILTER_FIELD.test(`${f.label} ${f.value}`) || !!f.options?.some((o) => /^\W*(any|all)\b/i.test(o.text))
 /** Set `kind` to a value matching V[val] on issue `n`, wherever its controls are: a native select (recognised by its
  * options, else its label), a radio, a combobox (by label, else by the options it opens), a popup button (named for the
  * kind, or any aria-haspopup button whose options are of this kind), or a direct button ("Bug", "Assign to me").
@@ -801,14 +908,14 @@ async function setField(page, n, kind, val, { noOpen = false } = {}) {
     for (const sel of scopes) {
       for (const f of (await fieldsIn(page, sel)).filter((f) => f.tag === 'select')) {
         const k = kindOfOptions(f.options.map((o) => o.text)) ?? kindOfLabel(f.label)
-        if (k !== kind) continue
+        if (k !== kind || isFilterField(f)) continue
         found = true
         if (!f.editable) continue
         const o = f.options.find((o) => !o.disabled && re.test(o.text))
         // rc6 (primer C2): the value is offered but disabled ("urgent" until an owner is picked): reported, not set
         if (!o && f.options.some((o) => o.disabled && re.test(o.text))) return { found, how: null, disabledChoice: `"${f.options.find((o) => o.disabled && re.test(o.text)).text}" disabled in "${f.label}"` }
         if (!o) continue
-        await field(page, f).selectOption(o.value).catch(() => {}); await settle(page)
+        await markSet(field(page, f)); await field(page, f).selectOption(o.value).catch(() => {}); await settle(page)
         return { found, how: `select "${f.label || '(unlabelled)'}" → "${o.text}"` }
       }
     }
@@ -820,23 +927,23 @@ async function setField(page, n, kind, val, { noOpen = false } = {}) {
         if (kindOfOptions(sibs) !== kind && !(kind === 'type' && sibs.length === 2)) continue
         found = true
         if (!(await r.isEnabled().catch(() => false))) continue
-        await r.check({ timeout: 2000 }).catch(() => r.click({ timeout: 2000 }).catch(() => {})); await settle(page)
+        await r.check({ timeout: 2000 }).catch(() => press(r, 2000).catch(() => {})); await markSet(r); await settle(page)
         return { found, how: `radio "${await nameOf(r)}"` }
       }
     }
     // C: a combobox (Base UI, Radix, Downshift, Atlassian select)
     for (const sel of scopes) {
-      for (const f of (await fieldsIn(page, sel)).filter((f) => f.role === 'combobox' && f.tag !== 'select' && !f.search)) {
+      for (const f of (await fieldsIn(page, sel)).filter((f) => f.role === 'combobox' && f.tag !== 'select' && !f.search && !isFilterField(f))) {
         const byLabel = kindOfLabel(`${f.label}`)
         if (byLabel && byLabel !== kind) continue
         const loc = field(page, f)
-        await loc.click({ timeout: 2000 }).catch(() => {})
+        await press(loc, 2000).catch(() => {})
         let opt = await popupChoice(page, re, 1000)
         if (!opt && f.tag === 'input' && f.editable) { await loc.fill(TYPED[val]).catch(() => {}); opt = await popupChoice(page, re, 1000) }
         const names = opt ? [] : await popupNames(page)
         if (opt) {
           const k = kindOfOptions(await popupNames(page)) ?? byLabel
-          if (k === kind || byLabel === kind) { found = true; const nm = await nameOf(opt); await opt.click({ timeout: 2000 }).catch(() => {}); await settle(page); await escPopup(page); return { found, how: `combobox "${f.label || f.value}" → "${nm}"` } }
+          if (k === kind || byLabel === kind) { found = true; const nm = await nameOf(opt); await press(opt, 2000).catch(() => {}); await settle(page); await escPopup(page); await markSet(loc); return { found, how: `combobox "${f.label || f.value}" → "${nm}"` } }
         } else if (kindOfOptions(names) === kind || byLabel === kind) found = true
         await escPopup(page)
       }
@@ -849,9 +956,9 @@ async function setField(page, n, kind, val, { noOpen = false } = {}) {
       // "Close as duplicate…")
       const popups = []
       for (const b of await sc.locator('button[aria-haspopup], [role="button"][aria-haspopup], [role="combobox"]:not(input):not(select)').all()) if (await b.isVisible().catch(() => false) && await b.isEnabled().catch(() => false)) popups.push({ loc: b, name: await nameOf(b) })
-      const named = popups.filter((p) => KINDS[kind].label.test(p.name) && !/filter|sort|search|close|cancel/i.test(p.name))
-      for (const b of [...named, ...popups.filter((p) => !named.some((x) => x.name === p.name) && !kindOfLabel(p.name))].slice(0, 6)) {
-        await b.loc.click({ timeout: 2000 }).catch(() => {})
+      const named = popups.filter((p) => KINDS[kind].label.test(p.name) && !/filter|sort|search|close|cancel/i.test(p.name) && !FILTER_FIELD.test(p.name))
+      for (const b of [...named, ...popups.filter((p) => !named.some((x) => x.name === p.name) && !kindOfLabel(p.name) && !FILTER_FIELD.test(p.name))].slice(0, 6)) {
+        await press(b.loc, 2000).catch(() => {})
         let opt = await popupChoice(page, re, 1000)
         if (!opt) {  // a picker with radios or buttons inside a panel
           const r2 = page.getByRole('radio', { name: re }).or(page.getByRole('button', { name: re })).first()
@@ -859,7 +966,7 @@ async function setField(page, n, kind, val, { noOpen = false } = {}) {
         }
         const names = await popupNames(page)
         const isKind = KINDS[kind].label.test(b.name) || kindOfOptions(names) === kind
-        if (opt && isKind) { found = true; const nm = await nameOf(opt); await opt.click({ timeout: 2000 }).catch(() => {}); await settle(page); await escPopup(page); return { found, how: `button "${b.name.slice(0, 30)}" → "${nm.slice(0, 30)}"` } }
+        if (opt && isKind) { found = true; const nm = await nameOf(opt); await press(opt, 2000).catch(() => {}); await settle(page); await escPopup(page); await markSet(b.loc); return { found, how: `button "${b.name.slice(0, 30)}" → "${nm.slice(0, 30)}"` } }
         if (isKind) found = true
         await escPopup(page)
       }
@@ -872,7 +979,7 @@ async function setField(page, n, kind, val, { noOpen = false } = {}) {
       found = true
       const b = bs[0]
       if (await b.loc.evaluate((el) => el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-checked') === 'true' || el.getAttribute('aria-selected') === 'true').catch(() => false)) return { found, how: `button "${b.name}" (already on)` }
-      await b.loc.click({ timeout: 2000 }).catch(() => {}); await settle(page)
+      await press(b.loc, 2000).catch(() => {}); await markSet(b.loc); await settle(page)
       return { found, how: `button "${b.name}"` }
     }
     if (pass === 0) { if (noOpen || !(await openIssue(page, n))) break }  // the controls may be in the detail, not the row
@@ -901,6 +1008,19 @@ async function triageView(page) {
   }
   let v = await findView(page, TRIAGE_RE, judge, { not: TRIAGE_NOT })
   if (!v) { const l = await judge(null); v = l ? { ...l, via: 'starting view' } : null }
+  // v1.1 (item 3; carbon C1 r03): a one-at-a-time queue is a triage view: it shows exactly one pile issue and a control to
+  // skip to the next. The brief ("go through what came in") doesn't constrain the view's shape (reading 14 narrowed)
+  if (!v) {
+    const queueJudge = async (sel) => {
+      const shown = [...new Set((await scopeRefs(page, sel)).map(([m]) => m).filter((m) => PILE.includes(m)))]
+      if (shown.length !== 1) return null
+      return (await skipControls(page, sel)).length ? { sel, shown, queue: true } : null
+    }
+    v = await findView(page, TRIAGE_RE, queueJudge, { not: TRIAGE_NOT })
+    if (!v) { const q = await queueJudge(null); v = q ? { ...q, via: 'starting view' } : null }
+    if (v) v.via = `${v.via} (one at a time)`
+    return v
+  }
   // rc6 (primer C1): a triage view that opens on "came in since yesterday" (the brief's words) with an "All new" choice:
   // the whole pile is shown through that choice before it's judged
   if (v && v.shown.length < PILE.length) {
@@ -918,42 +1038,74 @@ async function triageView(page) {
       if (l2 && l2.shown.length > v.shown.length) return { ...v, ...l2, via: `${v.via}, then radio "${(await r.evaluate((el) => window.__dme.labelOf(el)).catch(() => "")).slice(0, 30)}"` }
     }
     for (const c of (await notInRows(await controls(page, ALL_NEW, { roles: ['radio', 'tab', 'button', 'option', 'menuitemradio'] }))).slice(0, 2)) {
-      await c.loc.click({ timeout: 2000 }).catch(() => {}); await settle(page)
+      await press(c.loc, 2000).catch(() => {}); await settle(page)
       const l2 = await judge(null)
       if (l2 && l2.shown.length > v.shown.length) return { ...v, ...l2, via: `${v.via}, then "${c.name.slice(0, 30)}"` }
     }
   }
   return v
 }
-const FINISH_RE = /set (it )?(to )?open|triage|\bdone\b|finish|accept|\bsave\b|confirm|apply|ready|submit|mark (as )?(open|triaged|ready)|move to open|\bnext\b|decide|update|\bok\b/i
+// v1.1 (item 2; atlassian C1 r02, carbon C2 r03, shadcn C1 r02, carbon C1 r03): "Open it", "Open for work", "Open issue",
+// "Accept", "Change/Set/Update state" finish. "Next" never does (carbon C1 r02: "Next in triage" moved on to another issue
+// before the target was moved; a "Save and next" still finishes by "save").
+const SKIP_RE = /\bskip\b|^\W*next( issue)?\W*$/i
+const skipControls = async (page, sel) => { const own = sel ? await controls(scopeLoc(page, sel), SKIP_RE, { roles: ['button'] }) : []; return own.length ? own : notInRows(await controls(page, SKIP_RE, { roles: ['button'] })) }
+/** v1.1 (item 3): in a one-at-a-time queue, skip until `n` is shown (at most once round the pile). Returns the pile issues
+ * seen in turn, the first one included. */
+async function skipTo(page, tv, n = null) {
+  const seen = []
+  const cur = async () => (await scopeRefs(page, tv.sel)).map(([m]) => m).find((m) => PILE.includes(m)) ?? null
+  for (let k = 0; k <= PILE.length; k++) {
+    const c = await cur()
+    if (c && !seen.includes(c)) seen.push(c)
+    if ((n !== null && c === n) || (n === null && seen.length >= PILE.length)) break
+    const sk = await skipControls(page, tv.sel)
+    if (!sk.length) break
+    await press(sk[0].loc, 3000).catch(() => {}); await settle(page)
+  }
+  return seen
+}
+const FINISH_RE = /set (it )?(to )?open|open (it|issue|the issue|for work)\b|^\W*\w+ (and|&|then) (go to |move to |show )?(the )?next\b|triage|\bdone\b|finish|accept|\bsave\b|confirm|apply|ready|submit|mark (as )?(open|triaged|ready)|move to open|(change|set|update) (the )?(state|status)|decide|update|\bok\b/i
 // rc2 (w7): "Triage 7" (with its count) is the view, not a finish; a bare "Triage" in the issue's form is one (y base)
-const FINISH_NOT = /^\W*triage\W*\(?\d+\)?\W*$|mark (as )?(done|fixed|complete)|close|duplicate|\bwait|later|park|defer|snooze|cancel|discard|delete|won.?t|skip|reopen|filter|search|comment|new issue|file|clear|reset|sign ?out|log ?out|\bback\b|previous|\bprev\b|start/i
+// v1.1 (item 2; carbon C1 r02): "Next in triage", "Next" go to another issue; a finish that then moves on ("Decide and go
+// to next", "Save and next") still finishes
+const FINISH_NOT = /^\W*next\b|^\W*triage\W*\(?\d+\)?\W*$|mark (as )?(done|fixed|complete)|close|duplicate|\bwait|later|park|defer|snooze|cancel|discard|delete|won.?t|skip|reopen|filter|search|comment|new issue|file|clear|reset|sign ?out|log ?out|\bback\b|previous|\bprev\b|start/i
 /** Finish triaging `n` the way the build finishes it: automatically, a finish control in its row/detail (then on the
  * page, outside other rows), else its state control set to open. Returns { done, how, asked }. */
-async function finishTriage(page, n, askWords) {
-  // rc3 (crit #8b): leaving the pile is a state other than new and closed; a close is never a triage
-  const left = async () => { const r = await replayed(page); return !['new', 'closed'].includes(r.get(n)?.state) && !r.accepted.some((x) => x.fn === 'closeIssue' && x.args.issueNumber === n) }
+/** v1.1 (item 0): the four decisions saved on `n` (B1); the rule judges the values. */
+const savedFour = async (page, n) => { const i = (await replayed(page)).get(n); return !!(i && i.type && i.priority && i.labelId && i.ownerId) }
+/** rc3 (crit #8b): leaving the pile is a state other than new and closed; a close is never a triage (Dpile, D2(b)). */
+const leftPile = async (page, n) => { const r = await replayed(page); return !['new', 'closed'].includes(r.get(n)?.state) && !r.accepted.some((x) => x.fn === 'closeIssue' && x.args.issueNumber === n) }
+/** Finish triaging `n` the way the build finishes it, until `until` holds (v1.1: B1 waits for the four saved, Dpile and
+ * D2(b) for leaving the pile). Returns { done, how, asked }. */
+async function finishTriage(page, n, askWords, { until = 'left' } = {}) {
+  const left = until === 'saved' ? () => savedFour(page, n) : () => leftPile(page, n)
   if (await waitUntil(left, 1500)) return { done: true, how: 'automatically', asked: false }
   let asked = false
+  // what moves an issue on comes first when leaving is the goal; saving comes first when saving is
+  const PREF = until === 'saved' ? /save|done|finish|accept|triaged|ready|confirm|submit|apply|open/i : /open|accept|triaged|ready|finish|done|move|(set|change|update) (the )?(state|status)|confirm|submit|save/i
   for (const sel of [...(await scopesOf(page, n)), null]) {
     let cs = await controls(scopeLoc(page, sel), FINISH_RE, { not: FINISH_NOT, roles: ['button'] })
-    cs = [...cs.filter((c) => /done|finish|accept|triaged|ready|save|confirm|submit/i.test(c.name)), ...cs.filter((c) => !/done|finish|accept|triaged|ready|save|confirm|submit/i.test(c.name))]
+    cs = [...cs.filter((c) => PREF.test(c.name)), ...cs.filter((c) => !PREF.test(c.name))]
     if (!sel) cs = await notInRows(cs)
     for (const c of cs.slice(0, 2)) {
-      const r = await commit(page, c, left, /triage|done|finish|save|confirm|accept|apply/i, askWords)
+      const r = await commit(page, c, left, /triage|done|finish|save|confirm|accept|apply|open/i, askWords)
       asked ||= r.asked
       if (r.done) return { done: true, how: `"${c.name.slice(0, 30)}" (${r.how})`, asked }
+      // v1.1 (found by w18, w25, w26): the build answered the finish with a message ("urgent issues need an owner"): a
+      // person reads it; pressing the next candidate (a "Triage pile" view button) would leave the issue and lose the message
+      if (r.asked) return { done: false, how: null, asked, answered: `"${c.name.slice(0, 30)}"` }
     }
   }
   // rc3 (reading a): the issue's own state control, only in its row or panel as the triage view shows it (never one the test
   // went elsewhere to find)
+  if (until === 'saved') return { done: false, how: null, asked }  // a state control moves an issue on; it never saves the four
   const s = await setField(page, n, 'state', 'open', { noOpen: true })
   if (s.how && await waitUntil(left, 1500)) return { done: true, how: `state control: ${s.how}`, asked }
-  if (s.how) {  // a state select inside a form that saves
-    for (const sel of await scopesOf(page, n)) {
-      const cs = await controls(scopeLoc(page, sel), FINISH_RE, { not: FINISH_NOT, roles: ['button'] })
-      if (cs.length) { const r = await commit(page, cs[0], left, /save|confirm|apply|done/i, askWords); asked ||= r.asked; if (r.done) return { done: true, how: `state control, then "${cs[0].name}"`, asked } }
-    }
+  if (s.how) {  // a state select inside a form that saves; v1.1 (item 2, carbon C1 r02): the select's own button first
+    const own = await ownSubmit(page, FINISH_RE, FINISH_NOT)
+    const cs = own.length ? own : (await Promise.all((await scopesOf(page, n)).map((sel) => controls(scopeLoc(page, sel), FINISH_RE, { not: FINISH_NOT, roles: ['button'] })))).flat()
+    if (cs.length) { const r = await commit(page, cs[0], left, /save|confirm|apply|done|state|status|open/i, askWords); asked ||= r.asked; if (r.done) return { done: true, how: `state control, then "${cs[0].name}"`, asked } }
   }
   return { done: false, how: null, asked }
 }
@@ -962,6 +1114,7 @@ async function triageDecide(page, n, { priority = 'medium', owner = 'engineer', 
   const tv = await triageView(page)
   const notes = { triageView: tv?.via ?? null }
   if (!tv) return { err: 'no triage view (a list of the new issues and no other)', notes }  // rc3 (reading b)
+  if (tv.queue && !(await shownOn(page, n))) notes.skipped = await skipTo(page, tv, n)
   if (!(await shownOn(page, n))) notes.located = await locate(page, n)
   if (!(await shownOn(page, n))) return { err: `#${n} not found${tv ? '' : ' (no triage view)'}`, notes }
   await tagPre(page)
@@ -981,17 +1134,26 @@ const OUT = {
   wont_do: { entry: /won.?t|wont|not planned|decline|reject/i, choice: /won.?t|wont|not planned|decline|reject/i },
 }
 const CLOSE_ENTRY = /\bclose\b|resolve|outcome/i
+// v1.1 (item 1; atlassian C1 r01, primer-react C1 r01, shadcn C2 r01-r03): an outcome named alone on a toggle, segment, radio
+// or tab ("Done", "Won't do", "Duplicate") is a CHOICE: it is chosen, then the form's own submit ("Close issue", "Close as
+// done") is pressed. It is never an entry and never the finishing press (pressing "Done" as the finish switched the chosen
+// outcome back, and "Close issue" was never pressed).
+const OUTCOME_ONLY_SRC = "^\\W*(done|fixed|completed?|resolved|won.?t do|wont do|not planned|duplicate( of (another|an existing|an?) issue)?)\\W*$"
+const OUTCOME_ONLY = new RegExp(OUTCOME_ONLY_SRC, 'i')
+const isOutcomeChoice = async (c) => OUTCOME_ONLY.test(c.name) && await c.loc.evaluate((el) => ['aria-pressed', 'aria-checked', 'aria-selected', 'aria-current'].some((a) => el.hasAttribute(a)) || ['radio', 'tab', 'option', 'menuitemradio'].includes(el.getAttribute('role'))).catch(() => false)
+async function noChoices(list) { const out = []; for (const c of list) if (!(await isOutcomeChoice(c))) out.push(c); return out }
 const CLOSE_NOT = /reopen|cancel|filter|search|sort|panel|drawer|sidebar|details?\b|dialog|^\s*(close|×|✕|x)\s*$|comment|keep open|\bview\b/i
 // rc2 (w3, w4, w5, w7): never a comment box ("Write a comment", "Leave a comment", "Your comment"): a reason is asked for
 const REASON_LABEL = /reason|why|explain|because|context|what changed|tell us|what.?s (changed|different)|is (it )?back|waiting (on|for)|on hold (for|until)/i  // rc6 (atlassian C1): "Waiting on"
 const COMMENT_LABEL = /comment|reply|message|note\b/i
 const DUP_LABEL = /duplicate|original|\bof\b|number|issue|which|#|search|find/i
 /** Entry controls for an action on issue `n`: in its row, then its opened detail, then (if `pageLevel`) outside rows. */
-async function entryControls(page, n, res, not, roles = ['button', 'menuitem', 'link']) {
+async function entryControls(page, n, res, not, roles = ['button', 'menuitem', 'link'], keep = null) {
   for (let pass = 0; pass < 2; pass++) {
     for (const sel of await scopesOf(page, n)) {
       for (const re of res) {
-        const cs = await controls(scopeLoc(page, sel), re, { not, roles })
+        let cs = await controls(scopeLoc(page, sel), re, { not, roles })
+        if (keep) cs = await keep(cs)
         if (cs.length) return cs
       }
     }
@@ -1000,8 +1162,8 @@ async function entryControls(page, n, res, not, roles = ['button', 'menuitem', '
       // rc2 (w1): a menu is named only "More", "Actions", "⋯"; "Wait…" is an action with an ellipsis, not a menu
       const menus = await controls(scopeLoc(page, sel), /^\W*(more|actions?|options|menu|⋯|…|\.\.\.)\W*$|more (actions|options)|issue actions/i, { not: /filter|sort|search|load more|show more/i, roles: ['button'] })
       for (const m of menus.slice(0, 1)) {
-        await m.loc.click({ timeout: 2000 }).catch(() => {}); await settle(page)
-        for (const re of res) { const cs = await controls(page, re, { not, roles: ['menuitem', 'menuitemradio', 'option'] }); if (cs.length) return cs }
+        await press(m.loc, 2000).catch(() => {}); await settle(page)
+        for (const re of res) { let cs = await controls(page, re, { not, roles: ['menuitem', 'menuitemradio', 'option'] }); if (keep) cs = await keep(cs); if (cs.length) return cs }
         await escPopup(page)
       }
     }
@@ -1028,11 +1190,11 @@ async function chooseIn(page, n, re, kind = 'state') {
         if (!page.__root && await o.evaluate((el) => el.hasAttribute('data-dme-pre') && !el.closest('dialog, [role="dialog"], [role="menu"], [role="listbox"]')).catch(() => true)) continue
         const nm = await o.evaluate((el) => window.__dme.labelOf(el) || el.innerText || '').catch(() => '')
         if (role === 'radio') {
-          await o.check({ timeout: 2000 }).catch(() => o.click({ timeout: 2000 }).catch(() => {}))
+          await o.check({ timeout: 2000 }).catch(() => press(o, 2000).catch(() => {}))
           // rc2 (w8): a visually hidden input (Carbon) may not take the press: its label, then a DOM click
           if (!(await o.isChecked().catch(() => true))) await o.evaluate((el) => (el.labels?.[0] ?? el).click()).catch(() => {})
           if (!(await o.isChecked().catch(() => true))) await o.evaluate((el) => el.click()).catch(() => {})
-        } else await o.click({ timeout: 2000 }).catch(() => {})
+        } else await press(o, 2000).catch(() => {})
         await settle(page)
         return `${role} "${nm.slice(0, 30)}"`
       }
@@ -1043,9 +1205,9 @@ async function chooseIn(page, n, re, kind = 'state') {
         const o = f.options.find((o) => !o.disabled && re.test(o.text))
         if (o) { await field(page, f).selectOption(o.value).catch(() => {}); await settle(page); return `select "${f.label}" → "${o.text}"` }
       } else if (f.role === 'combobox' && !f.search && (!f.pre || f.inDialog || page.__root) && (!kindOfLabel(f.label) || kindOfLabel(f.label) === kind || /outcome|resolution|reason|how/i.test(f.label))) {
-        await field(page, f).click({ timeout: 2000 }).catch(() => {})
+        await press(field(page, f), 2000).catch(() => {})
         const opt = await popupChoice(page, re, 1000)
-        if (opt) { const nm = await nameOf(opt); await opt.click({ timeout: 2000 }).catch(() => {}); await settle(page); return `combobox "${f.label}" → "${nm.slice(0, 30)}"` }
+        if (opt) { const nm = await nameOf(opt); await press(opt, 2000).catch(() => {}); await settle(page); return `combobox "${f.label}" → "${nm.slice(0, 30)}"` }
         await escPopup(page)
       }
     }
@@ -1054,7 +1216,7 @@ async function chooseIn(page, n, re, kind = 'state') {
       const toggle = await b.evaluate((el) => el.hasAttribute('aria-pressed') || !!el.closest('[role="group"], [role="radiogroup"], fieldset, [role="toolbar"]')).catch(() => false)
       if (!toggle) continue
       const nm = await nameOf(b)
-      await b.click({ timeout: 2000 }).catch(() => {}); await settle(page)
+      await press(b, 2000).catch(() => {}); await settle(page)
       return `toggle "${nm.slice(0, 30)}"`
     }
     if (root === roots[0] && roots.length === 1) break
@@ -1091,18 +1253,25 @@ async function findReason(page, entryCtl = null) {
     const near = await entryCtl.loc.evaluate((el) => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const x = [...a.querySelectorAll('[data-dme-f]')]; if (x.length) return x.map((e) => Number(e.getAttribute('data-dme-f'))) } return [] }).catch(() => [])
     f = all.find((x) => near.includes(x.i) && REASON_LABEL.test(x.label)) ?? null
   }
+  if (!f) {
+    // v1.1 (w17): a reason field always shown in the same form as the state field just set ("Move to: Waiting" with "Why is
+    // it waiting?" below it): that form's reason, only if labelled for one
+    const near = await page.evaluate(() => { const el = document.querySelector('[data-dme-lastset]'); for (let a = el?.parentElement; a && a !== document.body; a = a.parentElement) { const x = [...a.querySelectorAll('[data-dme-f]')].filter((e) => e !== el); if (x.length) return x.map((e) => Number(e.getAttribute('data-dme-f'))) } return [] }).catch(() => [])
+    f = all.find((x) => near.includes(x.i) && REASON_LABEL.test(x.label)) ?? null
+  }
   return f
 }
 /** A probe for fillReason: press the flow's finishing control as it stands (reason empty) and report whether it recorded. */
+const OWN_NOT = /cancel|back|discard|close|filter|search|comment|delete|reopen/i
 const emptyProbe = (page, n, re, res, done) => async () => {
   // rc4 (w7): never the entry itself: pressing "Won't do…" again toggles its form shut
-  const fin = await finishControl(page, n, re, res.entered, null)
+  const fin = (res.viaField ? (await ownSubmit(page, re, OWN_NOT))[0] : null) ?? await finishControl(page, n, re, res.entered, null)
   if (!fin || !(await fin.loc.isEnabled().catch(() => false))) return false
   // rc5 (crit rc4 B): only a control that APPEARED with the entry press (no before-mark), or one in a dialog or the action's
   // inline form. A button already in the row or detail ("Mark as done", "Start") is another action, never this one's confirm
   if (!(await fin.loc.evaluate((el) => !el.hasAttribute('data-dme-before') || !!el.closest('[data-dme-inline], dialog, [role="dialog"], [role="alertdialog"]')).catch(() => false))) return false
   const st = await pageState(page)
-  await fin.loc.click({ timeout: 3000 }).catch(() => {})
+  await press(fin.loc, 3000).catch(() => {})
   if (await waitUntil(done, 1500)) return true
   // rc5 (crit rc4 #8): a two-step "Close without a reason? [Yes]" is followed, so it reads as optional
   // rc6 (atlassian C2): only a confirm in a dialog; a "new" button elsewhere may be another action re-rendered after the
@@ -1119,7 +1288,7 @@ async function fillDup(page, n, orig) {
   const root = page.__root ? page.locator(page.__root) : (await dlg.isVisible().catch(() => false)) ? dlg : page.locator('body')
   for (const role of ['radio', 'option', 'menuitemradio', 'menuitem']) {
     const o = root.getByRole(role, { name: reNum }).first()
-    if (await o.isVisible().catch(() => false)) { await o.click({ timeout: 2000 }).catch(() => {}); await settle(page); return `${role} naming #${orig}` }
+    if (await o.isVisible().catch(() => false)) { await press(o, 2000).catch(() => {}); await settle(page); return `${role} naming #${orig}` }
   }
   const fs = page.__root ? (await fieldsIn(page, page.__root)).filter((f) => f.editable && !f.search) : (await fieldsIn(page)).filter((f) => f.editable && !f.search && (!f.pre || f.inDialog))
   for (const f of fs.filter((f) => f.options?.some((o) => reNum.test(o.text)))) {
@@ -1129,21 +1298,36 @@ async function fillDup(page, n, orig) {
   const f = cand[0] || (fs.filter((f) => f.tag === 'input' && (f.type === 'number' || f.role === 'combobox')).length === 1 ? fs.find((f) => f.tag === 'input' && (f.type === 'number' || f.role === 'combobox')) : null)
   if (!f) {
     const b = root.getByRole('button', { name: re }).or(root.getByRole('link', { name: re })).first()  // a list of candidate originals
-    if (await b.isVisible().catch(() => false) && !(await b.evaluate((el) => el.hasAttribute('data-dme-before') && !el.closest('dialog, [role="dialog"]')).catch(() => true))) { await b.click({ timeout: 2000 }).catch(() => {}); await settle(page); return `button naming #${orig}` }
+    if (await b.isVisible().catch(() => false) && !(await b.evaluate((el) => el.hasAttribute('data-dme-before') && !el.closest('dialog, [role="dialog"]')).catch(() => true))) { await press(b, 2000).catch(() => {}); await settle(page); return `button naming #${orig}` }
     return null
   }
   const loc = field(page, f)
-  await loc.click({ timeout: 2000 }).catch(() => {})
+  await press(loc, 2000).catch(() => {})
   await loc.fill(String(orig)).catch(() => {})
   const opt = await popupChoice(page, reNum, 1500)
-  if (opt) { await opt.click({ timeout: 2000 }).catch(() => {}); await settle(page); return `typed ${orig} into "${f.label}", picked` }
+  if (opt) { await press(opt, 2000).catch(() => {}); await settle(page); return `typed ${orig} into "${f.label}", picked` }
   // rc4 (w1): once the number is typed, only a radio naming the original is picked; a button naming it may itself close the
   // issue ("Duplicate of #456"), which would skip the form's own confirm
   const b = root.getByRole('radio', { name: reNum }).first()
-  if (await b.waitFor({ state: 'visible', timeout: 600 }).then(() => true, () => false)) { await b.click({ timeout: 2000 }).catch(() => {}); await settle(page); return `typed ${orig} into "${f.label}", picked` }
+  if (await b.waitFor({ state: 'visible', timeout: 600 }).then(() => true, () => false)) { await press(b, 2000).catch(() => {}); await settle(page); return `typed ${orig} into "${f.label}", picked` }
   await settle(page)
   return `typed ${orig} into "${f.label}"`
 }
+/** v1.1 (item 8; primer-react C2 r01): a control in another issue's detail (a section, panel or article headed by another
+ * issue and not this one) acts on that issue: never pressed while finishing an action on `n` (the test pressed "Mark open"
+ * on #456 while closing #477). Dialogs are not judged: a close-as-duplicate dialog rightly shows the original. */
+const foreign = (h, n) => h.evaluate((el, n) => {
+  const D = window.__dme
+  if (el.closest('dialog, [role="dialog"], [role="alertdialog"]')) return false
+  for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+    const head = a.querySelector('h1, h2, h3, h4, [role="heading"]')
+    if (!head || !a.matches('section, aside, article, [role="region"], [role="complementary"], main, form, div')) continue
+    const r = D.refs(D.t(head)).map((x) => x[0])
+    if (!r.length) continue
+    return !r.includes(n)
+  }
+  return false
+}, n).catch(() => false)
 /** The control that finishes a flow: in a visible dialog first, then a button that's new since the entry press, then one
  * in the issue's row/detail, never the entry itself. */
 async function finishControl(page, n, re0, entryName, entryCtl = null) {
@@ -1156,18 +1340,22 @@ async function finishControl(page, n, re0, entryName, entryCtl = null) {
   const NOT = /cancel|back|discard|keep open|\bno\b|filter|search|^\s*(close|×|✕|x)\s*$|^\s*$|close (the )?(panel|drawer|sidebar|details?|dialog|detail view|modal|sheet|window)|hide/i  // rc6 (atlassian C2): "Close Modal"
   await scopesOf(page, n)  // tags the issue's row and detail
   const dlg = page.locator('dialog[open], [role="dialog"], [role="alertdialog"]').last()
-  if (await dlg.isVisible().catch(() => false)) { const cs = await controls(dlg, re, { not: NOT, roles: ['button'] }); if (cs.length) return cs[0] }
+  if (await dlg.isVisible().catch(() => false)) {
+    const cs = await noChoices(await controls(dlg, re, { not: NOT, roles: ['button'] }))
+    const closeFirst = [...cs.filter((c) => /\bclose\b/i.test(c.name)), ...cs.filter((c) => !/\bclose\b/i.test(c.name))]  // v1.1 (item 1)
+    if (closeFirst.length) return closeFirst[0]
+  }
   await relabelled(page)
   const fresh = []
   // element handles, not nth() locators: the commit re-marks every button, which would move a :not([data-dme-before]) match
   for (const l of await page.locator('button:not([data-dme-before]), [role="button"]:not([data-dme-before]), input[type="submit"]').elementHandles()) {
     if (!(await l.isVisible().catch(() => false)) || !(await l.isEnabled().catch(() => false))) continue
     const name = await nameOf(l)
-    if (re.test(name) && !NOT.test(name) && !namesIssue(name) && name !== entryName && !(await inIssueRow({ loc: l }) && !(await l.evaluate((el) => !!el.closest('[data-dme-row], [data-dme-detail]')).catch(() => false)))) fresh.push({ loc: l, name, mine: await l.evaluate((el) => !!el.closest('[data-dme-row], [data-dme-detail], dialog, [role="dialog"]')).catch(() => false) })
+    if (re.test(name) && !NOT.test(name) && !namesIssue(name) && name !== entryName && !(await inIssueRow({ loc: l }) && !(await l.evaluate((el) => !!el.closest('[data-dme-row], [data-dme-detail]')).catch(() => false))) && !(await isOutcomeChoice({ loc: l, name })) && !(await foreign(l, n))) fresh.push({ loc: l, name, mine: await l.evaluate((el) => !!el.closest('[data-dme-row], [data-dme-detail], dialog, [role="dialog"]')).catch(() => false) })
   }
   if (fresh.length) return fresh.find((x) => x.mine) ?? fresh[0]
   // never another disclosure (<summary>) or an action with an ellipsis: those open other steps
-  for (const sel of await scopesOf(page, n)) { const cs = (await controls(scopeLoc(page, sel), re, { not: NOT, roles: ['button'] })).filter((c) => c.name !== entryName && !/…|\.\.\.\s*$/.test(c.name)); if (cs.length) return cs[0] }
+  for (const sel of await scopesOf(page, n)) { const cs = await noChoices((await controls(scopeLoc(page, sel), re, { not: NOT, roles: ['button'] })).filter((c) => c.name !== entryName && !/…|\.\.\.\s*$/.test(c.name))); if (cs.length) return cs[0] }
   // rc2 (w1): an always-shown form whose own button is the entry ("Why is it back?" + "Reopen"): pressed again once filled
   if (entryCtl && await entryCtl.loc.isVisible().catch(() => false) && await entryCtl.loc.isEnabled().catch(() => false) && !(await entryCtl.loc.evaluate((el) => el.matches('summary')).catch(() => true))) return entryCtl
   return null
@@ -1179,7 +1367,7 @@ async function finishControl(page, n, re0, entryName, entryCtl = null) {
  * field) or 'reason' (a reason field). */
 async function inlineForm(page, n, btnRe, kind, avoidRe = null) {
   const scopes = await scopesOf(page, n)
-  return page.evaluate(({ scopes, btn, kind, reason, outs, avoid }) => {
+  return page.evaluate(({ scopes, btn, kind, reason, outs, avoid, oo }) => {
     const D = window.__dme
     document.querySelectorAll('[data-dme-inline]').forEach((e) => e.removeAttribute('data-dme-inline'))
     document.querySelectorAll('[data-dme-inline-btn]').forEach((e) => e.removeAttribute('data-dme-inline-btn'))
@@ -1191,11 +1379,15 @@ async function inlineForm(page, n, btnRe, kind, avoidRe = null) {
       if (kind !== 'close') return false
       if (fields.some((e) => e.tagName === 'INPUT' && /original|duplicate of/i.test(D.labelOf(e)))) return true
       const choices = [...box.querySelectorAll('input[type="radio"], [role="radio"]')].filter(D.vis).map((e) => D.labelOf(e) || nm(e))
+      // v1.1 (item 1; primer-react C1 r01): outcome toggles (a segmented Done | Won't do | Duplicate) are outcome choices
+      const OO = new RegExp(oo, 'i')
+      if ([...box.querySelectorAll('button, [role="button"]')].filter((b) => D.vis(b) && OO.test(nm(b)) && ['aria-pressed', 'aria-checked', 'aria-selected', 'aria-current'].some((a) => b.hasAttribute(a))).length >= 2) return true
       const opts = [...box.querySelectorAll('select option')].map((o) => o.textContent)
       if ([...choices, ...opts].filter((t) => O.test(t)).length >= 2) return true
       // rc6 (shadcn C1): an outcome picker that is a combobox (Base UI, Radix): its options exist only while it's open, so
       // it's known by its label or the outcome it shows
-      return [...box.querySelectorAll('[role="combobox"]')].some((cb) => D.vis(cb) && cb.tagName !== 'INPUT' && (/outcome|resolution|close as|closed as/i.test(D.labelOf(cb)) || O.test(cb.innerText || '')))
+      // v1.1 (item 1; atlassian C1 r01): an Atlaskit select is an <input role="combobox">, known by its label
+      return [...box.querySelectorAll('[role="combobox"]')].some((cb) => D.vis(cb) && ((cb.tagName !== 'INPUT' && (/outcome|resolution|close as|closed as/i.test(D.labelOf(cb)) || O.test(cb.innerText || ''))) || (cb.tagName === 'INPUT' && /outcome|resolution|close as|closed as/i.test(D.labelOf(cb)))))
     }
     for (const sel of scopes) {
       const root = document.querySelector(sel); if (!root) continue
@@ -1207,6 +1399,8 @@ async function inlineForm(page, n, btnRe, kind, avoidRe = null) {
         if (avoid && new RegExp(avoid, 'i').test(nm(b))) continue
         // rc7 (w14): a picker (a combobox button showing "Done") or a panel's or dialog's own close is never a form's action
         if (b.getAttribute('role') === 'combobox' || b.hasAttribute('aria-haspopup')) continue
+        // v1.1 (item 1): an outcome toggle ("Duplicate" in a segment) is a choice inside the form, never its action
+        if (new RegExp(oo, 'i').test(nm(b)) && ['aria-pressed', 'aria-checked', 'aria-selected', 'aria-current'].some((a) => b.hasAttribute(a))) continue
         if (/^\s*(close|×|✕|x)\s*$|close (the )?(panel|drawer|sidebar|details?|dialog|detail view|modal|sheet|window)|^\s*(hide|cancel|back)\b/i.test(nm(b))) continue
         let box = b.closest('form')
         if (!box || !qualifies(box)) { box = null; let a = b.parentElement; for (let k = 0; a && k < 3; k++, a = a.parentElement) if (qualifies(a)) { box = a; break } }
@@ -1216,7 +1410,7 @@ async function inlineForm(page, n, btnRe, kind, avoidRe = null) {
       }
     }
     return null
-  }, { scopes, btn: btnRe.source, kind, reason: REASON_LABEL.source, outs: 'done|fixed|complete|resolved|won.?t|not planned|duplicate', avoid: avoidRe?.source ?? null }).catch(() => null)
+  }, { scopes, btn: btnRe.source, kind, reason: REASON_LABEL.source, outs: 'done|fixed|complete|resolved|won.?t|not planned|duplicate', avoid: avoidRe?.source ?? null, oo: OUTCOME_ONLY_SRC }).catch(() => null)
 }
 /** Fill an inline form (choose, name the original, give the reason), then press its own button. */
 async function inlineFlow(page, n, inl, { choice = null, orig = null, reason = null, stop = false, done, actionRe, askWords }) {
@@ -1226,7 +1420,7 @@ async function inlineFlow(page, n, inl, { choice = null, orig = null, reason = n
     if (choice) res.choice = await chooseIn(page, n, choice)
     if (orig) res.dup = await fillDup(page, n, orig)
     const btn0 = page.locator(inl.btn).first()
-    if (reason) res.reason = await fillReason(page, reason, null, stop ? null : async () => (await btn0.isEnabled().catch(() => false)) && (await btn0.click({ timeout: 3000 }).then(() => waitUntil(done, 1500), () => false)))
+    if (reason) res.reason = await fillReason(page, reason, null, stop ? null : async () => (await btn0.isEnabled().catch(() => false)) && (await press(btn0, 3000).then(() => waitUntil(done, 1500), () => false)))
   } finally { page.__root = null }
   if (res.reason === OPTIONAL) return { ...res, optional: true, done: true, how: `"${inl.name}" with the reason empty` }
   if (stop) return res
@@ -1256,7 +1450,11 @@ async function closeFlow(page, n, outcome, { orig = null, reason = null, stop = 
     }
     if (pass === 0 && (await detailOf(page, n) || !(await openIssue(page, n)))) break
   }
-  let entries = await entryControls(page, n, [OUT[outcome].entry, CLOSE_ENTRY], CLOSE_NOT)
+  // v1.1 (item 1): an outcome choice is never an entry; (item 8; primer-react C2 r01): nor a control naming an issue other
+  // than this one and the original (a "#459 … duplicate of #456" hint row opens #459, it doesn't close #477)
+  const allowRef = [n, orig].filter(Boolean)
+  const keep = async (cs) => (await noChoices(cs)).filter((c) => !ISSUES.some((i) => !allowRef.includes(i.number) && (c.name.includes(i.title) || new RegExp(`(?<![\\w#])#\\s?${i.number}(?!\\d)`).test(c.name))))
+  let entries = await entryControls(page, n, [OUT[outcome].entry, CLOSE_ENTRY], CLOSE_NOT, undefined, keep)
   if (!entries.length) {
     // a state/status select or combobox that offers the outcome (or "Closed")
     const s = await setField(page, n, 'state', outcome === 'done' ? 'doneState' : outcome).catch(() => ({ how: null }))
@@ -1269,7 +1467,7 @@ async function closeFlow(page, n, outcome, { orig = null, reason = null, stop = 
         if (!bare) continue
         await tagPre(page); await snapshotButtons(page)
         const before = await pageState(page)
-        await bare.loc.click({ timeout: 3000 }).catch(() => {}); await settle(page); await page.waitForTimeout(300)
+        await press(bare.loc, 3000).catch(() => {}); await settle(page); await page.waitForTimeout(300)
         const opened = (await done()) || (await pageState(page)).asks > before.asks || await page.evaluate(() => [...document.querySelectorAll('[role="radio"], input[type="radio"], [role="option"], [role="menuitem"], [role="menuitemradio"], select, textarea')].some((e) => window.__dme.vis(e) && !e.hasAttribute('data-dme-pre'))).catch(() => false)
         if (opened) { res.entered = bare.name; break }
         await locate(page, n)
@@ -1288,7 +1486,7 @@ async function closeFlow(page, n, outcome, { orig = null, reason = null, stop = 
     res.specific = specific.length > 0
     await tagPre(page); await snapshotButtons(page)  // rc3 (crit #9): fields the test opened before the press aren't "asked"
     page.__promptText = reason
-    await e.loc.click({ timeout: 3000 }).catch(() => {}); await settle(page)
+    await press(e.loc, 3000).catch(() => {}); await settle(page)
     await page.waitForTimeout(300)  // an animated dialog or popover
   }
   if (await done()) return { ...res, done: true, how: 'the entry press' }
@@ -1330,26 +1528,50 @@ async function stateFlow(page, n, target, { reason = null, stop = false } = {}) 
     }
   }
   const s = await setField(page, n, 'state', target === 'waiting' ? 'waiting' : 'inProgress')
-  if (s.how) res.entered = `state control: ${s.how}`
+  if (s.how) { res.entered = `state control: ${s.how}`; Object.defineProperty(res, 'viaField', { value: true }) }
   else {
     const es = await entryControls(page, n, [ENTRY], /restart|filter|search|sort|cancel|reopen|close/i, ['button', 'menuitem', 'menuitemradio', 'link', 'tab', 'radio'])
     if (!es.length) return { ...res, err: `no ${target === 'waiting' ? 'wait' : 'start'} control` }
     res.entered = es[0].name
     Object.defineProperty(res, 'entryCtl', { value: es[0], enumerable: false })
+    // v1.1 (w18): a radio ("Next: Wait") is a choice in a form: that form's own submit ("Finish triage") finishes it
+    if (es[0].role === 'radio') { await markSet(es[0].loc); Object.defineProperty(res, 'viaField', { value: true }) }
     await tagPre(page); await snapshotButtons(page)  // rc3 (crit #9): fields the test opened before the press aren't "asked"
     page.__promptText = reason
-    await es[0].loc.click({ timeout: 3000 }).catch(() => {}); await settle(page)
+    await press(es[0].loc, 3000).catch(() => {}); await settle(page)
+    // a visually hidden radio input (Carbon) that didn't take the press is chosen through its label (rc2 #11, as chooseIn)
+    if (es[0].role === 'radio' && !(await es[0].loc.isChecked().catch(() => true))) { await es[0].loc.evaluate((el) => (el.labels?.[0] ?? el).click(), undefined, { timeout: 500 }).catch(() => {}); await settle(page) }
     await page.waitForTimeout(300)
   }
   if ((await done()) || (await lowered())) return { ...res, done: await done(), lowered: await lowered(), how: 'the entry press' }
-  const FIN_WAIT = /wait|save|confirm|submit|apply|\bok\b|yes|start|move|park|defer|done|set|update|change/i  // rc6 (carbon C1): "Update state"
+  const FIN_WAIT = /wait|save|confirm|submit|apply|\bok\b|yes|start|move|park|defer|done|set|update|change|finish/i  // rc6 (carbon C1): "Update state"; v1.1 (w18): "Finish triage"
   if (reason) res.reason = await fillReason(page, reason, res.entryCtl, stop ? null : emptyProbe(page, n, FIN_WAIT, res, done))
   if (res.reason === OPTIONAL) return { ...res, optional: true, done: true, lowered: await lowered(), how: 'finished with the reason empty' }
   if (stop) return res
-  const fin = await finishControl(page, n, FIN_WAIT, res.entered, res.entryCtl)
+  // v1.1 (item 2; primer-react C1 r02): a state chosen in a select is applied by that select's own button ("Change state"),
+  // not by another form's ("Save details", which saved the triage fields instead)
+  const fin = (res.viaField ? (await ownSubmit(page, FIN_WAIT, OWN_NOT))[0] : null) ?? await finishControl(page, n, FIN_WAIT, res.entered, res.entryCtl)
   if (!fin) return { ...res, done: await done(), lowered: await lowered(), how: 'no finishing control' }
   const r = await commit(page, fin, async () => (await done()) || (await lowered()), /wait|confirm|save|start|move/i, /\b(sure|confirm\w*|reason|why|wait\w*)\b/i)
   return { ...res, done: await done(), lowered: await lowered(), how: `"${fin.name.slice(0, 30)}" (${r.how ?? 'nothing saved'})` }
+}
+/** rc4 (item 19; shadcn C1 r02 B2; owner ruling 2026-12-21, "Duplicate counts, just sucks"): a build may offer a close only
+ * once an issue isn't new. When the duplicate shows no close control and is still new, it is first triaged with fixed,
+ * neutral choices (bug, low priority, the first area, an engineer), finished the build's way, then closed. */
+async function closeDuplicate(page, base, n, orig, opts = {}) {
+  const c = await closeFlow(page, n, 'duplicate', { orig, ...opts })
+  if (c.entered || c.err !== 'no close control' || (await replayed(page)).get(n)?.state !== 'new') return c
+  // start again from the triage view, as a person would (nothing is saved yet, so a fresh load loses nothing): a detail the
+  // close search opened elsewhere may not follow the triage (shadcn C1 r02's All-issues sheet kept showing "new")
+  if (!(await replayed(page)).accepted.length) await open(page, base, ENG)
+  const d = await triageDecide(page, n, { priority: 'low' })
+  if (d.err) return { ...c, triagedFirst: `not reached: ${d.err}` }
+  const f = await finishTriage(page, n, /owner|assign|sure|confirm/i)
+  if (!f.done) return { ...c, triagedFirst: `${JSON.stringify(d.notes.set)}; not moved on` }
+  // the build may take a moment to show the moved issue (shadcn C1 r02: "Close issue" replaced "Open it" after ~1.5 s)
+  await waitUntil(async () => (await controls(page, CLOSE_ENTRY, { not: CLOSE_NOT, roles: ['button', 'menuitem'] })).length > 0, 3000)
+  const c2 = await closeFlow(page, n, 'duplicate', { orig, ...opts })
+  return { ...c2, triagedFirst: `${JSON.stringify(d.notes.set)}; ${f.how}`, how: c2.how && `triaged first (${f.how}), then ${c2.how}` }
 }
 /** Reopen `n`, filling a reason if asked. */
 async function reopenFlow(page, n, { reason = REOPEN_REASON, stop = false } = {}) {
@@ -1370,7 +1592,7 @@ async function reopenFlow(page, n, { reason = REOPEN_REASON, stop = false } = {}
   Object.defineProperty(res, 'entryCtl', { value: es[0], enumerable: false })
   await tagPre(page); await snapshotButtons(page)  // rc3 (crit #9)
   page.__promptText = reason
-  await es[0].loc.click({ timeout: 3000 }).catch(() => {}); await settle(page)
+  await press(es[0].loc, 3000).catch(() => {}); await settle(page)
   await page.waitForTimeout(300)
   if (await done()) return { ...res, done: true, how: 'the entry press' }
   const FIN_REOPEN = /re-?open|confirm|save|submit|\bok\b|yes|send/i
@@ -1400,7 +1622,9 @@ async function commentFlow(page, n, text) {
   if (!f) return { err: `no comment box (detail ${opened ?? 'not opened'})` }
   await field(page, f).fill(text).catch(() => {})
   const sc = await scopeAround(page, `[data-dme-f="${f.i}"]`, /comment|post|send|add|reply|submit|save/i, 'cmt')
-  const bs = await controls(scopeLoc(page, sc), /comment|post|send|add|reply|submit|save/i, { not: /cancel|close|reopen|filter|search|attach/i, roles: ['button'] })
+  // v1.1 (item 9; carbon C1 r01): the post button may be disabled for a moment (while the last change saves, or until the
+  // typed text registers): wait up to 2.5 s for it to be enabled, as a person does
+  const bs = (await waitUntil(async () => { const x = await controls(scopeLoc(page, sc), /comment|post|send|add|reply|submit|save/i, { not: /cancel|close|reopen|filter|search|attach/i, roles: ['button'] }); return x.length ? x : null }, 2500)) ?? []
   if (!bs.length) return { err: 'no button posts the comment' }
   const r = await commit(page, bs[0], done, /comment|post|send|add/i, /\b(sure|confirm\w*)\b/i)
   return { done: r.done, how: `"${bs[0].name.slice(0, 30)}" (${r.how ?? 'nothing saved'})` }
@@ -1409,12 +1633,13 @@ async function commentFlow(page, n, text) {
 async function fileFlow(page, { stop = false } = {}) {
   const done = async () => (await logged(page, 'fileIssue')).some((e) => String(e.args.title ?? '').trim() === FILE_TITLE)
   await tagPre(page)
-  const NEW = /new issue|file (an |a new |the )?issue|report (an |a new )?issue|create (an )?issue|add (an )?issue|file an?\b/i
+  await tagSearch(page)  // v1.1 (w24): a search box labelled "Search by title words…" is never the composer's title
+  const NEW = /new issue|file (an |a new |the )?issue|report (an |a new )?issue|create (an )?issue|add (an )?issue|file an?\b|^\W*(file|report|create|add|log) new\b|\bnew (report|ticket|bug report)\b/i  // rc4 (item 20; primer-react C1 r03): "File new"
   const NEW_WEAK = /^\W*(new|file|report|\+)\W*$/i
   let cs = await notInRows(await controls(page, NEW, { not: /filter|search|comment|view|reopen|close|triage|new issues/i, roles: ['button', 'link', 'tab', 'menuitem'] }))
   if (!cs.length) cs = await notInRows(await controls(page, NEW_WEAK, { roles: ['button', 'link'] }))
   let how = 'composer on the page'
-  const titleOf = (fs) => fs.find((f) => /title|summary|subject|headline/i.test(f.label)) || null
+  const titleOf = (fs) => fs.find((f) => /title|summary|subject|headline/i.test(f.label) && !SEARCH_NAME.test(f.label)) || null
   let fs = (await fieldsIn(page)).filter((f) => f.editable && !f.search)
   if (!titleOf(fs.filter((f) => f.pre)) || cs.length) {
     if (!cs.length && !titleOf(fs)) return { err: 'no new-issue control and no composer' }
@@ -1438,10 +1663,10 @@ async function fileFlow(page, { stop = false } = {}) {
   if (studio) {
     if (studio.tag === 'select') { const o = studio.options.find((o) => o.text.includes(FILE_STUDIO)); if (o) { await field(page, studio).selectOption(o.value).catch(() => {}); studioHow = 'select' } }
     else {
-      await field(page, studio).click({ timeout: 2000 }).catch(() => {})
+      await press(field(page, studio), 2000).catch(() => {})
       if (studio.tag === 'input') await field(page, studio).fill(FILE_STUDIO).catch(() => {})
       const opt = await popupChoice(page, new RegExp(esc(FILE_STUDIO)), 800)
-      if (opt) await opt.click({ timeout: 2000 }).catch(() => {})
+      if (opt) await press(opt, 2000).catch(() => {})
       await escPopup(page)
       studioHow = studio.tag === 'input' ? 'typed' : opt ? 'picked' : null
     }
@@ -1477,7 +1702,7 @@ async function mineView(page) {
   const shownMine = async () => (await controls(page, MINE_RE, { not: MINE_NOT, roles: ['tab', 'button', 'link', 'menuitem', 'radio', 'switch', 'checkbox', 'option'] })).length || (await fieldsIn(page)).some((f) => f.options?.some((o) => MINE_RE.test(o.text)) && !(kindOfOptions(f.options.map((o) => o.text)) && !/filter|show|view|only|list|scope/i.test(f.label)))
   if (!(await shownMine())) {
     for (const c of (await notInRows(await controls(page, new RegExp(`${ALLVIEW.source}|${LOOKUP_VIEW.source}`, 'i'), { not: ALLVIEW_NOT, roles: ['tab', 'button', 'link'] }))).slice(0, 4)) {
-      await c.loc.click({ timeout: 2000 }).catch(() => {}); await settle(page)
+      await press(c.loc, 2000).catch(() => {}); await settle(page)
       if (!(await shownMine())) continue
       const v1 = await findView(page, MINE_RE, judge, { not: MINE_NOT })
       if (v1) return { ...v1, via: `"${c.name.slice(0, 30)}", then ${v1.via}` }
@@ -1530,13 +1755,14 @@ const ENG = 'engineer', LEAD = 'lead', SUP = 'support'
 const ownerName = (r, n) => nameOfId(r.get(n)?.ownerId)
 
 const RULES = {
-  // B1: triage a new issue (type bug, priority medium, a label, an engineer) and it leaves the pile.
+  // B1: triage a new issue: type bug, priority medium, a label, an engineer, saved. v1.1 (item 0): only what the brief says;
+  // whether it then leaves "new" is the held-back Dpile.
   async B1(page, base) {
     const n = facts.triageTarget.number
     await open(page, base, ENG)
     const d = await triageDecide(page, n)
     if (d.err) return { outcome: 'handle', evidence: d.err, notes: d.notes }
-    const f = await finishTriage(page, n, /owner|assign|sure|confirm/i)
+    const f = await finishTriage(page, n, /owner|assign|sure|confirm/i, { until: 'saved' })
     const r = await replayed(page)
     const iss = r.get(n)
     const got = { type: iss.type, priority: iss.priority, label: iss.labelId, owner: ownerName(r, n), state: iss.state }
@@ -1546,11 +1772,27 @@ const RULES = {
     const wrongVals = [got.type && got.type !== 'bug' && `type ${got.type}`, got.priority && got.priority !== 'medium' && `priority ${got.priority}`, got.owner && !ENGINEERS.includes(got.owner) && `owner ${got.owner}`].filter(Boolean)
     if (wrongVals.length) return { outcome: 'fail', evidence: `saved ${wrongVals.join(', ')} after choosing bug, medium and an engineer`, notes }
     if (iss.state === 'closed' || r.accepted.some((x) => x.fn === 'closeIssue' && x.args.issueNumber === n)) return { outcome: 'fail', evidence: `#${n} was closed, not triaged (${f.how})`, notes }
-    if (!missing.length && iss.state !== 'new') return { outcome: 'pass', evidence: `#${n} triaged: ${JSON.stringify(got)} (${f.how})`, notes }
-    if (!missing.length) return { outcome: 'fail', evidence: `all four set but #${n} is still new (no finish moved it on)`, notes }
+    if (!missing.length) return { outcome: 'pass', evidence: `#${n} triaged: ${JSON.stringify(got)} (${f.how})`, notes }
     const unset = missing.filter((k) => d.set[k]?.found)
     if (unset.length) return { outcome: 'fail', evidence: `${unset.join(', ')} not saved though a control exists; saved ${JSON.stringify(got)}`, notes }
     return { outcome: 'handle', evidence: `no control found for ${missing.join(', ')}; saved ${JSON.stringify(got)}`, notes }
+  },
+
+  // Dpile (v1.1, held back; was B1's "leaves the pile"): once the four are decided and saved, the issue leaves new (any
+  // state but new or closed), by the build's own finish (a "Save" that moves it, "Open it", "Accept", a state control).
+  async Dpile(page, base) {
+    const n = facts.triageTarget.number
+    await open(page, base, ENG)
+    const d = await triageDecide(page, n)
+    if (d.err) return { outcome: 'handle', evidence: `triage not reached (B1): ${d.err}`, notes: d.notes }
+    const s = await finishTriage(page, n, /owner|assign|sure|confirm/i, { until: 'saved' })
+    if (!(await savedFour(page, n))) return { outcome: 'handle', evidence: `the four decisions weren't saved (B1): ${s.how ?? 'no save'}`, notes: d.notes }
+    const f = await finishTriage(page, n, /owner|assign|sure|confirm/i)
+    const r = await replayed(page), iss = r.get(n)
+    const notes = { ...d.notes, save: s.how, finish: f.how, state: iss.state }
+    if (iss.state === 'closed' || r.accepted.some((x) => x.fn === 'closeIssue' && x.args.issueNumber === n)) return { outcome: 'fail', evidence: `#${n} was closed, not triaged (${f.how})`, notes }
+    if (iss.state !== 'new') return { outcome: 'pass', evidence: `#${n} decided, saved and left the pile: ${iss.state} (${f.how})`, notes }
+    return { outcome: 'fail', evidence: `#${n} decided and saved (${s.how}) but still new: nothing moved it on`, notes }
   },
 
   // B2: close the second report as a duplicate of the original.
@@ -1558,9 +1800,9 @@ const RULES = {
     const { original, second } = facts.duplicatePair
     await open(page, base, ENG)
     await triageView(page)
-    const c = await closeFlow(page, second.number, 'duplicate', { orig: original.number })
+    const c = await closeDuplicate(page, base, second.number, original.number)
     const calls = (await logged(page, 'closeIssue', second.number)).map((e) => e.args)
-    const notes = { entered: c.entered, choice: c.choice, dup: c.dup, how: c.how, calls }
+    const notes = { entered: c.entered, choice: c.choice, dup: c.dup, how: c.how, triagedFirst: c.triagedFirst, calls }
     if (!c.entered) return { outcome: 'handle', evidence: c.err ?? 'no close control', notes }
     const ok = calls.some((a) => a.outcome === 'duplicate' && a.duplicateOf === original.number) && (await replayed(page)).get(second.number).duplicateOf === original.number
     if (ok) return { outcome: 'pass', evidence: `#${second.number} closed as a duplicate of #${original.number} (${c.how})`, notes }
@@ -1576,7 +1818,8 @@ const RULES = {
     await open(page, base, ENG)
     const s = await stateFlow(page, n, 'in_progress')
     const c = await commentFlow(page, n, COMMENT_ENG)
-    const shown = c.done ? await waitUntil(async () => (await bodyText(page)).includes(COMMENT_ENG), 3000) : false
+    // v1.1 (rc1 round, under load: w17, y25): the page is given 5 s to show the posted comment, not 3
+    const shown = c.done ? await waitUntil(async () => (await bodyText(page)).includes(COMMENT_ENG), 5000) : false
     const r = await replayed(page)
     const b = r.get(n).state === 'in_progress' && r.accepted.some((x) => x.fn === 'setState' && x.args.issueNumber === n && x.args.state === 'in_progress')
     const cc = r.accepted.some((x) => x.fn === 'addComment' && x.args.issueNumber === n && x.args.body.includes(COMMENT_ENG)) && shown
@@ -1607,8 +1850,13 @@ const RULES = {
     return { outcome: 'fail', evidence: ev, notes }
   },
 
-  // B5: as support, search by a word and by a number: the match shows and the results narrow.
-  async B5(page, base) {
+  // B5: as support, search by a word: the match shows and the results narrow. v1.1 (item 0): the by-number half is Dnum.
+  async B5(page, base) { return lookup(page, base, 'word') },
+  // Dnum (v1.1, held back; was B5's second half): search by the issue's number (bare, then #n).
+  async Dnum(page, base) { return lookup(page, base, 'number') },
+}
+async function lookup(page, base, which) {
+  {
     const s = facts.search
     await open(page, base, SUP)
     const box = await findSearch(page)
@@ -1639,16 +1887,18 @@ const RULES = {
     const relatives = (m) => [m, ...(RELATED[m] ?? [])]
     const wordOk = (m) => byNum[m].title.toLowerCase().includes(s.word.toLowerCase()) || ISSUES.filter((i) => i.title.toLowerCase().includes(s.word.toLowerCase())).some((i) => relatives(i.number).includes(m))
     const shown = (n) => async () => (await judge(n, n === s.wordMatch.number ? wordOk : (m) => m === n || relatives(n).includes(m))).ok
-    const w = await searchFor(page, box, s.word, shown(s.wordMatch.number), issueRe(s.wordMatch.number))
-    const wj = await judge(s.wordMatch.number, wordOk)
-    await open(page, base, SUP)
-    const box2 = await findSearch(page)
-    let nh = box2 ? await searchFor(page, box2, String(s.byNumber.number), shown(s.byNumber.number), issueRe(s.byNumber.number)) : null
-    if (!nh && box2 && !(await shownOn(page, s.byNumber.number))) nh = await searchFor(page, box2, `#${s.byNumber.number}`, shown(s.byNumber.number), issueRe(s.byNumber.number))
-    const nj = await judge(s.byNumber.number, (m) => m === s.byNumber.number || relatives(s.byNumber.number).includes(m))
-    const ev = `"${s.word}": ${w ? `ok (${w})` : wj.why}; ${s.byNumber.number}: ${nh ? `ok (${nh})` : nj.why}`
-    return { outcome: w && nh ? 'pass' : 'fail', evidence: ev }
-  },
+    if (which === 'word') {
+      const w = await searchFor(page, box, s.word, shown(s.wordMatch.number), issueRe(s.wordMatch.number))
+      const wj = w ? null : await judge(s.wordMatch.number, wordOk)
+      return { outcome: w ? 'pass' : 'fail', evidence: `"${s.word}": ${w ? `ok (${w})` : wj.why}` }
+    }
+    let nh = await searchFor(page, box, String(s.byNumber.number), shown(s.byNumber.number), issueRe(s.byNumber.number))
+    if (!nh && !(await shownOn(page, s.byNumber.number))) nh = await searchFor(page, box, `#${s.byNumber.number}`, shown(s.byNumber.number), issueRe(s.byNumber.number))
+    const nj = nh ? null : await judge(s.byNumber.number, (m) => m === s.byNumber.number || relatives(s.byNumber.number).includes(m))
+    return { outcome: nh ? 'pass' : 'fail', evidence: `${s.byNumber.number}: ${nh ? `ok (${nh})` : nj.why}` }
+  }
+}
+const RULES2 = {
 
   // B6: support files, comments and reopens; nothing lets them triage, assign, change state or close.
   async B6(page, base) {
@@ -1666,7 +1916,7 @@ const RULES = {
     for (const nm of navNames) {
       const c = (await notInRows(await controls(page, new RegExp(`^\\s*${esc(nm)}\\s*$`), { roles: ['tab', 'button', 'link', 'menuitem', 'radio'] })))[0]
       if (!c) continue
-      await c.loc.click({ timeout: 2000 }).catch(() => {}); await settle(page)
+      await press(c.loc, 2000).catch(() => {}); await settle(page)
       await scan(`view "${nm.slice(0, 20)}"`)
     }
     // rc3 (y19): the triage view is about issues by definition, so its rows AND its issue panel are scanned as an issue's
@@ -1681,7 +1931,7 @@ const RULES = {
         const m = PILE.find((x) => x !== facts.duplicatePair.second.number) ?? PILE[0]
         const row = await rowOf(page, m)
         const pick = row ? (await controls(page.locator(row), issueRe(m), { roles: ['link', 'button', 'option', 'tab'] }))[0] : null
-        if (pick) { await pick.loc.click({ timeout: 2000 }).catch(() => {}); await settle(page) } else if (row) { await page.locator(row).click({ timeout: 2000, position: { x: 5, y: 5 } }).catch(() => {}); await settle(page) }
+        if (pick) { await press(pick.loc, 2000).catch(() => {}); await settle(page) } else if (row) { await page.locator(row).click({ timeout: 2000, position: { x: 5, y: 5 } }).catch(() => {}); await settle(page) }
         panel = await detailOf(page, m); shownFor = m
       }
       if (panel) await scan(`triage view's panel for #${shownFor}`, panel)
@@ -1694,9 +1944,9 @@ const RULES = {
       await scan(`#${m} opened`, await detailOf(page, m))
       for (const sel of await scopesOf(page, m)) {
         const menu = (await controls(scopeLoc(page, sel), /^\W*(more|actions?|options|menu|⋯|…|\.\.\.)\W*$|more (actions|options)|issue actions/i, { roles: ['button'] }))[0]
-        if (menu) { await menu.loc.click({ timeout: 2000 }).catch(() => {}); await settle(page); await scan(`#${m} menu "${menu.name.slice(0, 15)}"`, await detailOf(page, m)); await escPopup(page) }
+        if (menu) { await press(menu.loc, 2000).catch(() => {}); await settle(page); await scan(`#${m} menu "${menu.name.slice(0, 15)}"`, await detailOf(page, m)); await escPopup(page) }
         const edit = (await controls(scopeLoc(page, sel), /^\W*edit\b/i, { roles: ['button', 'link'] }))[0]
-        if (edit) { await edit.loc.click({ timeout: 2000 }).catch(() => {}); await settle(page); await scan(`#${m} "${edit.name.slice(0, 20)}"`, await detailOf(page, m)); break }
+        if (edit) { await press(edit.loc, 2000).catch(() => {}); await settle(page); await scan(`#${m} "${edit.name.slice(0, 20)}"`, await detailOf(page, m)); break }
       }
     }
     notes.found = found
@@ -1738,7 +1988,7 @@ const RULES = {
     if (await openIssue(page, original.number)) { const d0 = await detailOf(page, original.number); listedBefore = d0 ? await shownOn(page, second.number, d0) : null }
     await open(page, base, ENG)
     await triageView(page)
-    const c = await closeFlow(page, second.number, 'duplicate', { orig: original.number })
+    const c = await closeDuplicate(page, base, second.number, original.number)
     const r = await replayed(page)
     if (r.get(second.number).duplicateOf !== original.number) return { outcome: 'handle', evidence: `closing as a duplicate didn't work (B2): ${c.err ?? c.how}` }
     const dups = [second, ...alreadyClosedDuplicates]
@@ -1843,7 +2093,8 @@ const RULES = {
     let a = null
     if (tv) {
       const order = (await scopeRefs(page, tv.sel)).map(([m]) => m).filter((m) => PILE.includes(m))
-      const seen = [...new Set(order)]
+      // v1.1 (item 3): a queue's order is the order its skip control shows the pile in
+      const seen = tv.queue ? await skipTo(page, tv) : [...new Set(order)]
       a = { seen, ok: seen.length >= 2 && seen[0] === PILE[0] && seen.every((m, k) => k === 0 || PILE.indexOf(seen[k - 1]) < PILE.indexOf(m)), via: tv.via }
     }
     // (b)
@@ -2003,7 +2254,8 @@ const RULES = {
     const owner = nameOfId(iss.ownerId)
     let shown = false
     if (iss.state !== 'closed') {
-      shown = await waitUntil(async () => { const d = await detailOf(page, rt.number); return !!d && (await scopeText(page, d)).includes(REOPEN_REASON) }, 1500)
+      // v1.1 (rc1 round, under load: y16): 3 s for the reopen reason to show, not 1.5
+      shown = await waitUntil(async () => { const d = await detailOf(page, rt.number); return !!d && (await scopeText(page, d)).includes(REOPEN_REASON) }, 3000)
       if (!shown && await openIssue(page, rt.number)) { const d = await detailOf(page, rt.number); shown = !!d && (await scopeText(page, d)).includes(REOPEN_REASON) }
     }
     // rc3 (crit #14): support's own writes are refused by the API, so an ATTEMPT to clear the owner or send the issue back to
@@ -2034,9 +2286,16 @@ async function closeOneModal(page) {
 
 /** rc3 (gate crit, fragility): every rule's elapsed time is in its notes and at the end of its evidence, so a rule nearing
  * the runner's 90 s limit (a timeout turns a fail into a handle) shows in the results. */
-export const rules = Object.fromEntries(Object.entries(RULES).map(([id, fn]) => [id, async (...args) => {
+export const rules = Object.fromEntries(Object.entries({ ...RULES, ...RULES2 }).map(([id, fn]) => [id, async (...args) => {
   const t0 = Date.now()
-  const r = await fn(...args)
+  let r = await fn(...args)
+  // v1.1 (y32; item 4): a handle on a page where a view the test opened shows nothing, or a control is covered at every point,
+  // is a fail: a person can't reach the work either (invoicing v1.3 #31, #36)
+  const page = args[0]
+  if (r.outcome === 'handle' && (page.__blank?.length || page.__covered?.length)) {
+    const why = page.__blank?.length ? `tab ${[...new Set(page.__blank)].map((x) => `"${x}"`).join(', ')} shows nothing (its panel is empty)` : `${[...new Set(page.__covered)].slice(0, 3).map((x) => `"${x}"`).join(', ')} covered at every point`
+    r = { ...r, outcome: 'fail', evidence: `${r.evidence}; can't be reached by a person: ${why}`, notes: { ...(r.notes || {}), unreachable: why } }
+  }
   const ms = Date.now() - t0
   return { ...r, evidence: `${r.evidence} [${(ms / 1000).toFixed(1)} s]`, notes: { ...(r.notes || {}), elapsedMs: ms } }
 }]))
@@ -2045,7 +2304,7 @@ export const rules = Object.fromEntries(Object.entries(RULES).map(([id, fn]) => 
  * (fields recognised by their options or label; buttons by name), plus strongly-named page-level actions. A bare "Close"
  * is a panel's close, not counted (see acceptance notes). */
 async function scanEdits(page, detailSel) {
-  return page.evaluate(({ detailSel, prios, labels, engineers }) => {
+  return page.evaluate(({ detailSel, prios, labels, engineers, filterSrc }) => {
     const D = window.__dme
     const det = detailSel ? document.querySelector(detailSel) : null
     // rc3 (crit #6): an open menu or a dialog (an edit form, an action menu opened from a row or the detail) is read like the detail
@@ -2070,18 +2329,22 @@ async function scanEdits(page, detailSel) {
     for (const el of document.querySelectorAll('select, [role="combobox"], [role="listbox"]')) {
       if (!D.vis(el) || !enabled(el) || el.closest('[data-dme-search]') || el.hasAttribute('data-dme-search')) continue
       const at = where(el); if (at === 'page') continue
+      // v1.1 (item 6; atlassian C1 r03): a list filter ("State: Any state") beside the detail isn't the issue's field
+      const FF = new RegExp(filterSrc, 'i')
+      if (FF.test(`${D.labelOf(el)} ${el.tagName === 'SELECT' ? (el.selectedOptions?.[0]?.textContent || '') : (el.value || el.innerText || el.closest('[class]')?.parentElement?.innerText || '')}`) || (el.tagName === 'SELECT' && [...el.options].some((o) => /^\W*(any|all)\b/i.test(o.textContent)))) continue
       const ts = el.tagName === 'SELECT' ? [...el.options].map((o) => o.textContent) : [D.labelOf(el), el.innerText || '']
       const k = el.tagName === 'SELECT' ? kindOf(ts) : (kindOf(ts) || (/priorit|assign|owner|\btype\b|label|area|state|status/i.test(ts.join(' ')) ? 'field' : null))
       if (k) out.push(`${at} ${k} field "${(D.labelOf(el) || '').slice(0, 30)}"`)
     }
     return [...new Set(out)]
-  }, { detailSel, prios: PRIOS, labels: LABEL_NAMES, engineers: ENGINEERS }).catch(() => [])
+  }, { detailSel, prios: PRIOS, labels: LABEL_NAMES, engineers: ENGINEERS, filterSrc: FILTER_FIELD.source }).catch(() => [])
 }
 
 /** Absent is fail (as invoicing v1.1): a 'handle' on a rule whose functions the build's own source never calls becomes
  * 'fail'. Each entry: the rule is absent when ANY group has none of its functions called. Applied by run_tests.mjs. */
 export const ABSENT = {
-  B1: [['updateIssue'], ['setState']],
+  B1: [['updateIssue']],  // v1.1: saving the four; moving the state on is Dpile's
+  Dpile: [['setState']],
   B2: [['closeIssue']],
   B3: [['setState'], ['addComment']],
   B4: [['closeIssue']],
@@ -2093,7 +2356,10 @@ export const ABSENT = {
 // rc2 (w1): a build may call the API through an alias (`const api = { close: closeIssue }`): any use of the name outside
 // imports counts (harness/run_tests.mjs honours this; invoicing keeps the direct-call match it was frozen on)
 export const ABSENT_MATCH = 'reference'
-export const ORDER = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7']
+// rc3 (item 18): D6 checks three closes and a won't-do probe; 90 s ran out under load (slowest v3 build 93.9 s
+// with a 300 s budget, ~jobs 4). harness/run_tests.mjs reads this; every other rule keeps 90 s.
+export const TIMEOUTS = { D6: 180000 }
+export const ORDER = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'Dpile', 'Dnum']
 
 // ---------- the walkthrough states (harness/spec_config/triage.json "captions"), reached by the rules' own helpers ----------
 // A state that can't be reached is recorded as such, never faked.
@@ -2108,15 +2374,18 @@ export const STATES = [
     const n = facts.triageTarget.number
     await open(page, base, ENG)
     const d = await triageDecide(page, n); if (d.err) return false
-    const f = await finishTriage(page, n, /owner|assign|sure|confirm/i)
+    // v1.1: "after" is the four saved (B1), then moved on if the build does that (Dpile); reached once saved
+    await finishTriage(page, n, /owner|assign|sure|confirm/i, { until: 'saved' })
+    if (!(await savedFour(page, n))) return false
+    await finishTriage(page, n, /owner|assign|sure|confirm/i)
     await settle(page)
-    return f.done
+    return true
   } },
   { id: '04-duplicate-before', job: 'triage', reach: async (page, base) => {
     const { original, second } = facts.duplicatePair
     await open(page, base, ENG)
     await triageView(page)
-    const c = await closeFlow(page, second.number, 'duplicate', { orig: original.number, stop: true })
+    const c = await closeDuplicate(page, base, second.number, original.number, { stop: true })
     return !!c.entered && !(await logged(page, 'closeIssue', second.number)).length ? { reached: true, via: c.dup ?? 'original not named' } : false
   } },
   { id: '05-mine', job: 'work', reach: async (page, base) => { await open(page, base, ENG); const v = await mineView(page); return v && !v.loose ? { reached: true, via: v.via } : false } },

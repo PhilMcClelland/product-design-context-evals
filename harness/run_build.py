@@ -60,6 +60,7 @@ def main():
 
     init, result, gate = state["init"], state["result"], state.get("checks", {}).get("api_gate")
     rgate = state.get("checks", {}).get("render_gate")
+    cgate = state.get("checks", {}).get("checks_gate")
     manifest = {
         "run_id": run_id, "batch": a.batch, "spec": a.spec, "system": a.system, "condition": a.condition,
         "rep": a.rep, "model_requested": a.model, "model_reported": init.get("model"),
@@ -82,6 +83,8 @@ def main():
                                                "skipped": gate["skipped"], "mode": gate["mode"]},
         "render_gate": None if rgate is None else {"before": rgate["before"], "resumed": rgate["resumed"], "after": rgate["after"],
                                                    "skipped": rgate["skipped"], "mode": rgate["mode"]},
+        "checks_gate": None if cgate is None else {"before": cgate["before"], "resumed": cgate["resumed"], "after": cgate["after"],
+                                                   "skipped": cgate["skipped"], "mode": cgate["mode"]},
         "excluded": not state["integrity_ok"],
         "exclusion_reason": None if state["integrity_ok"] else "workspace changed during measurement (diff digest mismatch)",
     }
