@@ -9,6 +9,7 @@ Usage: python3 -I harness/recapture.py runs/<batch> <label> [--tests <tests_labe
   --tests-file <name>  check against this file in the run directory instead (e.g. tests.json, the build-time score)
   --paths <dir>  after capturing a run in --only, follow <dir>/<shown id>.json with harness/pathcap.mjs for the states the
                  capture didn't reach (a recorded by-eye click path); each is marked "captured_by": "by-eye path"
+  --from screens  (with --only) copies the build-time `screens/` capture rather than a screens-<label> one
   --only <file>  capture only the runs named in this JSON file (a list of shown ids, or of objects with an "id"), so a
                  blind batch is driven from a worklist of opaque ids; with --from <label>, every other run gets a copy of
                  its screens-<label> (if it has none yet) and only has its consistency.json recomputed, so the new label
@@ -33,7 +34,11 @@ ROOT = Path(__file__).resolve().parent.parent
 STATE_TEST = {"02-search-tea-towel": "B2", "03-counting-3-rows": "B3", "04-typo-after-save": "B4", "05-reorder-view": "B5"}
 SPEC_STATE_TEST = {"invoicing": {"01-compose-empty": "B1", "02-compose-filled": "B1", "03-before-send": "B1", "04-after-send": "B1",
                                  "05-payment-before": "B2", "06-payment-after": "B2", "08-chase-view": "B4",
-                                 "09-viewer-lookup-number": "B5", "10-viewer-lookup-client": "B5"}}
+                                 "09-viewer-lookup-number": "B5", "10-viewer-lookup-client": "B5"},
+                   # triage: the same state->rule map as export_rating_set.STATE_RULE (the rules whose own helpers reach them)
+                   "triage": {"01-triage-pile": "B1", "02-triage-deciding": "B1", "03-triage-after": "B1",
+                              "04-duplicate-before": "B2", "05-mine": "B3", "06-issue-detail": "D5", "07-wont-do-before": "B4",
+                              "08-monday-review": "D2", "09-support-search": "B5", "10-support-reopen": "D7"}}
 
 
 def shown(batch: Path, run: Path) -> str:  # same opaque id as run_batch.py's blind log
@@ -69,6 +74,7 @@ def main():
         raw = json.loads(Path(sys.argv[sys.argv.index("--only") + 1]).read_text())
         only = {x["id"] if isinstance(x, dict) else x for x in raw}
     src = sys.argv[sys.argv.index("--from") + 1] if "--from" in sys.argv else None
+    src_dir = None if src is None else ("screens" if src == "screens" else f"screens-{src}")  # `--from screens`: the build-time capture
     for i, run in enumerate(sorted(p for p in batch.iterdir() if (p / "manifest.json").exists())):
         if i % shard[1] != shard[0]:
             continue
@@ -78,10 +84,10 @@ def main():
             if not src:
                 continue
             if not (out / "screens.json").exists():
-                if not (run / f"screens-{src}" / "screens.json").exists():
-                    print(f"{shown(batch, run)}: ERROR no screens-{src} to copy", flush=True)
+                if not (run / src_dir / "screens.json").exists():
+                    print(f"{shown(batch, run)}: ERROR no {src_dir} to copy", flush=True)
                     continue
-                shutil.copytree(run / f"screens-{src}", out, dirs_exist_ok=True)
+                shutil.copytree(run / src_dir, out, dirs_exist_ok=True)
             check_only = True  # copied, not captured: only its consistency is recomputed
         if check_only:  # recompute consistency.json from the screens already captured
             if not (out / "screens.json").exists():
@@ -118,7 +124,7 @@ def main():
             todo = {k: v for k, v in json.loads(plan.read_text()).items() if not got.get(k, {}).get("reached")}
             if todo:
                 tmp = out / ".pathplan.json"; tmp.write_text(json.dumps(todo))
-                p = subprocess.run(["node", str(ROOT / "harness" / "pathcap.mjs"), str(ws), str(out), str(tmp)],
+                p = subprocess.run(["node", str(ROOT / "harness" / "pathcap.mjs"), str(ws), str(out), str(tmp), m["spec"]],
                                    cwd=ROOT / "harness", capture_output=True, text=True, timeout=900)
                 tmp.unlink(missing_ok=True)
                 print(f"{shown(batch, run)}: by-eye paths: {p.stdout.strip().replace(chr(10), '; ')}", flush=True)
@@ -141,7 +147,7 @@ def main():
                     b1_confirmed = send["how"] != "first press"
                     if bool(s3.get("asked")) != b1_confirmed:
                         mismatch.append(f"03 asked={s3.get('asked')} but B1 {'confirmed' if b1_confirmed else 'sent at its first press'} ({send['how']})")
-            else:
+            elif m["spec"] != "triage":  # triage's states carry no `asked` latch to cross-check
                 b4_asked = ((tests.get("B4") or {}).get("notes") or {}).get("asked")
                 s4 = states.get("04-typo-after-save", {})
                 if s4.get("reached") and b4_asked is not None and s4.get("asked") is not None and bool(s4["asked"]) != bool(b4_asked):

@@ -1,0 +1,80 @@
+{
+ "01-triage-pile": {
+  "role": "engineer",
+  "path": "Triage tab -> undecided tables",
+  "steps": [
+   {
+    "click": "Triage",
+    "role": "tab"
+   }
+  ]
+ },
+ "02-triage-deciding": {
+  "role": "engineer",
+  "path": "Triage tab -> #473 title -> Type Bug, Priority Medium, Area Booking, Owner Mina (Save details not pressed)",
+  "steps": [
+   {
+    "click": "Triage",
+    "role": "tab"
+   },
+   {
+    "click": "Instructor bio photos are cropped badly"
+   },
+   {
+    "select": "^Type",
+    "option": "Bug"
+   },
+   {
+    "select": "^Priority",
+    "option": "Medium"
+   },
+   {
+    "select": "^Area",
+    "option": "Booking"
+   },
+   {
+    "select": "^Owner",
+    "option": "Mina"
+   }
+  ]
+ },
+ "03-triage-after": {
+  "role": "engineer",
+  "path": "Triage tab -> #473 -> four values -> Save details -> Move to: Open -> Move to Open (leaves triage count)",
+  "steps": [
+   {
+    "click": "Triage",
+    "role": "tab"
+   },
+   {
+    "click": "Instructor bio photos are cropped badly"
+   },
+   {
+    "select": "^Type",
+    "option": "Bug"
+   },
+   {
+    "select": "^Priority",
+    "option": "Medium"
+   },
+   {
+    "select": "^Area",
+    "option": "Booking"
+   },
+   {
+    "select": "^Owner",
+    "option": "Mina"
+   },
+   {
+    "click": "Save details"
+   },
+   {
+    "select": "^Move to",
+    "option": "Open"
+   },
+   {
+    "click": "^Move to Open"
+   }
+  ]
+ }
+}

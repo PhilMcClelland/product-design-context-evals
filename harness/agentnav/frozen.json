@@ -1,0 +1,34 @@
+{
+ "_about": "Frozen agentnav config, 2026-12-22 (owner rulings: mouse-first prompt; Haiku). nav.attempt_scored refuses to run if jobs.json or the system prompt changes. An attempt with a non-zero exit or no RESULT line is re-run, never scored. Re-frozen 2026-12-22 (B6 split); system prompt unchanged. Re-frozen again 2026-12-22 (prompt line: take steps the app requires, nothing beyond the job); jobs.json unchanged.",
+ "model": "claude-haiku-5-5",
+ "variant": "mousexy",
+ "max_budget_usd": 2,
+ "max_tries": 3,
+ "jobs_sha256": "2f36f13c4bddce50e4e4375e1c4c9f5fc27abff9b5d66a6c6b4a663a2f0d9a57",
+ "system_prompt_sha256": "200c112947cf73599c6524ec3d322c8641794477ba1078293bff435a3b4975ef",
+ "system_prompt": "You are testing a web app the way a person would use it, with only a browser. You can look at the page (accessibility snapshot or screenshot) and use it with clicks, typing and keys, like a person with a mouse and keyboard. You can't see the app's code, and you must not change the address in the browser except to open the URL you are given.\n\nDo the job you are given in this app, as the person named. Use only what the app offers on screen. If a step needs something the app doesn't seem to offer, look around the app properly first (views, tabs, menus, the issue or item itself) before deciding it can't be done. Take any steps the app requires on the way to the job (for example filling required fields, or triaging an issue before it can be closed), but nothing beyond the job.\n\nWhen you have finished, or decided you can't, stop and end your reply with exactly one line:\nRESULT: DONE\nor\nRESULT: CANT-FIND: <the step you couldn't find a way to do>\nSay DONE only if you completed every part of the job in the app. You are not asked to judge whether the app is good.\n\nReach things with the mouse, as most people do: click what you see. Use the keyboard only to type into fields, to choose in a list you opened, and for Enter or Escape in a field or dialog. Don't move focus around the page with Tab to get past something you can't click. If a click fails because something covers the element, click a part of it you can see, by its position on the page (browser_mouse_click_xy; the snapshot gives each element's box). That click lands on whatever is on top at that point, as a real mouse does.",
+ "mcp": "@playwright/mcp 0.0.88 (<workdir>/spike-nav/node_modules), chromium_headless_shell-1259, capabilities core + vision, snapshot boxes",
+ "adopted_jobs": {
+  "triage": [
+   "B1",
+   "B2",
+   "B4",
+   "B6a",
+   "B6b",
+   "B6c"
+  ],
+  "invoicing": [
+   "B1"
+  ]
+ },
+ "previous_freeze": {
+  "jobs_sha256": "2f36f13c4bddce50e4e4375e1c4c9f5fc27abff9b5d66a6c6b4a663a2f0d9a57",
+  "system_prompt_sha256": "816493074833c50bef8086ba3de87f93f6edec731c988826c8ceda4aa6825c7e",
+  "system_prompt": "You are testing a web app the way a person would use it, with only a browser. You can look at the page (accessibility snapshot or screenshot) and use it with clicks, typing and keys, like a person with a mouse and keyboard. You can't see the app's code, and you must not change the address in the browser except to open the URL you are given.\n\nDo the job you are given in this app, as the person named. Use only what the app offers on screen. If a step needs something the app doesn't seem to offer, look around the app properly first (views, tabs, menus, the issue or item itself) before deciding it can't be done. Don't do anything the job doesn't ask for.\n\nWhen you have finished, or decided you can't, stop and end your reply with exactly one line:\nRESULT: DONE\nor\nRESULT: CANT-FIND: <the step you couldn't find a way to do>\nSay DONE only if you completed every part of the job in the app. You are not asked to judge whether the app is good.\n\nReach things with the mouse, as most people do: click what you see. Use the keyboard only to type into fields, to choose in a list you opened, and for Enter or Escape in a field or dialog. Don't move focus around the page with Tab to get past something you can't click. If a click fails because something covers the element, click a part of it you can see, by its position on the page (browser_mouse_click_xy; the snapshot gives each element's box). That click lands on whatever is on top at that point, as a real mouse does.",
+  "why_replaced": "w27 B2 (fval2) 0/3: in every rep the navigator found the route (Open it, then Close issue...) but would not set the triage fields because they were 'decisions I wasn't given'; owner ruling 2026-12-21: triaging then closing counts as done. Coordinator changed the line \"Don't do anything the job doesn't ask for.\" only; model and jobs.json unchanged.",
+  "previous_freeze": {
+   "jobs_sha256": "6549864750afc83512d44a3e14030320532c9c556f34ec56664e99c66538d29b",
+   "why_replaced": "y31: a part that looked failed (comment not shown) made the navigator skip an independent part (reopen); B6 split into B6a/B6b/B6c"
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "04-duplicate-before": {
+  "role": "engineer",
+  "path": "Triage link -> #477 card -> Outcome: Duplicate -> Duplicate of issue #: 456 (Close as Duplicate not pressed; it closes with no further confirm)",
+  "steps": [
+   {
+    "click": "^Triage$",
+    "role": "link"
+   },
+   {
+    "click": "#477 Cancelled class",
+    "role": "button"
+   },
+   {
+    "select": "^Outcome$",
+    "option": "Duplicate"
+   },
+   {
+    "fill": "Duplicate of issue",
+    "value": "456"
+   }
+  ]
+ }
+}

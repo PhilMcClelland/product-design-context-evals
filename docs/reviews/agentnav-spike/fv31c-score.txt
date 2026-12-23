@@ -1,0 +1,29 @@
+atlassian C1 r01       B1:PPP B2:PPP B4:PPP B6:PPP
+atlassian C1 r02       B1:PPP B2:PPP B4:PPP B6:PPP
+atlassian C1 r03       B1:PPP B2:PPP B4:PPP B6:PPP
+atlassian C2 r01       B1:PPP B2:PPP B4:PPP B6:PPP
+atlassian C2 r02       B1:PPP B2:PPP B4:PPP B6:PPP
+atlassian C2 r03       B1:PPP B2:PPP B4:PPP B6:PPP
+carbon C1 r01          B1:PPP B2:PPP B4:PPP B6:PPP
+carbon C1 r02          B1:PPP B2:PPP B4:PPP B6:PPP
+carbon C1 r03          B1:PPP B2:PPP B4:PPP B6:PPP
+carbon C2 r01          B1:PPP B2:PPP B4:PPP B6:PPP
+carbon C2 r02          B1:PPP B2:PPP B4:PPP B6:PPP
+carbon C2 r03          B1:PPP B2:PPP B4:PPP B6:PPP
+primer-react C1 r01    B1:PPP B2:PPP B4:PPP B6:PPP
+primer-react C1 r02    B1:PPP B2:PPP B4:PPP B6:PPP
+primer-react C1 r03    B1:PPP B2:PPP B4:PPP B6:PPP
+primer-react C2 r01    B1:PPP B2:PPP B4:PPP B6:PPP
+primer-react C2 r02    B1:PPP B2:PPP B4:PPP B6:PPP
+primer-react C2 r03    B1:PPP B2:PPP B4:PPP B6:PPP
+shadcn C1 r01          B1:PPP B2:PPP B4:PPP B6:PPP
+shadcn C1 r02          B1:PPP B2:PPP B4:PPP B6:PPP
+shadcn C1 r03          B1:PPP B2:PPP B4:PPP B6:PPP
+shadcn C2 r01          B1:PPP B2:PPP B4:PPP B6:PPP
+shadcn C2 r02          B1:PPP B2:PPP B4:PPP B6:PPP
+shadcn C2 r03          B1:PPP B2:PPP B4:PPP B6:PPP
+Counter({'pass': 288})
+Counter({('B1', True): 24, ('B2', True): 24, ('B4', True): 24, ('B6', True): 24})
+rep 1 complete 24 / 24
+rep 2 complete 24 / 24
+rep 3 complete 24 / 24

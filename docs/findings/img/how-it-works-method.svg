@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 804" width="900" height="804" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6e7781"/></marker></defs>
+<rect width="900" height="804" fill="#ffffff"/>
+<text x="20" y="32" font-size="22" font-weight="700" fill="#1f2328">How the study works, 1 of 2: building and checking the method</text>
+<rect x="20" y="50" width="22" height="15" rx="3" fill="#fff" stroke="#0969da" stroke-width="2"/><text x="50" y="62" font-size="13.5" fill="#1f2328">CODE: a script</text>
+<rect x="179.60000000000002" y="50" width="22" height="15" rx="3" fill="#fff" stroke="#8250df" stroke-width="2"/><text x="209.60000000000002" y="62" font-size="13.5" fill="#1f2328">AGENT: a model</text>
+<rect x="339.20000000000005" y="50" width="22" height="15" rx="3" fill="#fff" stroke="#bf3989" stroke-width="2"/><text x="369.20000000000005" y="62" font-size="13.5" fill="#1f2328">PERSON: the owner or a rater</text>
+<text x="20" y="86" font-size="13.5" fill="#1f2328"><tspan font-style="italic" fill="#59636e">blind</tspan>: doesn't know any build's condition</text>
+<text x="20" y="124" font-size="19" font-weight="700" fill="#1f2328">1. Developing the hidden tests</text>
+<text x="20" y="148" font-size="13.5" fill="#59636e">Per product brief. The tests decide correctness, so they&#x27;re tested first.</text>
+<rect x="20" y="196" width="200" height="124" rx="7" fill="#ffffff" stroke="#bf3989" stroke-width="2"/>
+<text x="30" y="214" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#bf3989">PERSON</tspan></text>
+<text x="30" y="234" font-size="15.5" font-weight="700" fill="#1f2328">Brief and rules</text>
+<text x="30" y="254" font-size="13.5" fill="#1f2328">writes the jobs, and</text>
+<text x="30" y="271" font-size="13.5" fill="#1f2328">rules only the product</text>
+<text x="30" y="288" font-size="13.5" fill="#1f2328">description carries</text>
+<text x="30" y="305" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the whole product</text>
+<rect x="244" y="196" width="200" height="141" rx="7" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
+<text x="254" y="214" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#8250df">AGENT</tspan></text>
+<text x="254" y="234" font-size="15.5" font-weight="700" fill="#1f2328">Hidden tests</text>
+<text x="254" y="254" font-size="13.5" fill="#1f2328">writes tests that click</text>
+<text x="254" y="271" font-size="13.5" fill="#1f2328">through each job</text>
+<text x="254" y="288" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the repo,</text>
+<text x="254" y="305" font-size="13.5" fill="#59636e">including the brief and</text>
+<text x="254" y="322" font-size="13.5" fill="#59636e">rules</text>
+<rect x="468" y="196" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+<text x="478" y="214" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
+<text x="478" y="234" font-size="15.5" font-weight="700" fill="#1f2328">Validation</text>
+<text x="478" y="254" font-size="13.5" fill="#1f2328">runs every test on every</text>
+<text x="478" y="271" font-size="13.5" fill="#1f2328">hand-written page</text>
+<text x="478" y="288" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> each page&#x27;s</text>
+<text x="478" y="305" font-size="13.5" fill="#59636e">expected result</text>
+<rect x="692" y="196" width="200" height="124" rx="7" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
+<text x="702" y="214" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#8250df">AGENT</tspan></text>
+<text x="702" y="234" font-size="15.5" font-weight="700" fill="#1f2328">Freeze</text>
+<text x="702" y="254" font-size="13.5" fill="#1f2328">freezes when validation</text>
+<text x="702" y="271" font-size="13.5" fill="#1f2328">is clean</text>
+<text x="702" y="288" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the validation</text>
+<text x="702" y="305" font-size="13.5" fill="#59636e">results</text>
+<rect x="468" y="361" width="200" height="124" rx="7" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
+<text x="478" y="379" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#8250df">AGENT</tspan></text>
+<text x="478" y="399" font-size="15.5" font-weight="700" fill="#1f2328">Hand-written pages</text>
+<text x="478" y="419" font-size="13.5" fill="#1f2328">writes pages that should</text>
+<text x="478" y="436" font-size="13.5" fill="#1f2328">pass or fail</text>
+<text x="478" y="453" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the brief, rules</text>
+<text x="478" y="470" font-size="13.5" fill="#59636e">and API, never the tests</text>
+<path d="M222,224 H240" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M446,224 H464" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M670,224 H688" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M120.0,322 V389 H464" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M568.0,359 V324" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M568.0,194 V184 H394 V192" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)" stroke-dasharray="6,4"/>
+<text x="420" y="179" font-size="13.5" fill="#59636e">miss: new test</text>
+<text x="20" y="531" font-size="19" font-weight="700" fill="#1f2328">2. Shakedown and acceptance</text>
+<text x="20" y="555" font-size="13.5" fill="#59636e">Per pipeline version, before its batch. A miss is fixed for every condition alike.</text>
+<rect x="20" y="603" width="200" height="141" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+<text x="30" y="621" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan><tspan fill="#59636e"> · </tspan><tspan fill="#8250df">AGENT</tspan></text>
+<text x="30" y="641" font-size="15.5" font-weight="700" fill="#1f2328">Shakedown</text>
+<text x="30" y="661" font-size="13.5" fill="#1f2328">runs a small batch</text>
+<text x="30" y="678" font-size="13.5" fill="#1f2328">through the whole</text>
+<text x="30" y="695" font-size="13.5" fill="#1f2328">pipeline</text>
+<text x="30" y="712" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the same inputs as</text>
+<text x="30" y="729" font-size="13.5" fill="#59636e">a real batch</text>
+<rect x="244" y="603" width="200" height="124" rx="7" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
+<text x="254" y="621" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#8250df">AGENT</tspan></text>
+<text x="434" y="621" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">non-blind</text>
+<text x="254" y="641" font-size="15.5" font-weight="700" fill="#1f2328">By-eye read</text>
+<text x="254" y="661" font-size="13.5" fill="#1f2328">uses each app where a</text>
+<text x="254" y="678" font-size="13.5" fill="#1f2328">test failed</text>
+<text x="254" y="695" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the repo and build</text>
+<text x="254" y="712" font-size="13.5" fill="#59636e">names</text>
+<rect x="468" y="603" width="200" height="141" rx="7" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
+<text x="478" y="621" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#8250df">AGENT</tspan><tspan fill="#59636e"> · </tspan><tspan fill="#bf3989">PERSON</tspan></text>
+<text x="478" y="641" font-size="15.5" font-weight="700" fill="#1f2328">Acceptance</text>
+<text x="478" y="661" font-size="13.5" fill="#1f2328">applies the pass rule;</text>
+<text x="478" y="678" font-size="13.5" fill="#1f2328">the owner rules on edge</text>
+<text x="478" y="695" font-size="13.5" fill="#1f2328">cases</text>
+<text x="478" y="712" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> test results and</text>
+<text x="478" y="729" font-size="13.5" fill="#59636e">by-eye notes</text>
+<rect x="692" y="603" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+<text x="702" y="621" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan><tspan fill="#59636e"> · </tspan><tspan fill="#8250df">AGENT</tspan></text>
+<text x="702" y="641" font-size="15.5" font-weight="700" fill="#1f2328">Batch</text>
+<text x="702" y="661" font-size="13.5" fill="#1f2328">builds the real batch</text>
+<text x="702" y="678" font-size="13.5" fill="#1f2328">(figure 2)</text>
+<text x="702" y="695" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the accepted</text>
+<text x="702" y="712" font-size="13.5" fill="#59636e">pipeline</text>
+<path d="M222,631 H240" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M446,631 H464" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M670,631 H688" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M568.0,601 V589 H120.0 V599" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)" stroke-dasharray="6,4"/>
+<text x="142.0" y="584" font-size="13.5" fill="#59636e">miss: a new pipeline version</text>
+<path d="M284,729 V764 H8 V172 H294 V192" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)" stroke-dasharray="6,4"/>
+<text x="292" y="782" font-size="13.5" fill="#59636e">test gap: a new test version</text>
+</svg>

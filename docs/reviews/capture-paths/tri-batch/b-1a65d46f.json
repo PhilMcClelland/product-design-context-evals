@@ -1,0 +1,63 @@
+{
+ "04-duplicate-before": {
+  "role": "engineer",
+  "path": "Triage tab -> #477 Close instead -> Close as: Duplicate -> Duplicate of issue number: 456 -> Close issue button shown, not pressed",
+  "steps": [
+   {
+    "click": "Triage",
+    "role": "tab"
+   },
+   {
+    "click": "Close instead",
+    "within": "Cancelled class didn"
+   },
+   {
+    "select": "Close as",
+    "option": "Duplicate"
+   },
+   {
+    "fill": "Duplicate of",
+    "value": "456"
+   }
+  ]
+ },
+ "06-issue-detail": {
+  "role": "lead",
+  "path": "Find & file tab -> search renewal -> #444 Show details -> detail expanded",
+  "steps": [
+   {
+    "click": "Find & file",
+    "role": "tab"
+   },
+   {
+    "fill": "Search issues",
+    "value": "renewal"
+   },
+   {
+    "wait": 800
+   },
+   {
+    "click": "Show details",
+    "within": "charged on their renewal date"
+   }
+  ]
+ },
+ "07-wont-do-before": {
+  "role": "engineer",
+  "path": "My issues -> #466 Show details -> Close as: Won't do -> Reason filled -> Close issue button shown, not pressed",
+  "steps": [
+   {
+    "click": "Show details",
+    "within": "Let clients choose a playlist"
+   },
+   {
+    "select": "Close as",
+    "option": "Won't do"
+   },
+   {
+    "fill": "Reason",
+    "value": "Studios can already play their own music in class; not something we will build."
+   }
+  ]
+ }
+}

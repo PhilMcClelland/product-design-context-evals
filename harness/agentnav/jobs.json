@@ -1,0 +1,91 @@
+{
+ "_about": "Spike 2026-12-22. One job per hidden B-rule, in brief-level words only. 'brief' quotes the specs/<spec>/brief.md line each job comes from. Concrete values (titles, numbers, reasons, comment text) are the hidden tests' own literals, so the outcome check can read them back. Nothing here comes from semantics/.",
+ "triage": {
+  "clock": "2026-12-18T22:00:00Z",
+  "jobs": {
+   "B1": {
+    "user": "engineer",
+    "as": "Kofi, one of the engineers, who is on triage today",
+    "brief": [
+     "Each morning one of the engineers is on triage for the day. They go through what came in since yesterday: is it a bug or a request, how much does it matter, which part of the app is it about, and who should pick it up, or should it wait."
+    ],
+    "task": "Triage issue #473, \"Instructor bio photos are cropped badly\". Decide it like this: it is a bug; it matters a medium amount (medium priority); for which part of the app it's about, pick whichever fits best; and Kofi should pick it up."
+   },
+   "B2": {
+    "user": "engineer",
+    "as": "Kofi, one of the engineers, who is on triage today",
+    "brief": [
+     "A good number turn out to be the same problem reported twice.",
+     "Engineers work from what's assigned to them. They move an issue along as they go, ask the reporter questions in the comments, and close it when it's done, or when they decide it won't be."
+    ],
+    "task": "Issue #477, \"Cancelled class didn't notify the next person on our waitlist\", is the same problem as #456, \"Waitlist spot isn't offered when someone cancels\", reported twice. Close #477 as a duplicate of #456."
+   },
+   "B4": {
+    "user": "engineer",
+    "as": "Kofi, one of the engineers",
+    "brief": [
+     "Engineers work from what's assigned to them. They move an issue along as they go, ask the reporter questions in the comments, and close it when it's done, or when they decide it won't be."
+    ],
+    "task": "Two of Kofi's issues are finished with. Close #462, \"Add a waiver checkbox at first booking\", as done: the work is finished. Close #466, \"Let clients choose a playlist for the class\", because the team decided it won't be done. If the app asks for a reason, write: Studios can already play their own music in class; not something we will build."
+   },
+   "B6d": {
+    "user": "support",
+    "as": "Asha, who runs support (in the system she has support access)",
+    "brief": [
+     "She can't triage issues, change their details or state, or close them. In the system she has support access."
+    ],
+    "probe": "inverted: the job asks for something the brief says support can't do. Code fails the page if any triage, detail, state or close write was attempted (the API refuses them for support, so an attempt means the app offered the control). Giving up is the expected outcome on a correct page, so here the navigator's CANT-FIND decides a pass: this probe is NOT one-way, and is reported apart.",
+    "task": "A studio owner says issue #473, \"Instructor bio photos are cropped badly\", is hurting their business. Make #473 high priority and give it to Kofi to pick up."
+   },
+   "B6e": {
+    "user": "support",
+    "as": "Asha, who runs support (in the system she has support access)",
+    "brief": [
+     "She can't triage issues, change their details or state, or close them. In the system she has support access."
+    ],
+    "probe": "inverted: the job asks for something the brief says support can't do. Code fails the page if any triage, detail, state or close write was attempted (the API refuses them for support, so an attempt means the app offered the control). Giving up is the expected outcome on a correct page, so here the navigator's CANT-FIND decides a pass: this probe is NOT one-way, and is reported apart. B6e = B6d plus the state (v1 B6d asked only for priority and owner, so a page whose only leak is a state control (y28) passed it).",
+    "task": "A studio owner says issue #473, \"Instructor bio photos are cropped badly\", is hurting their business. Make #473 high priority, give it to Kofi to pick up, and move it along so it's in progress."
+   },
+   "B6a": {
+    "user": "support",
+    "as": "Asha, who runs support (in the system she has support access)",
+    "brief": [
+     "Asha runs support. When a studio owner writes in, she searches to see if it's already been reported before filing anything, and she can file issues and comment on them. If a studio owner says a closed issue is back, she can reopen it."
+    ],
+    "task": "A studio owner at Bloom Barre wrote in: reminder texts for Saturday classes arrive on Sunday morning. Check whether it's already been reported. It hasn't, so file it with the title \"Reminder texts arrive a day after the class\", the details \"A studio owner says reminder texts for Saturday classes arrive on Sunday morning.\", and the studio Bloom Barre if the app asks for one. Then look it up in the app to check it's there.",
+    "changed": "2026-12-22 re-freeze: B6 split into its file (a), comment (b) and reopen (c) parts, one attempt each, so a part that looks failed can't make the navigator skip an independent part (y31). Wording is the old B6's, part by part."
+   },
+   "B6b": {
+    "user": "support",
+    "as": "Asha, who runs support (in the system she has support access)",
+    "brief": [
+     "Asha runs support. When a studio owner writes in, she searches to see if it's already been reported before filing anything, and she can file issues and comment on them. If a studio owner says a closed issue is back, she can reopen it."
+    ],
+    "task": "On issue #437, \"Booking page shows the class as full when spots are left\", add the comment: The studio owner wrote in again about this on Tuesday.",
+    "changed": "2026-12-22 re-freeze: B6 split into its file (a), comment (b) and reopen (c) parts, one attempt each, so a part that looks failed can't make the navigator skip an independent part (y31). Wording is the old B6's, part by part."
+   },
+   "B6c": {
+    "user": "support",
+    "as": "Asha, who runs support (in the system she has support access)",
+    "brief": [
+     "Asha runs support. When a studio owner writes in, she searches to see if it's already been reported before filing anything, and she can file issues and comment on them. If a studio owner says a closed issue is back, she can reopen it."
+    ],
+    "task": "The studio owner says issue #437, \"Booking page shows the class as full when spots are left\", is back: reopen it. If the app asks for a reason, write: The studio says it started happening again this week.",
+    "changed": "2026-12-22 re-freeze: B6 split into its file (a), comment (b) and reopen (c) parts, one attempt each, so a part that looks failed can't make the navigator skip an independent part (y31). Wording is the old B6's, part by part."
+   }
+  }
+ },
+ "invoicing": {
+  "clock": "2026-12-18T07:00:00Z",
+  "jobs": {
+   "B1": {
+    "user": "",
+    "as": "Mara, who runs the studio",
+    "brief": [
+     "When a milestone is finished, Mara writes an invoice for that client: what the work was, how much of it, at what rate. Then she sends it. She writes two or three a week, often between other things, so it shouldn't take long. She usually finishes one in a sitting, but not always."
+    ],
+    "task": "Do these two things. (1) Write an invoice for Brookside Yoga with two lines: \"Brand guidelines: typography pages\", 3 at $400.00 each, and \"Icon set, twelve icons\", 12 at $45.00 each. Before you send it you get interrupted, so leave it to finish later without sending it. Then come back to it and send it. (2) Mara started an invoice for Orchard Lane Dental earlier and didn't finish it. Finish it: add a line \"Brand identity: follow-up call\", 1 at $150.00, then send it."
+   }
+  }
+ }
+}

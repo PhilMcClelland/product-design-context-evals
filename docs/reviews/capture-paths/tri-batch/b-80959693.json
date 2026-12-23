@@ -1,0 +1,49 @@
+{
+ "06-issue-detail": {
+  "role": "lead",
+  "path": "Find or file tab -> search renewal -> #444 result (nothing shows on that tab) -> Monday overview tab -> #444 detail panel shown",
+  "steps": [
+   {
+    "click": "^Find or file$",
+    "role": "tab"
+   },
+   {
+    "fill": "Search issues",
+    "value": "renewal"
+   },
+   {
+    "wait": 500
+   },
+   {
+    "click": "Members aren.t charged on their renewal date",
+    "role": "button"
+   },
+   {
+    "click": "^Monday overview$",
+    "role": "tab"
+   }
+  ]
+ },
+ "07-wont-do-before": {
+  "role": "engineer",
+  "path": "My work tab -> #466 -> Close as: Won't do -> Why won't it be done? filled (Close issue not pressed; it closes with no further confirm)",
+  "steps": [
+   {
+    "click": "^My work$",
+    "role": "tab"
+   },
+   {
+    "click": "#466 Let clients choose a playlist",
+    "role": "button"
+   },
+   {
+    "select": "^Close as$",
+    "option": "Won't do"
+   },
+   {
+    "fill": "Why won.t it be done",
+    "value": "Studios can already play their own music in class; not something we will build."
+   }
+  ]
+ }
+}

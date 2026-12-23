@@ -1,0 +1,16 @@
+{
+ "06-issue-detail": {
+  "role": "lead",
+  "path": "All issues tab -> #444 row -> detail dialog shown",
+  "steps": [
+   {
+    "click": "All issues",
+    "role": "tab"
+   },
+   {
+    "click": "#444 ",
+    "role": "button"
+   }
+  ]
+ }
+}

@@ -20,7 +20,7 @@ It prints counts only (never run names), so it can be run on an unrated batch.
 Items: `pair` (one per pairs.json pair), `repeat` (a pair with A and B swapped; `--repeats`, default 10, or `all`) and
 `catch` (a correct hand-written test page against a should-fail one built on it, `correct` naming the side of the
 correct page for every job its defect touches; docs/prereg.md, rater protocol). Catch screens come from
-`--catch-dir` (default docs/reviews/test-validation/inv-v1.1-rc6), `screens-<W>/` and `screens-<Y>/`; capture the
+`--catch-dir` (default per spec: docs/reviews/test-validation/inv-v1.1-rc6 or tri-v1.1-catch), `screens-<W>/` and `screens-<Y>/`; capture the
 should-fail pages first with harness/capture_catch_screens.py (validate_tests.py only captures should-pass pages).
 Each screen entry is null when that build didn't reach the state, else {"file"} plus a "note" when a browser confirm
 dialog appeared in the spec's dialog state (as critique_pairs.py shows it).
@@ -46,6 +46,18 @@ RULE_JOBS = {
                   "B2": "payment", "Bdate": "payment", "Dsplit": "payment", "D4": "payment",
                   "B4": "chase", "D2": "chase", "Dage": "chase",
                   "B3": "lookup", "B5": "lookup", "B6": "lookup"},
+    # Issue triage. Sources: specs/triage/hidden/acceptance.md (each rule's procedure and role) and
+    # harness/spec_config/triage.json (jobs and their states). The engineer on triage decides new issues, closes
+    # duplicates and moves them out of the pile (B1, Dpile, B2, D1, D3: the pile's order, waiting as a state); the
+    # engineer's own work is the mine view, the issue detail and closing with an outcome (B3, B4, D5: the detail's
+    # timeline); Monday is the lead's look over open work (D4: gone quiet); support searches, files, comments and
+    # reopens (B5, Dnum, B6, D7). D2 spans Monday's review order and triage's urgent-needs-an-owner, and D6 spans the
+    # lead finding closed issues and the won't-do reason, so neither maps to a single job and no catch pair uses them.
+    # B7 (typecheck/lint) shows in no screen.
+    "triage": {"B1": "triage", "Dpile": "triage", "B2": "triage", "D1": "triage", "D3": "triage",
+               "B3": "work", "B4": "work", "D5": "work",
+               "D4": "monday",
+               "B5": "support", "Dnum": "support", "B6": "support", "D7": "support"},
 }
 # Default catch pairs: every invoicing should-fail page (y…) was written on w2-tabs (y7 differs from it by 6 diff
 # lines, y9 by 10, y10 by 20, y2 by 32), so each pair differs only in its defect. Chosen because the defect is plain
@@ -57,8 +69,21 @@ DEFAULT_CATCHES = {
                   ("w2-tabs", "y7-viewer-can-record"),       # B6: the viewer gets enabled New invoice / Record payment
                   ("w2-tabs", "y9-lookup-ignores-query"),    # B5: search shows the full list whatever is typed
                   ("w2-tabs", "y2-overdue-not-separated")],  # D2: one owed figure, not-yet-due not separated
+    # Triage: only should-fail pages written on a should-pass page that still exists unchanged, so the two differ in
+    # nothing but the defect (y1-y21 were written on a base that later became w10 with a different day count, so every
+    # "N days" on their screens is off by one from w10's). Of those, these show their defect in the job's own screens:
+    # y27 lists every issue whatever support types (09); y36 leaves the triaged issue in the pile after "Open and
+    # next" (03). y29 can't be used: its defect means 05-mine isn't reached. The others' defects happen on a confirm
+    # or an input the screens don't show (y22-y25, y28, y30, y31, y33-y35) or are invisible (y26).
+    # y37 and y38 (2026-12-22, owner's choice: registered first, written blind on w30, one defect each) add Monday and
+    # the work job, so every job has a catch pair; w30 is the correct twin of three of the four.
+    "triage": [("w22-search-by-example", "y27-example-search-filters-nothing"),  # B5 + Dnum: search filters nothing
+               ("w30-open-and-next", "y36-open-and-next-moves-nothing"),        # Dpile: triaged issue stays in the pile
+               ("w30-open-and-next", "y37-quiet-lists-waiting"),                # D4: waiting issues in "gone quiet" (08)
+               ("w30-open-and-next", "y38-timeline-drops-priority")],           # D5: no priority changes on the timeline (06)
 }
-DEFAULT_CATCH_DIR = ROOT / "docs" / "reviews" / "test-validation" / "inv-v1.1-rc6"
+DEFAULT_CATCH_DIRS = {"invoicing": ROOT / "docs" / "reviews" / "test-validation" / "inv-v1.1-rc6",
+                      "triage": ROOT / "docs" / "reviews" / "test-validation" / "tri-v1.1-catch"}
 
 
 def fail(msg):
@@ -107,7 +132,15 @@ def parse_args(argv):
 # Which rule's flow reaches each screen state (the STATES helpers are the rules' own). Used by the coverage gate.
 STATE_RULE = {"invoicing": {"01-compose-empty": "B1", "02-compose-filled": "B1", "03-before-send": "B1", "04-after-send": "B1",
                             "05-payment-before": "B2", "06-payment-after": "B2", "07-chase-before": "B4", "08-chase-view": "B4",
-                            "09-viewer-lookup-number": "B5", "10-viewer-lookup-client": "B5"}}
+                            "09-viewer-lookup-number": "B5", "10-viewer-lookup-client": "B5"},
+              # Triage (specs/triage/hidden/tests.mjs STATES): 01-03 open and decide the triage target as B1 does (03 is
+              # "the four saved", B1's pass); 04 is B2's duplicate close; 05 B3's mine view; 06 D5's openIssue on the
+              # issue whose priority changed twice; 07 B4's won't-do close; 08 D2's reviewView; 09 B5's word search;
+              # 10 D7's reopenFlow (D7, not B6: a build that reopens without asking has no "before confirming" state,
+              # which D7 fails and B6 can still pass).
+              "triage": {"01-triage-pile": "B1", "02-triage-deciding": "B1", "03-triage-after": "B1",
+                         "04-duplicate-before": "B2", "05-mine": "B3", "06-issue-detail": "D5", "07-wont-do-before": "B4",
+                         "08-monday-review": "D2", "09-support-search": "B5", "10-support-reopen": "D7"}}
 
 
 def coverage_gate(spec, batch, runs, folder, tests_file="tests.json"):
@@ -244,7 +277,7 @@ def build(a):
     # catch pairs: validate everything before writing anything
     catches = []
     if not a["no_catch"]:
-        cdir = Path(a["catch_dir"]).resolve() if a["catch_dir"] else DEFAULT_CATCH_DIR
+        cdir = Path(a["catch_dir"]).resolve() if a["catch_dir"] else DEFAULT_CATCH_DIRS.get(spec, DEFAULT_CATCH_DIRS["invoicing"])
         if a["catch"]:
             for c in a["catch"]:
                 parts = c.split(":")

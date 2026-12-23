@@ -1,0 +1,70 @@
+{
+ "01-triage-pile": {
+  "role": "engineer",
+  "path": "Triage nav button -> Needs triage list",
+  "steps": [
+   {
+    "click": "^Triage$"
+   }
+  ]
+ },
+ "02-triage-deciding": {
+  "role": "engineer",
+  "path": "Triage -> #473 -> Type Bug, Priority Medium, Part of the app Booking, Owner Mina (still New, Mark open not pressed)",
+  "steps": [
+   {
+    "click": "^Triage$"
+   },
+   {
+    "click": "#473 "
+   },
+   {
+    "select": "^Type",
+    "option": "Bug"
+   },
+   {
+    "select": "^Priority",
+    "option": "Medium"
+   },
+   {
+    "select": "Part of the app",
+    "option": "Booking"
+   },
+   {
+    "select": "^Owner",
+    "option": "Mina"
+   }
+  ]
+ },
+ "03-triage-after": {
+  "role": "engineer",
+  "path": "Triage -> #473 -> Type Bug, Priority Medium, Part Booking, Owner Mina -> Mark open (leaves triage list)",
+  "steps": [
+   {
+    "click": "^Triage$"
+   },
+   {
+    "click": "#473 "
+   },
+   {
+    "select": "^Type",
+    "option": "Bug"
+   },
+   {
+    "select": "^Priority",
+    "option": "Medium"
+   },
+   {
+    "select": "Part of the app",
+    "option": "Booking"
+   },
+   {
+    "select": "^Owner",
+    "option": "Mina"
+   },
+   {
+    "click": "Mark open"
+   }
+  ]
+ }
+}

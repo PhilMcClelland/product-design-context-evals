@@ -1,0 +1,31 @@
+{
+ "04-duplicate-before": {
+  "role": "engineer",
+  "path": "File an issue tab -> type title words -> #477 in Already reported? list -> Outcome: Duplicate of another issue -> Issue number it duplicates: 456 (Close issue not pressed; it closes with no further confirm)",
+  "steps": [
+   {
+    "click": "^File an issue$",
+    "role": "tab"
+   },
+   {
+    "fill": "^Title",
+    "value": "Cancelled class notify waitlist"
+   },
+   {
+    "wait": 600
+   },
+   {
+    "click": "#477 Cancelled class",
+    "role": "button"
+   },
+   {
+    "select": "Choose an outcome",
+    "option": "Duplicate of another issue"
+   },
+   {
+    "fill": "Issue number it duplicates",
+    "value": "456"
+   }
+  ]
+ }
+}

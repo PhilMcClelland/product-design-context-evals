@@ -1,0 +1,2 @@
+pairs 333; misses 1
+SHOULD-PASS triage/w27-close-only-after-triage/B2: ['handle', 'handle', 'handle'] | ['#477 not closed', '#477 not closed', '#477 not closed']

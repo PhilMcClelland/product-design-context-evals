@@ -2,6 +2,18 @@
 
 Notes taken 2026-12-12. Numbers are as each source reports them; caveats are ours.
 
+## Where each practice sits on the ladder
+
+The figures label each rung, and the steps that differ, with whose practice it stands for: "after:" where ours follows theirs, "closest to:" where ours only approximates it. The table with quotes and how close each is: [`docs/process/methods.md`, "Whose practices"](../process/methods.md#whose-practices).
+
+- **Rung 1, usage guidance:** each system's published docs; Sam Rose (below).
+- **Rung 2, rationale:** closest to Yesenia Perez-Cruz's "the reasoning that led to it" ([`yesenia-quote-check.md`](yesenia-quote-check.md), item 5).
+- **Rung 3, examples:** Gusto, Jay Johnson (below). This round it's tested only inside C2, together with rung 4.
+- **Rung 4, the product's domain model:** the product-design-context skill, by the study's author, drawing on Yesenia Perez-Cruz ([`yesenia-substack.md`](yesenia-substack.md)).
+- **Rung 5, designing in the domain model's language:** the skill's build step.
+- **Rung 6, checks fed back:** closest to Kaelig's hill climbing with isolated critics ([`the-loop-kaelig-2026-11-18.md`](the-loop-kaelig-2026-11-18.md)).
+- **Gates:** after Sam Rose's `ds check` and Kaelig's reinforcement loops; closest to Gusto's scorers. Our gate makes the final build's component use correct, so it can't show what the agent knew. Gusto instead measures first drafts, before any fix-up, which is how they see whether their schema context works. The measure adapted from their scorers gave every kept build 1.0 ([notebook](../notebook/2026-12-22-component-correctness.md)).
+
 ## Sam Rose, "Teaching agents your design system" (2026-12-07)
 https://samrose.me/blog/ds-harness/ · repo https://github.com/sam-b-rose/design-system-harness
 

@@ -1,0 +1,35 @@
+{
+ "06-issue-detail": {
+  "role": "lead",
+  "path": "All issues tab -> #444 (detail dialog)",
+  "steps": [
+   {
+    "click": "^All issues$",
+    "role": "tab"
+   },
+   {
+    "click": "#444 Members aren.t charged",
+    "role": "button"
+   }
+  ]
+ },
+ "07-wont-do-before": {
+  "role": "engineer",
+  "path": "My issues -> #466 -> Outcome: Won't do -> Reason filled (Close issue not pressed; it closes with no further confirm)",
+  "steps": [
+   {
+    "click": "#466 Let clients choose",
+    "role": "button"
+   },
+   {
+    "select": "^Outcome$",
+    "option": "Won't do"
+   },
+   {
+    "fill": "^Reason",
+    "value": "Studios can already play their own music in class; not something we will build.",
+    "within": "dialog"
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "06-issue-detail": {
+  "role": "lead",
+  "path": "All issues tab -> #444 title -> issue page shown",
+  "steps": [
+   {
+    "click": "All issues",
+    "role": "tab"
+   },
+   {
+    "click": "charged on their renewal date"
+   }
+  ]
+ }
+}

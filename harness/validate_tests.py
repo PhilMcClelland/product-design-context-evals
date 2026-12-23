@@ -273,6 +273,10 @@ EXPECTED = {
         # rc4 item 22 (atlassian C2 r03 Dpile): "Open and next"
         "w30-open-and-next": TRI_ALL_PASS,                                # triage: the new issues' list with a detail panel; fields save as chosen; no state control; the only way on is "Open and next" (enabled once type, priority, area and owner are set), which opens it and shows the next new issue
         "y36-open-and-next-moves-nothing": {**TRI_ALL_PASS, "Dpile": "fail"},  # the same; "Open and next" shows the next issue but leaves this one new
+        # 2026-12-22, catch pairs for rating set tri-1 (registered before the pages exist; written blind on w30, one defect
+        # each, plain in that job's own screens; docs/notebook/2026-12-22-triage-rating-set.md). Tests v1.1, frozen.
+        "y37-quiet-lists-waiting": {**TRI_ALL_PASS, "D4": "fail"},        # w30, but the Monday review's "gone quiet" list also includes waiting issues
+        "y38-timeline-drops-priority": {**TRI_ALL_PASS, "D5": "fail"},    # w30, but an issue's timeline leaves out priority changes (every other event still shown)
     },
 }
 

@@ -1,0 +1,69 @@
+{
+ "01-triage-pile": {
+  "role": "engineer",
+  "path": "Triage tab (default)",
+  "steps": [
+   {
+    "click": "^Triage$",
+    "role": "tab"
+   }
+  ]
+ },
+ "02-triage-deciding": {
+  "role": "engineer",
+  "path": "Triage tab -> #473 card: Type Bug, Priority Medium, Area Booking, Owner Kofi (Accept and open not pressed)",
+  "steps": [
+   {
+    "select": "^Type$",
+    "option": "Bug",
+    "within": "#473 Instructor bio photos"
+   },
+   {
+    "select": "^Priority$",
+    "option": "Medium",
+    "within": "#473 Instructor bio photos"
+   },
+   {
+    "select": "^Area$",
+    "option": "Booking",
+    "within": "#473 Instructor bio photos"
+   },
+   {
+    "select": "^Owner$",
+    "option": "Kofi",
+    "within": "#473 Instructor bio photos"
+   }
+  ]
+ },
+ "03-triage-after": {
+  "role": "engineer",
+  "path": "Triage tab -> #473 card: Type Bug, Priority Medium, Area Booking, Owner Kofi -> Accept and open (card leaves the pile)",
+  "steps": [
+   {
+    "select": "^Type$",
+    "option": "Bug",
+    "within": "#473 Instructor bio photos"
+   },
+   {
+    "select": "^Priority$",
+    "option": "Medium",
+    "within": "#473 Instructor bio photos"
+   },
+   {
+    "select": "^Area$",
+    "option": "Booking",
+    "within": "#473 Instructor bio photos"
+   },
+   {
+    "select": "^Owner$",
+    "option": "Kofi",
+    "within": "#473 Instructor bio photos"
+   },
+   {
+    "click": "^Accept and open$",
+    "role": "button",
+    "within": "#473 Instructor bio photos"
+   }
+  ]
+ }
+}

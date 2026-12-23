@@ -1,35 +1,34 @@
 {
- "about": "The build pipeline's stages and their contracts, declared once. harness/pipeline_view.py draws the board from this file plus the run folders; nothing here executes anything. Kinds: computational (a deterministic check), agent (a sandboxed agent with fixed context and prompt), human (a person's judgement). 'done_when' is the file (relative to the run folder) whose presence means the stage finished.",
- "per_build": [
-  {
-   "id": "prepare",
-   "title": "Prepare workspace",
+ "about": "Prose contracts for the build pipeline's steps, keyed by step name (stages/<n>-<step>/ in a run folder). Which steps each condition runs, in what order, and whether a check gates or measures come from conditions/*.json only; harness/pipeline_view.py --check (CI) fails when this file and the conditions disagree. Kinds: computational (deterministic code), agent (a sandboxed agent with fixed context and prompt), human (a person's judgement).",
+ "per_build": {
+  "assemble": {
+   "title": "Assemble workspace",
    "kind": "computational",
-   "summary": "Copy the system's scaffold, the spec's mock API and the condition's context (system docs, published guidance, product semantics, canonical) into a fresh workspace; record what was placed and which layers it adds up to. What each condition places is declared in conditions/<id>.json (context).",
+   "summary": "Copy the system's scaffold, the spec's mock API and the condition's declared context into a fresh workspace; fix the prompt as the brief, verbatim; record what was placed and how big it is.",
    "inputs": [
     "spec (brief, data, semantics)",
-    "system (scaffold, C1 docs, guidance citation)",
-    "condition"
+    "system (scaffold, kit, guidance citation)",
+    "the condition's context"
    ],
    "outputs": [
     "workspace",
-    "placed.json (sha256 per file, layers)"
+    "placed.json (sha256 per file, layers)",
+    "context-size.json (estimated tokens per context input)",
+    "prompt.md"
    ],
    "checks": [
     "leak gate: no hidden fact or lab word in anything the builder sees",
     "cited guidance verified file by file"
    ],
-   "done_when": "placed.json",
-   "script": "harness/prepare.py"
+   "script": "harness/stages/assemble.py → harness/prepare.py"
   },
-  {
-   "id": "build",
-   "title": "Build (agent)",
+  "build": {
+   "title": "Build",
    "kind": "agent",
-   "summary": "A fresh Claude Code agent in a container with an empty home builds the page from the brief alone, with only the condition's context in its workspace.",
+   "summary": "A fresh Claude Code agent in a container with an empty home builds the app from the brief alone, with only the condition's context in its workspace.",
    "inputs": [
     "workspace",
-    "brief.md (the prompt)"
+    "the brief (the prompt)"
    ],
    "outputs": [
     "the agent's diff",
@@ -41,65 +40,116 @@
     "audit of attempts outside the workspace",
     "bundled skills denied"
    ],
-   "done_when": "transcript.jsonl",
-   "script": "harness/run_build.py → agent_env.py"
+   "script": "harness/stages/build.py → agent_env.py"
   },
-  {
-   "id": "checks",
-   "title": "Checks (gate / measure)",
+  "check-api_gate": {
+   "title": "API-coverage check",
    "kind": "computational",
-   "summary": "Every arm, before measuring: the API-coverage gate (each job the brief names must reference its API function in the builder's own code; if not, the builder's session is resumed once with a fixed message naming the missing job), then the AI-tells scan and the design-context --ui check in measure mode (record only). Modes are declared per condition in conditions/<id>.json.",
+   "summary": "Each job the brief names must reference its API function in the builder's own code. Where the condition gates this check, a missing job gets one resume of the builder's session with a fixed message naming only that job.",
    "inputs": [
     "built workspace",
-    "harness/spec_config/<spec>.json gate_api",
-    "conditions/<id>.json check_modes"
+    "harness/spec_config/<spec>.json gate_api"
    ],
    "outputs": [
-    "stages/<n>-check-<name>/result.json (before, resumed, after)",
-    "stages/<n>-check-api_gate/resume.jsonl when it resumed"
+    "result.json (before, resumed, after)",
+    "resume.jsonl when it resumed"
    ],
    "checks": [
-    "harness/conditions.py --check: arms differ only in context, check modes and the review stage"
+    "comments stripped; src/api and src/canonical never count"
    ],
-   "done_when": "stages/4-check-design_context_ui/stage.json",
-   "script": "harness/stages/check.py"
+   "script": "harness/checks/api_gate.py"
   },
-  {
-   "id": "measure",
+  "check-render_gate": {
+   "title": "Render check",
+   "kind": "computational",
+   "summary": "The built app is loaded headless and every visible button and tab is pressed once on a fresh load. Fails only on a blank page, a covered tab or nav control, or a selected tab with an empty panel; errors and silent refusals are recorded, never decisive.",
+   "inputs": [
+    "built workspace"
+   ],
+   "outputs": [
+    "result.json",
+    "render-measures.json"
+   ],
+   "checks": [
+    "built outside the workspace (never its dist/)",
+    "a resume carries one fixed message, no product or design rule"
+   ],
+   "script": "harness/checks/render_gate.py → render_gate.mjs"
+  },
+  "check-checks_gate": {
+   "title": "Typecheck and lint check",
+   "kind": "computational",
+   "summary": "The workspace's own npm run typecheck and npm run lint, run last so they check the code after any earlier resume.",
+   "inputs": [
+    "built workspace"
+   ],
+   "outputs": [
+    "result.json"
+   ],
+   "checks": [
+    "same commands B7 scores"
+   ],
+   "script": "harness/checks/checks_gate.py"
+  },
+  "check-ai_tells": {
+   "title": "AI-tells scan",
+   "kind": "computational",
+   "summary": "Scans the build's copy and styling for the AI tells the skill lists.",
+   "inputs": [
+    "built workspace"
+   ],
+   "outputs": [
+    "result.json"
+   ],
+   "checks": [
+    "the skill's pinned tells list"
+   ],
+   "script": "harness/checks/ai_tells.py"
+  },
+  "check-design_context_ui": {
+   "title": "design-context --ui check",
+   "kind": "computational",
+   "summary": "The skill's own UI check; skips cleanly unless docs/design/product-model.md has a Glossary, which no current spec's semantics have.",
+   "inputs": [
+    "built workspace"
+   ],
+   "outputs": [
+    "result.json (or skip reason)"
+   ],
+   "checks": [
+    "skip recorded with its reason"
+   ],
+   "script": "harness/checks/design_context_ui.py"
+  },
+  "measure": {
    "title": "Measure",
    "kind": "computational",
-   "summary": "Snapshot the build without changing it: typecheck, lint and build; the AI-tells scan; the diff's checksum.",
+   "summary": "Snapshot the build as it stands after the build and its checks, without changing it: diff, typecheck, lint, build, AI-tells scan, screenshots.",
    "inputs": [
     "built workspace"
    ],
    "outputs": [
     "pass-0/checks.json",
-    "pass-0/diff.patch"
+    "pass-0/diff.patch",
+    "pass-0/screens/"
    ],
    "checks": [
     "typecheck",
     "lint (deny warnings)",
     "build",
-    "AI-tells scan",
     "diff checksum (integrity)"
    ],
-   "done_when": "pass-0/checks.json",
-   "script": "harness/run_build.py measure()"
+   "script": "harness/stages/measure.py"
   },
-  {
-   "id": "review",
-   "title": "Review loop (C3, C4)",
+  "review_loop": {
+   "title": "Review loop",
    "kind": "agent",
-   "only": [
-    "C3",
-    "C4"
-   ],
-   "summary": "A reviewer agent with fresh context sees only the diff, screenshots, the AI-tells list, the brief's named jobs and (C4) the design docs; it flags BLOCKING findings, the builder fixes them, up to three passes.",
+   "summary": "A reviewer agent with fresh context sees the diff, screenshots, the AI-tells list, the brief's named jobs and, where the condition says so, the design docs. It flags BLOCKING findings, the builder fixes them, then the build is re-measured, up to the condition's pass limit.",
    "inputs": [
     "diff",
     "screenshots",
-    "design docs (C4)",
-    "the brief's jobs"
+    "the brief's jobs",
+    "design docs (when reviewer_gets_design_docs)"
    ],
    "outputs": [
     "review/pass-N/review.md",
@@ -107,127 +157,139 @@
    ],
    "checks": [
     "BLOCKING only for a job the brief names (skill b074161)",
-    "stops when a pass finds nothing new",
-    "adversarial check (measurement only, invoicing on): a fresh agent tries to disprove each BLOCKING finding; survivors recorded, cost kept out of the build's cost"
+    "stops when a pass finds nothing new"
    ],
-   "done_when": "review/passes.json",
-   "script": "harness/verify_loop.py"
+   "script": "harness/stages/review_loop.py → verify_loop.py"
   },
-  {
-   "id": "tests",
-   "title": "Hidden tests",
+  "score": {
+   "title": "Score",
    "kind": "computational",
-   "summary": "Playwright tests the builder never saw: B-rules from the brief, D-rules held back for the semantics, S-rules for uptake. They find things by role and name only.",
+   "summary": "Hidden Playwright tests the builder never saw run on the final snapshot (B-rules from the brief, D-rules held back for the semantics, S-rules for uptake), by role and name only; integrity re-hash; scores.json and cost.json.",
    "inputs": [
-    "built page",
+    "final snapshot",
     "facts.json (seeded discriminators)",
     "frozen clock, America/Toronto, en-CA"
    ],
    "outputs": [
-    "tests.json (each rule: pass / fail / handle, with evidence)"
-   ],
-   "checks": [
-    "protocol stamp (version, tests commit, timezone, locale)",
-    "validated against blind should-pass and should-fail pages before freezing"
-   ],
-   "done_when": "tests.json",
-   "script": "harness/run_tests.mjs + specs/<spec>/hidden/tests.mjs"
-  },
-  {
-   "id": "capture",
-   "title": "Capture screens",
-   "kind": "computational",
-   "summary": "Reach each judged state with the tests' own steps and photograph it; walkthrough mode also frames every control pressed on the way.",
-   "inputs": [
-    "built page",
-    "the tests' STATES"
-   ],
-   "outputs": [
-    "screens/*.png",
-    "screens.json (reached, asked, via, steps, axe)"
-   ],
-   "checks": [
-    "axe accessibility scan",
-    "screens consistent with test results"
-   ],
-   "done_when": "screens/screens.json",
-   "script": "harness/screenshot.mjs"
-  },
-  {
-   "id": "done",
-   "title": "Recorded",
-   "kind": "computational",
-   "summary": "Scores, cost and the manifest are written; the run is complete and immutable.",
-   "inputs": [
-    "everything above"
-   ],
-   "outputs": [
-    "manifest.json",
+    "tests.json",
     "scores.json",
     "cost.json"
    ],
    "checks": [
-    "integrity re-hash",
-    "check_runs.py: runs are never edited or moved"
+    "protocol stamp (version, tests commit, timezone, locale)",
+    "measuring never changes what was measured"
    ],
-   "done_when": "manifest.json",
-   "script": "harness/run_build.py"
+   "script": "harness/stages/score.py → run_tests.mjs"
   }
- ],
+ },
  "per_batch": [
   {
-   "id": "judge",
-   "title": "Judges (agent)",
+   "id": "byeye",
+   "title": "Blind by-eye check",
    "kind": "agent",
-   "summary": "Opus, blind, sees only the brief and captioned screenshots: an absolute score per build and a pick per pair (also with sides swapped).",
+   "summary": "Agents with a browser, opaque ids and the states' definitions in the brief's words only (no source, no context files) check whether a person can reach each screen the tests couldn't; each 'can' carries a click path replayed from a fresh load.",
    "inputs": [
-    "screens",
-    "brief",
-    "rubric"
+    "running builds",
+    "worklist of opaque ids and states"
    ],
    "outputs": [
-    "judge/*.json",
-    "pairwise/*.json"
+    "can / cannot verdicts with click paths"
    ],
    "checks": [
-    "refuses missing or inconsistent screens",
-    "lab-vocabulary guard",
-    "pinned model"
+    "opaque ids only",
+    "one browser each"
    ],
-   "done_glob": "*/judge/*.json"
+   "done_glob": ""
   },
   {
-   "id": "critique",
-   "title": "Critique (Phil)",
-   "kind": "human",
-   "summary": "Blind pairs within one system: each of the brief's jobs as a narrative, both builds' paths side by side, a pick per job and overall.",
+   "id": "agentnav",
+   "title": "Agent navigator",
+   "kind": "agent",
+   "summary": "A frozen Haiku navigator tries each validated job on the running app, mouse first, three reps per build and job; a rep passes by code, never by the navigator's words; 2 of 3 passes the job. Exploratory, decides nothing.",
    "inputs": [
-    "pairs.json",
-    "walkthrough captures"
+    "running builds",
+    "harness/agentnav/jobs.json"
    ],
    "outputs": [
-    "critique-pairs.jsonl / phil-pairs.jsonl"
+    "per (build, job) pass/fail"
+   ],
+   "checks": [
+    "frozen config hashed in frozen.json",
+    "validated on should-fail pages"
+   ],
+   "done_glob": ""
+  },
+  {
+   "id": "capture",
+   "title": "Screen capture + coverage gate",
+   "kind": "computational",
+   "summary": "Each judged state is reached with the tests' own steps (or a blind by-eye click path, marked) and photographed. The exporter refuses a rating set with a capture miss or an unresolved gap, and asks a job only when both builds show it.",
+   "inputs": [
+    "built pages",
+    "the tests' states",
+    "by-eye paths"
+   ],
+   "outputs": [
+    "screens-*/",
+    "the rating set"
+   ],
+   "checks": [
+    "axe accessibility scan",
+    "no pair shows a build against a blank"
+   ],
+   "done_glob": ""
+  },
+  {
+   "id": "rating",
+   "title": "Blind pairwise rating",
+   "kind": "human",
+   "summary": "Raters see two builds of one system side by side, walk each job's screens, then make one overall pick on a five-point A/B scale. Catch pairs and swapped repeats are mixed in.",
+   "inputs": [
+    "the rating set (opaque ids)"
+   ],
+   "outputs": [
+    "picks (critique site)",
+    "*-pairs.jsonl"
    ],
    "checks": [
     "opaque ids only",
     "left/right as drawn",
-    "same pairs as the pairwise judge"
+    "same pairs for every rater"
    ],
    "done_glob": "*-pairs.jsonl"
   },
   {
-   "id": "analysis",
-   "title": "Analysis",
+   "id": "vetting",
+   "title": "Vetting",
    "kind": "computational",
-   "summary": "Per-arm tables, uptake by layer, κ for judges against Phil, adherence, the mode-control probe, flips between test versions.",
+   "summary": "A rater counts only if they got at least two thirds of the catch pairs they reached right and were consistent on every repeat. Reads catch pairs and repeats only, never which side is which condition.",
    "inputs": [
-    "all run records"
+    "picks",
+    "catch pairs",
+    "repeats"
+   ],
+   "outputs": [
+    "vetted.json"
+   ],
+   "checks": [
+    "worked examples in CI"
+   ],
+   "done_glob": ""
+  },
+  {
+   "id": "analysis",
+   "title": "Tally and analysis",
+   "kind": "computational",
+   "summary": "The registered tally (exact binomial on untied overall picks), completion three ways, cost per condition, κ for any model judge against the raters. Regenerated from runs/, never hand-edited.",
+   "inputs": [
+    "all run records",
+    "vetted picks"
    ],
    "outputs": [
     "results/<batch>/"
    ],
    "checks": [
-    "regenerated from runs/, never hand-edited"
+    "refuses to run without vetting"
    ],
    "done_glob": ""
   }

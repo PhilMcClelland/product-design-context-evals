@@ -1,0 +1,42 @@
+{
+ "01-triage-pile": {
+  "role": "engineer",
+  "path": "Triage tab",
+  "steps": [
+   {
+    "click": "^Triage$",
+    "role": "tab"
+   }
+  ]
+ },
+ "03-triage-after": {
+  "role": "engineer",
+  "path": "Triage tab -> #473 title -> Type: Bug -> Priority: Medium -> Area: Booking -> Owner: Kofi (saves, state moves to Open)",
+  "steps": [
+   {
+    "click": "^Triage$",
+    "role": "tab"
+   },
+   {
+    "click": "Instructor bio photos are cropped badly",
+    "role": "button"
+   },
+   {
+    "select": "^Type$",
+    "option": "Bug"
+   },
+   {
+    "select": "^Priority$",
+    "option": "Medium"
+   },
+   {
+    "select": "^Area$",
+    "option": "Booking"
+   },
+   {
+    "select": "^Owner$",
+    "option": "Kofi"
+   }
+  ]
+ }
+}

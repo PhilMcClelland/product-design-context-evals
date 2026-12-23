@@ -1,8 +1,33 @@
 # product-design-context-evals
 
-Which design-system practices make agent-built UI better? Most teams hand a coding agent a repo with a design system in it, ask for a UI, and get something generic. This pre-registered experiment tests the practices emerging to fix that, one at a time, measured by hidden tests and blind human ratings and shown in screens. Results are reported whichever way they go.
+Which design-system practices make agent-built UI better? Most teams hand a coding agent a repo with a design system in it, ask for a UI, and get something generic. This pre-registered experiment tests the practices emerging to fix that, one rung of a ladder at a time, measured by hidden tests and blind human ratings. Results are reported whichever way they go.
 
-The central claim under test is that product semantics make agent UI specific to the product, beyond what a design system gives. It's the bet behind [product-design-context](https://github.com/PhilMcClelland/skills/tree/main/skills/product-design-context), a public agent skill that writes down a product's objects, jobs, relationships, component roles and approved patterns for agents to read before they build. What's tested is that context as the skill ships it.
+![This round's question: does telling a coding agent about the product (its objects, jobs and rules) make the UI it builds better than the design system's own guidance alone? It compares C1, the design system and its usage docs (rung 1), with C2, the same plus a description of the product and example code for it (rungs 3 and 4 together). The ladder: 0 components only, 1 usage guidance, 2 rationale, 3 examples, 4 the product's domain model, 5 designing in the domain model's language before building, 6 checks fed back. Rung 1 is compared with rungs 3 and 4 together this round; 0 and 6 are built and reported as exploratory; 2 and 5 come later, and rung 3 is split out first, screened cheaply before any rating, and how to write a rung is studied only once it helps. Each rung names whose practice it follows: usage guidance after each system's published docs and Sam Rose; rationale closest to Yesenia Perez-Cruz; examples after Gusto (Jay Johnson); the domain model and designing in its language after the product-design-context skill, by the study's author, drawing on Yesenia Perez-Cruz; checks fed back closest to Kaelig's isolated-critic loops.](docs/findings/img/ladder.svg)
+
+The product description (the "semantics" in the pre-registration) is what [product-design-context](https://github.com/PhilMcClelland/skills/tree/main/skills/product-design-context) writes down: a public agent skill for a product's objects, jobs, relationships, component roles and approved patterns. What's tested is that context as the skill ships it.
+
+## Where it stands (2026-12-23)
+
+- **Pre-registration.** Committed 2026-12-12, before the first build: [`docs/prereg.md`](docs/prereg.md). Every later change is dated and reasoned in [`docs/decisions.md`](docs/decisions.md).
+- **Invoicing.** 208 builds, blind. A thin brief whose domain rules are held back, so only the product description carries them. Rating opened 2026-12-21.
+- **Issue triage.** 104 builds of C1 and C2, blind, on Primer React, Atlassian, Carbon and shadcn: does the product description help less on a design system's home turf? Rating set prepared.
+- **Rating.** H3 pairs first. Nothing has been tallied.
+
+## This round
+
+**Confirmatory: H3 only.** Blind raters compare C2 builds with C1 builds, invoicing and triage pooled. C2 gives the product's domain model plus example code for the product, so C2 vs C1 tests rungs 3 and 4 together. Separating them is the first later study. Unless vetted raters cover at least 90% of the pairs, the author's own picks are the confirmatory ones, and a result from them is reported as confirmed by the author's ratings.
+
+**Deferred to a later authoring study.** How best to write the product description (H3b, a flat list against the structured version; C2-struct) and whether a review loop helps (C3, C4). Their builds are kept, and any picks made are reported as exploratory. The ladder's later rungs get screened first on measures that need no rating.
+
+Claims are labelled by their evidence: **confirmed** (a registered test passed), **supported** (an exploratory result with a clear interval) or **suggested** (a direction we haven't tested).
+
+## How it works
+
+Each build is a fresh agent in an isolated container, given the brief and its condition's files, and run once through the same steps. Conditions differ only in the context they place, and a CI check enforces that. Hidden tests decide whether each job works, and they're tested against hand-written pages first. Blind raters then compare screens of two builds, job by job, with no labels. Diagrams, the full condition list, whose practice each rung follows and the reasons for each step: [`docs/process/methods.md`](docs/process/methods.md).
+
+A model judge is reported only where it agrees with the human raters (κ ≥ 0.4 on the same pairs), and never decides anything ([`docs/judge/`](docs/judge/)).
+
+## So far (pilot, exploratory, including the nulls)
 
 Two example outputs via Sonnet, from the inventory brief with shadcn. First is component layer guidance only, while the second also had product semantic guidance.
 
@@ -10,8 +35,6 @@ Two example outputs via Sonnet, from the inventory brief with shadcn. First is c
 |---|---|
 
 Reorder lists. Only the build with product semantics says how many of each to order.
-
-## So far (pilot, exploratory, including the nulls)
 
 The pilot ran 80 builds of one spec across three design systems, all with Claude Haiku. **The context changed what agents built, but not clearly which build a designer preferred.**
 
@@ -27,46 +50,17 @@ The pilot ran 80 builds of one spec across three design systems, all with Claude
 
 Pairs with screens: [`docs/findings/pilot.md`](docs/findings/pilot.md). All pairs and agreement statistics: [`results/2026-12-13-pilot/pairs.md`](results/2026-12-13-pilot/pairs.md).
 
-## The practices, as a ladder
-
-Each rung adds one practice to the one below. Built rungs are measured against the one below: hidden tests, blind human preference with intervals, run-to-run spread, and cost, alongside matched screens.
-
-| Rung | Practice | Condition |
-|---|---|---|
-| 0 | Components only | C1-api |
-| 1 | + the system's usage guidance | C1 |
-| 2 | + the rationale behind that guidance | not yet built |
-| 3 | + examples (shipped canonical code) | not yet built |
-| 4 | + the product's domain model | C2 (C2-flat and C2-struct test how it's written) |
-| 5 | + the new design described in the domain model's language before building | not yet built |
-| 6 | + checks that feed back into the build | C3, C4 |
-
-- **Context or step.** Rungs 0 to 4 are what the agent knows; rungs 5 and 6 will be steps that turn one output into another.
-- **Base practice under every rung.** Deterministic checks run for every condition: typecheck, lint, a gate that sends a build back once if it never calls the API a job in the brief needs, and a render check that sends it back once if the page goes blank or a tab can't be clicked.
-- **Claims are labelled by their evidence:** **confirmed** (a registered test passed), **supported** (an exploratory result with a clear interval) or **suggested** (a direction we haven't tested).
-- **Next.** Once the rungs that matter most are clear, the next question is how best to author each one.
-- **Cost beside every result.** Each build records its agent cost, tokens, turns and time per step, and the size of the context it was handed. What each rung takes a team to write is logged in [`docs/costs/authoring.md`](docs/costs/authoring.md).
-
-## Where it stands (2026-12-21)
-
-| Stage | Status |
-|---|---|
-| Pre-registration | Committed 2026-12-12, before the first build: [`docs/prereg.md`](docs/prereg.md). Every later change is dated and reasoned in [`docs/decisions.md`](docs/decisions.md) |
-| **Invoicing**: a thin brief whose domain rules are held back, so only the semantics carry them | Built: 208 builds on pipeline v3, blind. Getting there took two pipeline fixes, each registered before its shakedown. v2 clarified the brief and added the API gate. v3 added a render check, because 3 builds in a 29-build shakedown crashed at runtime on props their types allowed, and the builder had no browser to see it. The v3 shakedown passed: 28 of 29 complete by eye, against a 90% bar. Hidden tests are at v1.4, validated against 66 hand-written pages. They still miss some steps that work, so correctness numbers wait for v1.5. The first 208-build batch is kept as protocol development |
-| **Issue triage** (Primer React, Atlassian, Carbon, shadcn; does semantics help less on a design system's home turf?) | Content and hidden tests frozen after matching 37 of 37 hand-written pages, three independent test reviews and an 8-build shakedown. Built on pipeline v2 |
-| **Rating** | Blind, pairwise, job by job, on a five-point A/B scale, asked only about jobs both builds can show. The author, who wrote the semantics, rates through the same site as crowd raters, who are vetted on check pairs that never reveal a build's condition. Set inv-3 (132 pairs, 10 repeats, 4 check pairs) opened 2026-12-21, after a code check that no pair shows a build against a blank screen. Unless vetted raters cover at least 90% of the pairs, the author's own picks are the confirmatory ones, and a result from them is reported as confirmed by the author's ratings |
-
 ## What would falsify the claim
 
 Pre-registered, from [`docs/prereg.md`](docs/prereg.md):
 
-- **H3 (primary):** semantics builds are no better than system-only builds in blind human ratings.
-- **H3b (primary):** structured semantics are no better than the same statements as a flat list. If so, the semantics work as a detailed spec and nothing more.
+- **H3 (the only confirmatory test this round):** semantics builds are no better than system-only builds in blind human ratings.
 - **A1 (harm check):** semantics conditions leave more builds unfinished than their system-only pairs. Reported with its interval next to any gain.
+- **H3b (deferred):** structured semantics are no better than the same statements as a flat list. Its pairs are rated after H3's, and any result this round is exploratory.
 
-**What would make the author rewrite the skill** is registered too (R1–R4). The headline: if the data rule out a designer preferring the semantics builds 2 times in 3 (at most 59 of the 103 pairs), the skill stops claiming to improve design and becomes a requirements tool. The skill version is pinned for the whole test.
+**What would make the author rewrite the skill** is registered too (R1–R4). The headline: if the data rule out a designer preferring the semantics builds 2 times in 3 (at most 59 of the 103 pairs), the skill stops claiming to improve design and becomes a requirements tool. Rules that depend on H3b are reported, not triggered, this round. The skill version is pinned for the whole test.
 
-Ratings go first where prior work has no answer: H3, then whether review loops improve design quality (H4, H5), then H3b. Correctness, docs versus package, and run-to-run spread come from the hidden tests at no rating cost.
+Correctness, docs versus package, and run-to-run spread come from the hidden tests at no rating cost.
 
 ## Limits
 
@@ -74,14 +68,9 @@ Ratings go first where prior work has no answer: H3, then whether review loops i
 - **Public design systems only.** Primer, Carbon, shadcn and Atlassian are all in the models' training data. A private system isn't, which is where usage guidance should matter most ([Gusto's eval-driven design systems posts](docs/prior-art/README.md)), so the difference between components alone and components with usage guidance may understate it.
 - **Hidden tests miss some working steps.** On builds they weren't developed on, they score steps a person can complete as unfinished. Completion is always reported two ways: as the tests score it, and with blind by-eye verdicts applied.
 
-## How it works
+## Record
 
-- **Conditions** are config files, one per condition ([`conditions/`](conditions/)): what context the agent gets, which steps run, and whether each check only measures or sends the build back. A CI check fails unless conditions differ only where declared.
-- **Builds.** A fresh agent in an isolated container with an empty home gets the brief and its condition's context. A build is never retried or picked from several: each runs once through the same steps ([`harness/`](harness/)), and every step's inputs, prompts and outputs are recorded.
-- **Hidden tests.** Playwright, by role and accessible name only, so they're design-neutral and accessibility is part of correctness. Every version is validated against hand-written should-pass and should-fail pages, written by an agent that never sees the tests, with expectations registered first ([`specs/`](specs/), [`docs/reviews/test-validation/`](docs/reviews/test-validation/)).
-- **Rating sets** are checked by code before anyone sees them: a pair is shown only for jobs both builds can show, and a set with any gap our pipeline caused is refused.
-- **Judgement.** Blind human pairs, judged per job. A model judge is reported only where it agrees with the human raters (κ ≥ 0.4 on the same pairs), and never decides anything ([`docs/judge/`](docs/judge/)).
-- **Record.** Decisions and who made them ([`docs/decisions.md`](docs/decisions.md)), the lab notebook ([`docs/notebook/`](docs/notebook/)), independent reviews at each gate ([`docs/reviews/`](docs/reviews/)) and prior work ([`docs/prior-art/`](docs/prior-art/)).
+Decisions and who made them ([`docs/decisions.md`](docs/decisions.md)), the lab notebook ([`docs/notebook/`](docs/notebook/)), independent reviews at each gate ([`docs/reviews/`](docs/reviews/)) and prior work ([`docs/prior-art/`](docs/prior-art/)).
 
 ## How this repo is published
 

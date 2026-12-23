@@ -15,7 +15,7 @@ ITEMS = [
     {"id": "i5", "kind": "repeat", "repeat_of": "i1"},
     {"id": "i6", "kind": "catch", "correct": {"monday": "left"}},
 ]
-BLOCKS = {"raters": {c: {"eligible": c != "noelig", "items": ITEMS} for c in ("full", "early", "tieonly", "flip", "noelig", "nocatch")}}
+BLOCKS = {"raters": {c: {"eligible": c != "noelig", "items": ITEMS} for c in ("full", "early", "tieonly", "flip", "noelig", "nocatch", "ovonly", "ovwrong", "ovrep")}}
 
 
 def r(rater, item, job, answer, ms=40000):
@@ -36,6 +36,14 @@ LINES = [
     r("noelig", "i2", "triage", "left-1"),
     # nocatch: rated a pair only -> fail (reached no catch pair)
     r("nocatch", "i1", "triage", "left-1"),
+    # ovonly (amended 2026-12-23): overall picks only, no job picks; catches right on overall, repeat consistent -> pass
+    r("ovonly", "i1", "overall", "left-1"), r("ovonly", "i2", "overall", "left-1"), r("ovonly", "i4", "overall", "right-2"),
+    r("ovonly", "i5", "overall", "right-1"),
+    # ovwrong: the job pick names the right side but the overall pick names the wrong one -> the overall decides: 0/1 -> fail
+    r("ovwrong", "i2", "triage", "left-1"), r("ovwrong", "i2", "overall", "right-1"),
+    # ovrep: job answers agree across the repeat, but the overall picks name the same SIDE (different builds) -> overall decides: fail
+    r("ovrep", "i1", "triage", "left-1"), r("ovrep", "i5", "triage", "right-1"), r("ovrep", "i1", "overall", "left-1"),
+    r("ovrep", "i5", "overall", "left-1"), r("ovrep", "i2", "overall", "left-2"),
     # a changed answer: the latest counts (full's i3 becomes right-1; doesn't affect vetting)
     r("full", "i3", "triage", "right-1"),
 ]
@@ -47,6 +55,9 @@ want = {
     "flip": (False, [1, 1], [0, 1], ["P01"]),
     "noelig": (False, [1, 1], [0, 0], []),
     "nocatch": (False, [0, 0], [0, 0], ["P01"]),
+    "ovonly": (True, [2, 2], [1, 1], ["P01"]),
+    "ovwrong": (False, [0, 1], [0, 0], []),
+    "ovrep": (False, [1, 1], [0, 1], ["P01"]),
 }
 got = vet(BLOCKS, LINES)
 bad = [(c, (g["passed"], g["catch"], g["repeats"], g["pairs_rated"]), w) for c, w in want.items()

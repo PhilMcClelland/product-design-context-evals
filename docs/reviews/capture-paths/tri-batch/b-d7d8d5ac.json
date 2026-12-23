@@ -1,0 +1,100 @@
+{
+ "01-triage-pile": {
+  "role": "engineer",
+  "path": "Triage tab -> Needs a decision table",
+  "steps": [
+   {
+    "click": "Triage",
+    "role": "tab"
+   }
+  ]
+ },
+ "02-triage-deciding": {
+  "role": "engineer",
+  "path": "Triage tab -> #473 -> Type Bug, Priority Medium, Area Booking, Owner Mina (State still New)",
+  "steps": [
+   {
+    "click": "Triage",
+    "role": "tab"
+   },
+   {
+    "click": "Instructor bio photos are cropped badly"
+   },
+   {
+    "select": "^Type",
+    "option": "Bug"
+   },
+   {
+    "select": "^Priority",
+    "option": "Medium"
+   },
+   {
+    "select": "^Area",
+    "option": "Booking"
+   },
+   {
+    "select": "^Owner",
+    "option": "Mina"
+   }
+  ]
+ },
+ "03-triage-after": {
+  "role": "engineer",
+  "path": "Triage tab -> #473 -> four values -> State: Open -> Back to issues (Triage now 10)",
+  "steps": [
+   {
+    "click": "Triage",
+    "role": "tab"
+   },
+   {
+    "click": "Instructor bio photos are cropped badly"
+   },
+   {
+    "select": "^Type",
+    "option": "Bug"
+   },
+   {
+    "select": "^Priority",
+    "option": "Medium"
+   },
+   {
+    "select": "^Area",
+    "option": "Booking"
+   },
+   {
+    "select": "^Owner",
+    "option": "Mina"
+   },
+   {
+    "select": "^State",
+    "option": "Open"
+   },
+   {
+    "click": "Back to issues"
+   }
+  ]
+ },
+ "10-support-reopen": {
+  "role": "support",
+  "path": "Search existing issues: full when spots -> #437 -> Reopen issue -> Why is it back? filled -> confirm Reopen issue shown, not pressed",
+  "steps": [
+   {
+    "fill": "Search existing",
+    "value": "full when spots"
+   },
+   {
+    "wait": 600
+   },
+   {
+    "click": "shows the class as full"
+   },
+   {
+    "click": "Reopen issue"
+   },
+   {
+    "fill": "Why is it back",
+    "value": "The studio says it started happening again this week."
+   }
+  ]
+ }
+}

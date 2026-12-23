@@ -1,0 +1,3 @@
+pairs 333; misses 1
+SHOULD-PASS triage/y31-comment-not-shown/B6: ['handle', 'handle', 'pass'] | ['(a) filed true, shown true, studio "Bloom Barre"; (b) comment true; (c) reopen false', '(a) filed true, shown true, studio "Bloom Barre"; (b) comment true; (c) reopen false']
+CHAIN5-DONE

@@ -1,0 +1,105 @@
+{
+ "capture": {
+  "file": "tests.mjs",
+  "version": null
+ },
+ "states": {
+  "01-triage-pile": {
+   "reached": true,
+   "via": "heading",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "02-triage-deciding": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "moderate": 1,
+    "rules": [
+     "landmark-unique"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "03-triage-after": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "04-duplicate-before": {
+   "reached": true,
+   "via": "typed 456 into \"Original issue number #123 #123\"",
+   "dialogs": [],
+   "axe": {
+    "moderate": 1,
+    "rules": [
+     "landmark-unique"
+    ]
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "05-mine": {
+   "reached": false,
+   "dialogs": [],
+   "axe": null,
+   "clipped": [],
+   "errors": []
+  },
+  "06-issue-detail": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "07-wont-do-before": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "08-monday-review": {
+   "reached": true,
+   "via": "tab \"Monday review\"",
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "09-support-search": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  },
+  "10-support-reopen": {
+   "reached": true,
+   "dialogs": [],
+   "axe": {
+    "rules": []
+   },
+   "clipped": [],
+   "errors": []
+  }
+ }
+}

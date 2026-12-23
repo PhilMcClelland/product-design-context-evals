@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1022 240" width="1022" height="240" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12">
+<rect width="1022" height="240" fill="#ffffff"/>
+<text x="8" y="20" font-size="15" font-weight="700" fill="#1f2328">2026-12-21-tri-shakedown-v3: what it ran</text>
+<text x="8" y="38" fill="#59636e">24 runs; modes from its run records; time and cost per condition (protocol development).</text>
+<text x="166.0" y="64" text-anchor="middle" font-weight="600" fill="#1f2328">Assemble</text>
+<text x="166.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">workspace</text>
+<text x="166.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="278.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">Build</text>
+<text x="278.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8250df">AGENT</text>
+<text x="390.0" y="64" text-anchor="middle" font-weight="600" fill="#1f2328">API-coverage</text>
+<text x="390.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">check</text>
+<text x="390.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="502.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">Render check</text>
+<text x="502.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="614.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">AI-tells scan</text>
+<text x="614.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="726.0" y="64" text-anchor="middle" font-weight="600" fill="#1f2328">design-context</text>
+<text x="726.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">--ui check</text>
+<text x="726.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="838.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">Measure</text>
+<text x="838.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="950.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">Score</text>
+<text x="950.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="8" y="119" font-weight="600" fill="#1f2328">C1<tspan font-weight="400" fill="#59636e"> (12)</tspan></text>
+<rect x="113" y="103" width="106" height="38" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="166.0" y="119" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="166.0" y="134" text-anchor="middle" font-size="10.5" fill="#59636e">1.0 s · $0</text>
+<rect x="225" y="103" width="106" height="38" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="278.0" y="119" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="278.0" y="134" text-anchor="middle" font-size="10.5" fill="#59636e">5m24s · $0.211</text>
+<rect x="337" y="103" width="106" height="38" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="390.0" y="119" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<text x="390.0" y="134" text-anchor="middle" font-size="10.5" fill="#59636e">0.0 s · $0</text>
+<rect x="449" y="103" width="106" height="38" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="502.0" y="119" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<text x="502.0" y="134" text-anchor="middle" font-size="10.5" fill="#59636e">4m13s · $0</text>
+<rect x="561" y="103" width="106" height="38" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="614.0" y="119" text-anchor="middle" fill="#59636e">measure</text>
+<text x="614.0" y="134" text-anchor="middle" font-size="10.5" fill="#59636e">0.1 s · $0</text>
+<rect x="673" y="103" width="106" height="38" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="726.0" y="119" text-anchor="middle" fill="#59636e">measure</text>
+<text x="726.0" y="134" text-anchor="middle" font-size="10.5" fill="#59636e">0.0 s · $0</text>
+<rect x="785" y="103" width="106" height="38" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="838.0" y="119" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="838.0" y="134" text-anchor="middle" font-size="10.5" fill="#59636e">1m45s · $0</text>
+<rect x="897" y="103" width="106" height="38" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="950.0" y="119" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="950.0" y="134" text-anchor="middle" font-size="10.5" fill="#59636e">4m32s · $0</text>
+<text x="8" y="163" font-weight="600" fill="#1f2328">C2<tspan font-weight="400" fill="#59636e"> (12)</tspan></text>
+<rect x="113" y="147" width="106" height="38" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="166.0" y="163" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="166.0" y="178" text-anchor="middle" font-size="10.5" fill="#59636e">0.6 s · $0</text>
+<rect x="225" y="147" width="106" height="38" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="278.0" y="163" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="278.0" y="178" text-anchor="middle" font-size="10.5" fill="#59636e">6m03s · $0.290</text>
+<rect x="337" y="147" width="106" height="38" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="390.0" y="163" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<text x="390.0" y="178" text-anchor="middle" font-size="10.5" fill="#59636e">0.0 s · $0</text>
+<rect x="449" y="147" width="106" height="38" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="502.0" y="163" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<text x="502.0" y="178" text-anchor="middle" font-size="10.5" fill="#59636e">4m15s · $0</text>
+<rect x="561" y="147" width="106" height="38" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="614.0" y="163" text-anchor="middle" fill="#59636e">measure</text>
+<text x="614.0" y="178" text-anchor="middle" font-size="10.5" fill="#59636e">0.1 s · $0</text>
+<rect x="673" y="147" width="106" height="38" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="726.0" y="163" text-anchor="middle" fill="#59636e">measure</text>
+<text x="726.0" y="178" text-anchor="middle" font-size="10.5" fill="#59636e">0.0 s · $0</text>
+<rect x="785" y="147" width="106" height="38" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="838.0" y="163" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="838.0" y="178" text-anchor="middle" font-size="10.5" fill="#59636e">1m46s · $0</text>
+<rect x="897" y="147" width="106" height="38" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="950.0" y="163" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="950.0" y="178" text-anchor="middle" font-size="10.5" fill="#59636e">4m09s · $0</text>
+<text x="8" y="214" fill="#59636e">gate: a failure sends the build back once · measure: recorded only</text>
+<text x="8" y="230" fill="#59636e">median wall time · median agent cost (no agent = $0)</text>
+</svg>

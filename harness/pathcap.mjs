@@ -1,11 +1,14 @@
 // Capture judged states by a recorded click path, for states the shared helpers can't reach yet.
-// Usage: node harness/pathcap.mjs <repo> <outDir> <plan.json>
+// Usage: node harness/pathcap.mjs <repo> <outDir> <plan.json> [spec]   (spec: invoicing, the default, or triage)
 // plan.json: { "<state id>": { "query": "?user=…", "path": "<the by-eye path, as recorded>", "steps": [ … ] } }
+// Triage plans name the person instead: "role": "engineer" | "lead" | "support" (the tests' own open(page, base, role)),
+// and each state's definition is checked from its id (TRIAGE_EXPECT below), not from the plan.
 // Each state starts from a fresh load (the tests' own open(): the same clock, time zone and viewport as screenshot.mjs)
 // and follows its steps with real clicks. The state is photographed only if every step succeeded; it is marked
 // "captured_by": "by-eye path" with the path in screens.json (merged into an existing one), so it is disclosed.
 // Steps: {click: name, role?, within?}  {select: label, option}  {fill: label, value}  {line: k}  {wait: ms}
-// The state's inputs are the tests' own: the composer's client and lines, $600 on the part-paid invoice.
+// The state's inputs are the tests' own: the composer's client and lines, $600 on the part-paid invoice (invoicing);
+// the triage target, duplicate, won't-do and reopen issues and reasons are in the recorded steps, as the by-eye check typed them.
 import { chromium } from 'playwright'
 import AxeBuilder from '@axe-core/playwright'
 import { spawn } from 'node:child_process'
@@ -13,10 +16,21 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import net from 'node:net'
 import path from 'node:path'
 
-const [repo, outDir, planFile] = process.argv.slice(2)
+const [repo, outDir, planFile, spec = 'invoicing'] = process.argv.slice(2)
 const root = path.resolve(import.meta.dirname, '..')
-const { _internal } = await import(path.join(root, 'specs', 'invoicing', 'hidden', 'tests.mjs'))
-const { open, COMPOSE_CLIENT } = _internal
+const { _internal } = await import(path.join(root, 'specs', spec, 'hidden', 'tests.mjs'))
+const { open } = _internal
+const COMPOSE_CLIENT = _internal.COMPOSE_CLIENT ?? ''
+// Triage: what each state is, read from the page and the API's call log after the path (specs/triage/hidden/tests.mjs
+// STATES): the four saved for 03; nothing closed or reopened for the "before confirming" states; the issue shown for 06 and 09.
+const TRIAGE_EXPECT = {
+  '03-triage-after': (log) => log.some((e) => e.fn === 'updateIssue' && e.args?.issueNumber === 473),
+  '04-duplicate-before': (log) => !log.some((e) => e.fn === 'closeIssue'),
+  '06-issue-detail': (log, txt) => txt.includes("Members aren't charged on their renewal date"),
+  '07-wont-do-before': (log) => !log.some((e) => e.fn === 'closeIssue'),
+  '09-support-search': (log, txt) => txt.includes("Mindbody import drops clients' remaining class credits"),
+  '10-support-reopen': (log) => !log.some((e) => e.fn === 'reopenIssue'),
+}
 // the composer's test-chosen lines, as in tests.mjs (COMPOSE_LINES)
 const LINES = [{ description: 'Brand guidelines: typography pages', quantity: '3', rate: '400' }, { description: 'Icon set, twelve icons', quantity: '12', rate: '45' }]
 const plan = JSON.parse(readFileSync(planFile, 'utf8'))
@@ -33,6 +47,16 @@ const sub = (v) => String(v).replace('{client}', COMPOSE_CLIENT)
 const rx = (s) => new RegExp(s, 'i')
 
 async function visibleFirst(locs) { for (const l of await locs.all()) if (await l.isVisible().catch(() => false)) return l; return null }
+// the smallest visible element naming `within` that holds a form field (a row or card of fields)
+async function rowScope(page, within) {
+  const sel = await page.evaluate((within) => {
+    document.querySelectorAll('[data-pc-fields]').forEach((e) => e.removeAttribute('data-pc-fields'))
+    const c = [...document.querySelectorAll('body *')].filter((e) => e.getClientRects().length && (e.innerText || '').includes(within) && e.querySelector('select, input, textarea, [role="combobox"]'))
+    const s = c.find((e) => !c.some((o) => o !== e && e.contains(o))); if (!s) return null
+    s.setAttribute('data-pc-fields', '1'); return '[data-pc-fields="1"]'
+  }, within)
+  return sel ? page.locator(sel) : null
+}
 async function control(page, name, role, within, last = false) {
   let scope = page.locator('body')
   if (within === 'dialog') {  // the last open dialog (a confirm on top of a panel)
@@ -64,15 +88,22 @@ async function step(page, s) {
     const c = await control(page, sub(s.click), s.role, s.within, s.last); if (!c) throw new Error(`no control "${s.click}"`)
     await c.click({ timeout: 4000 }); await page.waitForTimeout(500); return true
   }
-  if (s.fill) {
-    const f = await visibleFirst(page.getByLabel(rx(s.fill))); if (!f) throw new Error(`no field "${s.fill}"`)
+  if (s.fill) {  // an editable field by label, by name (searchbox, textbox) or by placeholder: a labelled region isn't one
+    const S = s.within ? await rowScope(page, sub(s.within)) : page; if (!S) throw new Error(`no row "${s.within}"`)
+    let f = null
+    for (const loc of [S.getByLabel(rx(s.fill)), S.getByRole('searchbox', { name: rx(s.fill) }), S.getByRole('textbox', { name: rx(s.fill) }), S.getByPlaceholder(rx(s.fill))]) {
+      for (const l of await loc.all()) if (await l.isVisible().catch(() => false) && await l.isEditable().catch(() => false)) { f = l; break }
+      if (f) break
+    }
+    if (!f) throw new Error(`no field "${s.fill}"`)
     await f.fill(sub(s.value)); await page.waitForTimeout(200); return true
   }
   if (s.select) {
     const opt = sub(s.option)
+    const S = s.within ? await rowScope(page, sub(s.within)) : page; if (!S) throw new Error(`no row "${s.within}"`)
     const pick = async () => { const o = page.getByRole('option', { name: rx(opt) }).first(); if (await o.waitFor({ state: 'visible', timeout: 2000 }).then(() => true, () => false)) { await o.click(); await page.waitForTimeout(400); return true } await page.keyboard.press('Escape').catch(() => {}); return false }
     // 1. a combobox (custom select) named for the field
-    for (const f of await page.getByRole('combobox', { name: rx(s.select) }).all()) {
+    for (const f of await S.getByRole('combobox', { name: rx(s.select) }).all()) {
       if (!(await f.isVisible().catch(() => false))) continue
       if (await f.evaluate((e) => e.tagName === 'SELECT')) { const v = await f.evaluate((e, o) => [...e.options].find((x) => x.textContent.includes(o))?.value, opt); if (v != null) { await f.selectOption(v); await page.waitForTimeout(400); return true } continue }
       if (!(await f.click({ timeout: 2000 }).then(() => true, () => false))) continue
@@ -80,7 +111,7 @@ async function step(page, s) {
       if (await pick()) return true
     }
     // 2. a native select or a text input labelled for it
-    for (const f of await page.getByLabel(rx(s.select)).all()) {
+    for (const f of await S.getByLabel(rx(s.select)).all()) {
       if (!(await f.isVisible().catch(() => false))) continue
       if (await f.evaluate((e) => e.tagName === 'SELECT')) { const v = await f.evaluate((e, o) => [...e.options].find((x) => x.textContent.includes(o))?.value, opt); if (v != null && await f.selectOption(v, { timeout: 2000 }).then(() => true, () => false)) { await page.waitForTimeout(400); return true } continue }
       if (!(await f.click({ timeout: 2000 }).then(() => true, () => false))) continue
@@ -93,7 +124,7 @@ async function step(page, s) {
       if (b && await b.click({ timeout: 2000 }).then(() => true, () => false) && await pick()) return true
     }
     // 4. any visible native select (or combobox) that offers the option, the last one opened first (a dialog's own)
-    const sels = page.locator('select, [role="combobox"]'); const n = await sels.count()
+    const sels = S.locator('select, [role="combobox"]'); const n = await sels.count()
     for (let k = n - 1; k >= 0; k--) {
       const f = sels.nth(k); if (!(await f.isVisible().catch(() => false))) continue
       if (await f.evaluate((e) => e.tagName === 'SELECT')) { const v = await f.evaluate((e, o) => [...e.options].find((x) => x.textContent.includes(o))?.value, opt); if (v != null && await f.selectOption(v, { timeout: 2000 }).then(() => true, () => false)) { await page.waitForTimeout(400); return true } continue }
@@ -127,9 +158,15 @@ try {
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`))
     let reached = false, axe = null, clipped = [], failed = null
     try {
-      await open(page, base, st.query ?? '')
+      await open(page, base, spec === 'triage' ? st.role : (st.query ?? ''))
       for (const [n, s] of st.steps.entries()) { try { await step(page, s) } catch (e) { failed = `step ${n + 1}: ${e.message.split('\n')[0]}`; break } }
       if (failed && process.env.PATHCAP_DEBUG) await page.screenshot({ path: path.join(outDir, `${id}.fail.png`), fullPage: true }).catch(() => {})
+      if (!failed && spec === 'triage' && TRIAGE_EXPECT[id]) {
+        await quiet(page)
+        const log = await page.evaluate(() => window.__mockLog || []).catch(() => [])
+        const txt = await page.evaluate(() => document.body.innerText).catch(() => '')
+        if (!TRIAGE_EXPECT[id](log, txt)) failed = `the state's definition (${id}) doesn't hold after the path`
+      }
       if (!failed && st.expect) {  // the state's own definition, checked on the page and the API's call log
         await quiet(page)
         const log = (await page.evaluate(() => (window.__mockLog || []).map((e) => e.fn)).catch(() => []))

@@ -16,9 +16,12 @@ ratings.jsonl one line per answer: {"rater", "item", "job", "answer": "left-2" |
               The latest answer for a (rater, item, job) counts.
 
 A rater passes when they are eligible (recorded before unblinding), reached at least one catch pair, got at least
-two-thirds of the catch pairs they reached right (every job named in `correct` answered for that side; a tie is
-wrong), and were consistent on every swapped repeat they reached (on each job where both answers name a side, the
-same build; a repeat with no such job isn't counted either way). Timings are reported, not used.
+two-thirds of the catch pairs they reached right, and were consistent on every swapped repeat they reached. Timings
+are reported, not used.
+Amended 2026-12-23 (job picks became optional): a catch is right when the OVERALL pick (job "overall") names the
+correct page's side; a tie is wrong. Without an overall pick, the old rule applies: every job named in `correct`
+answered for that side. A repeat counts by its overall picks when both exist (the same build, so opposite sides),
+otherwise by the jobs where both answers name a side; a repeat with neither isn't counted either way.
 """
 import json, statistics, sys
 from fractions import Fraction
@@ -55,13 +58,21 @@ def vet(blocks, ratings_lines):
         catches = [it for it in b["items"] if it["kind"] == "catch" and it["id"] in answered]
         right = 0
         for it in catches:
-            if all(side(got.get((code, it["id"], job), {}).get("answer")) == want for job, want in it["correct"].items()):
+            wants = set(it["correct"].values())
+            if len(wants) != 1:
+                raise SystemExit(f"vet_raters: catch {it['id']} names more than one correct side")
+            overall = got.get((code, it["id"], "overall"))
+            if overall is not None:
+                right += side(overall.get("answer")) == next(iter(wants))
+            elif all(side(got.get((code, it["id"], job), {}).get("answer")) == want for job, want in it["correct"].items()):
                 right += 1
         repeats, consistent = 0, 0
         for it in b["items"]:
             if it["kind"] != "repeat" or it["id"] not in answered or it["repeat_of"] not in answered:
                 continue
             jobs = {j for (r, i, j) in got if r == code and i == it["id"]} & {j for (r, i, j) in got if r == code and i == it["repeat_of"]}
+            if "overall" in jobs:
+                jobs = {"overall"}
             comparable = [(side(got[(code, it["repeat_of"], j)]["answer"]), side(got[(code, it["id"], j)]["answer"])) for j in sorted(jobs)]
             comparable = [(a, b2) for a, b2 in comparable if a and b2]
             if not comparable:

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1246 376" width="1246" height="376" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12">
+<rect width="1246" height="376" fill="#ffffff"/>
+<text x="8" y="20" font-size="15" font-weight="700" fill="#1f2328">Conditions × steps, as currently configured</text>
+<text x="8" y="38" fill="#59636e">From conditions/*.json. Besides this, conditions differ only in the context the builder is given.</text>
+<text x="166.0" y="64" text-anchor="middle" font-weight="600" fill="#1f2328">Assemble</text>
+<text x="166.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">workspace</text>
+<text x="166.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="278.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">Build</text>
+<text x="278.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8250df">AGENT</text>
+<text x="390.0" y="64" text-anchor="middle" font-weight="600" fill="#1f2328">API-coverage</text>
+<text x="390.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">check</text>
+<text x="390.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="502.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">Render check</text>
+<text x="502.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="614.0" y="64" text-anchor="middle" font-weight="600" fill="#1f2328">Typecheck and</text>
+<text x="614.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">lint check</text>
+<text x="614.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="726.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">AI-tells scan</text>
+<text x="726.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="838.0" y="64" text-anchor="middle" font-weight="600" fill="#1f2328">design-context</text>
+<text x="838.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">--ui check</text>
+<text x="838.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="950.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">Measure</text>
+<text x="950.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="1062.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">Review loop</text>
+<text x="1062.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8250df">AGENT</text>
+<text x="1174.0" y="78" text-anchor="middle" font-weight="600" fill="#1f2328">Score</text>
+<text x="1174.0" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0969da">CODE</text>
+<text x="8" y="119" font-weight="600" fill="#1f2328">C0<tspan font-weight="400" fill="#59636e"></tspan></text>
+<rect x="113" y="103" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="166.0" y="119" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="225" y="103" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="278.0" y="119" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="337" y="103" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="390.0" y="119" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="449" y="103" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="502.0" y="119" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="561" y="103" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="614.0" y="119" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="673" y="103" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="726.0" y="119" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="785" y="103" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="838.0" y="119" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="897" y="103" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="950.0" y="119" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="1009" y="103" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="3,3"/><text x="1062.0" y="119" text-anchor="middle" fill="#59636e">absent</text>
+<rect x="1121" y="103" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="1174.0" y="119" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="8" y="149" font-weight="600" fill="#1f2328">C1<tspan font-weight="400" fill="#59636e"></tspan></text>
+<rect x="113" y="133" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="166.0" y="149" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="225" y="133" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="278.0" y="149" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="337" y="133" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="390.0" y="149" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="449" y="133" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="502.0" y="149" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="561" y="133" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="614.0" y="149" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="673" y="133" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="726.0" y="149" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="785" y="133" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="838.0" y="149" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="897" y="133" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="950.0" y="149" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="1009" y="133" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="3,3"/><text x="1062.0" y="149" text-anchor="middle" fill="#59636e">absent</text>
+<rect x="1121" y="133" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="1174.0" y="149" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="8" y="179" font-weight="600" fill="#1f2328">C1-api<tspan font-weight="400" fill="#59636e"></tspan></text>
+<rect x="113" y="163" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="166.0" y="179" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="225" y="163" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="278.0" y="179" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="337" y="163" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="390.0" y="179" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="449" y="163" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="502.0" y="179" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="561" y="163" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="614.0" y="179" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="673" y="163" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="726.0" y="179" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="785" y="163" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="838.0" y="179" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="897" y="163" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="950.0" y="179" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="1009" y="163" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="3,3"/><text x="1062.0" y="179" text-anchor="middle" fill="#59636e">absent</text>
+<rect x="1121" y="163" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="1174.0" y="179" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="8" y="209" font-weight="600" fill="#1f2328">C2<tspan font-weight="400" fill="#59636e"></tspan></text>
+<rect x="113" y="193" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="166.0" y="209" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="225" y="193" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="278.0" y="209" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="337" y="193" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="390.0" y="209" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="449" y="193" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="502.0" y="209" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="561" y="193" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="614.0" y="209" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="673" y="193" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="726.0" y="209" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="785" y="193" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="838.0" y="209" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="897" y="193" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="950.0" y="209" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="1009" y="193" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="3,3"/><text x="1062.0" y="209" text-anchor="middle" fill="#59636e">absent</text>
+<rect x="1121" y="193" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="1174.0" y="209" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="8" y="239" font-weight="600" fill="#1f2328">C2-flat<tspan font-weight="400" fill="#59636e"></tspan></text>
+<rect x="113" y="223" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="166.0" y="239" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="225" y="223" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="278.0" y="239" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="337" y="223" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="390.0" y="239" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="449" y="223" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="502.0" y="239" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="561" y="223" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="614.0" y="239" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="673" y="223" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="726.0" y="239" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="785" y="223" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="838.0" y="239" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="897" y="223" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="950.0" y="239" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="1009" y="223" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="3,3"/><text x="1062.0" y="239" text-anchor="middle" fill="#59636e">absent</text>
+<rect x="1121" y="223" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="1174.0" y="239" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="8" y="269" font-weight="600" fill="#1f2328">C2-struct<tspan font-weight="400" fill="#59636e"></tspan></text>
+<rect x="113" y="253" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="166.0" y="269" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="225" y="253" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="278.0" y="269" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="337" y="253" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="390.0" y="269" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="449" y="253" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="502.0" y="269" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="561" y="253" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="614.0" y="269" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="673" y="253" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="726.0" y="269" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="785" y="253" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="838.0" y="269" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="897" y="253" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="950.0" y="269" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="1009" y="253" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="3,3"/><text x="1062.0" y="269" text-anchor="middle" fill="#59636e">absent</text>
+<rect x="1121" y="253" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="1174.0" y="269" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="8" y="299" font-weight="600" fill="#1f2328">C3<tspan font-weight="400" fill="#59636e"></tspan></text>
+<rect x="113" y="283" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="166.0" y="299" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="225" y="283" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="278.0" y="299" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="337" y="283" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="390.0" y="299" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="449" y="283" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="502.0" y="299" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="561" y="283" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="614.0" y="299" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="673" y="283" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="726.0" y="299" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="785" y="283" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="838.0" y="299" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="897" y="283" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="950.0" y="299" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="1009" y="283" width="106" height="24" rx="4" fill="#fbefff" stroke="#d0d7de"/><text x="1062.0" y="299" text-anchor="middle" fill="#6639ba" font-weight="600">treatment</text>
+<rect x="1121" y="283" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="1174.0" y="299" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="8" y="329" font-weight="600" fill="#1f2328">C4<tspan font-weight="400" fill="#59636e"></tspan></text>
+<rect x="113" y="313" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="166.0" y="329" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="225" y="313" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="278.0" y="329" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="337" y="313" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="390.0" y="329" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="449" y="313" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="502.0" y="329" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="561" y="313" width="106" height="24" rx="4" fill="#ddf4ff" stroke="#d0d7de"/><text x="614.0" y="329" text-anchor="middle" fill="#0550ae" font-weight="600">gate</text>
+<rect x="673" y="313" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="726.0" y="329" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="785" y="313" width="106" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de"/><text x="838.0" y="329" text-anchor="middle" fill="#59636e">measure</text>
+<rect x="897" y="313" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="950.0" y="329" text-anchor="middle" fill="#1f2328">runs</text>
+<rect x="1009" y="313" width="106" height="24" rx="4" fill="#fbefff" stroke="#d0d7de"/><text x="1062.0" y="329" text-anchor="middle" fill="#6639ba" font-weight="600">treatment</text>
+<rect x="1121" y="313" width="106" height="24" rx="4" fill="#ffffff" stroke="#d0d7de"/><text x="1174.0" y="329" text-anchor="middle" fill="#1f2328">runs</text>
+<text x="8" y="366" fill="#59636e">gate: a failure sends the build back once · measure: recorded only</text>
+</svg>

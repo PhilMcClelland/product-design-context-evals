@@ -1,42 +1,117 @@
 #!/usr/bin/env python3
 """A live board of the build pipeline (Phil, 2026-12-15: "see things move through the queue").
 
-Usage: python3 -I harness/pipeline_view.py [--port 8768]
-Read-only: draws harness/pipeline.json (the stage contracts) and the run folders under runs/. Never writes, never runs
-anything. Each build sits in the column of the last stage it finished; a build whose folder changed in the last two
-minutes is shown "in progress" in the next stage. Builds in runs/<batch>/plan.json with no folder yet are the queue.
+Usage: python3 -I harness/pipeline_view.py [--port 8768] [--runs <runs dir>]
+       python3 -I harness/pipeline_view.py --check    (CI: pipeline.json's contracts agree with conditions/*.json)
+Read-only: never writes, never runs anything. The per-build steps, their order, which conditions run each one and
+whether a check gates or measures all come from conditions/*.json (the single source of truth, via
+harness/conditions.py); harness/pipeline.json holds only the prose contract for each step. Each build sits in the
+column of the last step it finished (the highest stages/<n>-<step>/stage.json in its folder; "Recorded" once
+manifest.json exists); a build whose folder changed in the last two minutes is shown "in progress". Builds in
+runs/<batch>/plan.json with no folder yet are the queue. /grid is the per-condition view (harness/condition_grid.py).
 
 BLIND by default: system, condition and screenshots are hidden (builds show as opaque ids) so a rater isn't primed
 before blind pairs. Labels can be shown only once the batch's pairs are fully rated, or when the batch has no pairs file.
+What blind mode protects against: seeing a build's condition at a glance, and working it out from the page. Cards in a
+column are sorted by opaque id, not plan order (plan order follows run_batch.py's public PLANS), and the ids are salted
+per server start, so they can't be recomputed from a guessed run name or matched to ids in batch logs. What it doesn't:
+the column a card sits in still shows which steps it ran, so a card in the review-loop column is a review-loop build
+(which conditions run that step is public). Anyone with the runs/ folder can read everything; blind mode is a view.
 """
-import datetime, hashlib, html, json, sys, time
+import datetime, hashlib, html, json, re, secrets, sys, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "harness"))
+import conditions as conds_mod  # noqa: E402
+
 RUNS = ROOT / "runs"
-PIPE = json.loads((ROOT / "harness" / "pipeline.json").read_text())
-STAGES = PIPE["per_build"]
+PIPE_FILE = ROOT / "harness" / "pipeline.json"
+PIPE = json.loads(PIPE_FILE.read_text())
 KIND_COLOUR = {"computational": "#0969da", "agent": "#8250df", "human": "#bf3989"}
 ACTIVE_SECS = 120
+MODE_WORDS = re.compile(r"\b(as a gate|gated|gate mode|in measure mode|measure mode|measures? only|only measures?|record only)\b", re.I)
+DERIVED_KEYS = {"only", "done_when", "mode", "modes", "order", "conditions"}  # come from conditions/*.json, never written here
+
+
+def step_name(cfg: dict) -> str:
+    """The step's folder name in a run, as harness/pipeline.py writes it (stages/<n>-<step>/)."""
+    return f"check-{cfg['check']}" if cfg.get("stage") == "check" else cfg["stage"]
+
+
+def derive_steps(conds: dict[str, dict]) -> list[dict]:
+    """Every step any condition runs, in pipeline order, with who runs it and how.
+    [{"id", "conditions": [ids], "modes": {cond: gate|measure} (checks only), "treatment": bool, "params": {cond: cfg}}]"""
+    order: list[str] = []
+    for c in conds.values():  # merge the conditions' orders: a step missing so far goes right after its predecessor
+        prev = None
+        for cfg in c["stages"]:
+            n = step_name(cfg)
+            if n not in order:
+                order.insert(order.index(prev) + 1 if prev else 0, n)
+            prev = n
+    steps = []
+    for n in order:
+        st = {"id": n, "conditions": [], "modes": {}, "treatment": False, "params": {}}
+        for cid, c in conds.items():
+            for cfg in c["stages"]:
+                if step_name(cfg) == n:
+                    st["conditions"].append(cid)
+                    st["params"][cid] = cfg
+                    st["treatment"] |= bool(cfg.get("treatment"))
+                    if cfg.get("stage") == "check":
+                        st["modes"][cid] = c["check_modes"][cfg["check"]]
+        steps.append(st)
+    return steps
+
+
+CONDS = conds_mod.load_all()
+STEPS = derive_steps(CONDS)
+
+
+def contract_problems(pipe: dict, conds: dict[str, dict]) -> list[str]:
+    """Every way pipeline.json's prose disagrees with the conditions (the CI check)."""
+    p = []
+    steps = {s["id"] for s in derive_steps(conds)}
+    have = set(pipe.get("per_build", {}))
+    p += [f"step {s!r} runs in conditions but has no contract in pipeline.json per_build" for s in sorted(steps - have)]
+    p += [f"pipeline.json per_build has a contract for {s!r}, which no condition runs" for s in sorted(have - steps)]
+    ids = sorted(conds, key=len, reverse=True)
+    cond_re = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, ids)) + r")(?![\w-])") if ids else None
+    for k, c in list(pipe.get("per_build", {}).items()) + [(b.get("id"), b) for b in pipe.get("per_batch", [])]:
+        if set(c) & DERIVED_KEYS:
+            p.append(f"contract {k!r} declares {sorted(set(c) & DERIVED_KEYS)}: which conditions run a step, and its mode, come from conditions/*.json")
+        if c.get("kind") not in KIND_COLOUR:
+            p.append(f"contract {k!r}: kind {c.get('kind')!r} not one of {sorted(KIND_COLOUR)}")
+        prose = " ".join([c.get("title", ""), c.get("summary", "")])
+        if cond_re and cond_re.search(prose):
+            p.append(f"contract {k!r} names condition {cond_re.search(prose).group(1)} in its title or summary; the board derives that from conditions/*.json")
+        if k.startswith("check-") and (re.search(r"\bgates?\b", c.get("title", ""), re.I) or MODE_WORDS.search(prose)):
+            p.append(f"contract {k!r}: a check's contract mustn't state its mode (that's check_modes in conditions/*.json)")
+    return p
+
+
+SALT = secrets.token_hex(8)  # per server start: opaque ids can't be recomputed from a guessed run name, or matched to batch logs
 
 
 def opaque(run_id: str) -> str:
-    return "b-" + hashlib.sha256(run_id.encode()).hexdigest()[:6]
+    return "b-" + hashlib.sha256((SALT + run_id).encode()).hexdigest()[:6]
 
 
-def run_stage(d: Path, cond: str):
-    """(index of last finished stage, in_progress, seconds since last change)."""
-    last = -1
-    for i, s in enumerate(STAGES):
-        if "only" in s and cond not in s["only"]:
-            continue
-        if (d / s["done_when"]).exists():
-            last = i
+def run_stage(d: Path):
+    """(column id of the last finished step, in_progress, seconds since last change)."""
+    done = (d / "manifest.json").exists()
+    last, col = -1, "queue"
+    for f in (d / "stages").glob("*/stage.json") if (d / "stages").is_dir() else []:
+        n, _, name = f.parent.name.partition("-")
+        if n.isdigit() and int(n) > last:
+            last, col = int(n), name
+    if done:
+        col = "recorded"
     newest = max((p.stat().st_mtime for p in d.rglob("*") if p.is_file()), default=d.stat().st_mtime)
     age = time.time() - newest
-    done = (d / "manifest.json").exists()
-    return last, (not done and age < ACTIVE_SECS), age
+    return col, (not done and age < ACTIVE_SECS), age
 
 
 def parse(run_id: str):
@@ -50,7 +125,7 @@ def labels_allowed(batch: Path) -> tuple[bool, str]:
         return True, "unblinded (never rated)"
     if not pairs.exists():  # blind until every pair is rated, including the gap before the draw (fourth crit)
         return False, "no pairs drawn yet"
-    n = len(json.loads(pairs.read_text())["pairs"])
+    ids = {p.get("id") for p in json.loads(pairs.read_text())["pairs"]}
     rated = set()
     for f in batch.glob("*-pairs.jsonl"):
         for line in f.read_text().splitlines():
@@ -58,22 +133,25 @@ def labels_allowed(batch: Path) -> tuple[bool, str]:
                 rated.add(json.loads(line)["pair"])
             except (json.JSONDecodeError, KeyError):
                 pass
-    return len(rated) >= n, f"{len(rated)} of {n} pairs rated"
+    rated &= ids  # only drawn pairs count: rows keyed by catch-pair or repeat ids never unlock a batch
+    return len(rated) >= len(ids), f"{len(rated)} of {len(ids)} pairs rated here"
 
 
 def board(batch: Path, show: bool):
     plan = json.loads((batch / "plan.json").read_text())["runs"] if (batch / "plan.json").exists() else []
     dirs = {d.name: d for d in batch.iterdir() if d.is_dir() and "__" in d.name and "." not in d.name}
     ids = plan + sorted(r for r in dirs if r not in plan)
-    cols = {"queue": []} | {s["id"]: [] for s in STAGES}
+    cols = {"queue": []} | {s["id"]: [] for s in STEPS} | {"recorded": []}
     for rid in ids:
         meta = parse(rid)
         if rid not in dirs:
             cols["queue"].append((rid, meta, None, False, None))
             continue
-        last, active, age = run_stage(dirs[rid], meta["condition"])
-        col = STAGES[last]["id"] if last >= 0 else "queue"
-        cols[col].append((rid, meta, dirs[rid], active, age))
+        col, active, age = run_stage(dirs[rid])
+        cols.setdefault(col, []).append((rid, meta, dirs[rid], active, age))  # a step from an older pipeline gets its own column
+    if not show:  # plan order would map positions to (system, condition, rep)
+        for k in cols:
+            cols[k].sort(key=lambda c: opaque(c[0]))
     return cols
 
 
@@ -95,13 +173,36 @@ ul{margin:2px 0 4px 16px;padding:0} a{color:#0969da}
 """
 
 
-def contract_html(s):
+def who_runs(st: dict) -> str:
+    """Which conditions run a derived step, and how (from conditions/*.json)."""
+    n = len(CONDS)
+    who = "every condition" if len(st["conditions"]) == n else "only " + ", ".join(st["conditions"])
+    modes = sorted(set(st["modes"].values()))
+    how = ""
+    if len(modes) == 1:
+        how = f" · {modes[0]}"
+    elif modes:
+        how = " · " + "; ".join(f"{m} in {', '.join(c for c, x in st['modes'].items() if x == m)}" for m in modes)
+    if st["treatment"]:
+        how += " · treatment"
+    return who + how
+
+
+def contract_html(s, st=None):
     lst = lambda xs: "<ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in xs) + "</ul>"
-    only = f"<div class=contract>Only for {', '.join(s['only'])}</div>" if s.get("only") else ""
+    only = f"<div class=contract><b>{html.escape(who_runs(st))}</b></div>" if st else ""
     return (f"<span class=kind style='color:{KIND_COLOUR[s['kind']]}'>{s['kind'].upper()}</span>"
             f"<div class=contract>{html.escape(s['summary'])}</div>{only}"
             f"<details><summary>Contract</summary><b>In</b>{lst(s['inputs'])}<b>Out</b>{lst(s['outputs'])}"
             f"<b>Checks</b>{lst(s['checks'])}<div class=contract>{html.escape(s.get('script', ''))}</div></details>")
+
+
+def contract_for(step: str) -> dict:
+    if step == "recorded":
+        return {"title": "Recorded", "kind": "computational", "summary": "manifest.json written: the run is complete and immutable.",
+                "inputs": ["every step above"], "outputs": ["manifest.json"], "checks": ["check_runs.py: runs are never edited or moved"], "script": "harness/run_build.py"}
+    return PIPE["per_build"].get(step) or {"title": step, "kind": "computational", "summary": "A step from an older pipeline (not in any current condition).",
+                                          "inputs": [], "outputs": [], "checks": [], "script": ""}
 
 
 def card(rid, meta, d, active, age, show):
@@ -125,10 +226,13 @@ def page_batch(name, show_req):
              (" <a href='?labels=1'>Show labels</a>" if allowed else " Labels unlock when every pair is rated.")) if not show else "<a href='?'>Hide labels</a>"
     out = [f"<section class=col><h2>Queue <span class=count>({len(cols['queue'])})</span></h2><div class=contract>Planned, not started.</div>"
            + "<div class=cards>" + "".join(card(*c, show) for c in cols["queue"][:60]) + "</div>" + (f"<div class=contract>… {len(cols['queue']) - 60} more</div>" if len(cols['queue']) > 60 else "") + "</section>"]
-    for s in STAGES:
-        items = cols[s["id"]]
-        out.append(f"<section class=col><h2>{html.escape(s['title'])} <span class=count>({len(items)})</span></h2>{contract_html(s)}"
-                   + "<div class=cards>" + "".join(card(*c, show) for c in items) + "</div></section>")
+    extra = [k for k in cols if k not in {"queue", "recorded"} | {st["id"] for st in STEPS}]
+    for st in STEPS + [{"id": k} for k in extra] + [{"id": "recorded"}]:
+        items = cols.get(st["id"], [])
+        c = contract_for(st["id"])
+        out.append(f"<section class=col><h2>{html.escape(c['title'])} <span class=count>({len(items)})</span></h2>"
+                   f"{contract_html(c, st if 'conditions' in st else None)}"
+                   + "<div class=cards>" + "".join(card(*x, show) for x in items) + "</div></section>")
     post = "".join(f"<section class=col><h2>{html.escape(s['title'])}</h2>{contract_html(s)}"
                    f"<div class=contract>{len(list(batch.glob(s['done_glob']))) if s.get('done_glob') else '-'} outputs so far</div></section>"
                    for s in PIPE["per_batch"])
@@ -143,9 +247,11 @@ def page_index():
     for b in sorted((p for p in RUNS.iterdir() if p.is_dir()), reverse=True):
         n = sum(1 for d in b.iterdir() if d.is_dir() and "__" in d.name and "." not in d.name)
         rows.append(f"<li><a href='/b/{html.escape(b.name)}'>{html.escape(b.name)}</a> <span class=count>{n} builds</span></li>")
-    stages = "".join(f"<section class=col><h2>{html.escape(s['title'])}</h2>{contract_html(s)}</section>" for s in STAGES + PIPE["per_batch"])
+    stages = "".join(f"<section class=col><h2>{html.escape(contract_for(st['id'])['title'])}</h2>{contract_html(contract_for(st['id']), st)}</section>" for st in STEPS)
+    stages += "".join(f"<section class=col><h2>{html.escape(s['title'])}</h2>{contract_html(s)}</section>" for s in PIPE["per_batch"])
     return (f"<header><h1>Pipeline</h1><span class=count>{html.escape(PIPE['about'][:160])}…</span></header><main>"
-            f"<p><a href='/dev/invoicing'>Test-development line</a> (how specs and tests get to frozen)</p><h2 style='font-size:14px'>Batches</h2><ul class=batches>{''.join(rows)}</ul>"
+            f"<p><a href='/grid'>Per-condition view</a> (conditions × steps: gate, measure or absent, with each step's median time and cost) · "
+            f"<a href='/dev/invoicing'>Test-development line</a> (how specs and tests get to frozen)</p><h2 style='font-size:14px'>Batches</h2><ul class=batches>{''.join(rows)}</ul>"
             f"<h2 style='font-size:14px'>Stages and their contracts</h2><div class=post>{stages}</div></main>")
 
 
@@ -239,6 +345,10 @@ class H(BaseHTTPRequestHandler):
         elif parts[0] == "dev" and len(parts) == 2:
             node = dict(x.split("=", 1) for x in q.split("&") if "=" in x).get("node", "")
             body = page_dev_full(parts[1], node); refresh = ""
+        elif parts[0] == "grid" and len(parts) == 1:
+            import condition_grid  # lazy: condition_grid imports analysis/costs.py, which imports this module
+            batch = dict(x.split("=", 1) for x in q.split("&") if "=" in x).get("batch", "")
+            body = condition_grid.page(RUNS, batch if batch and (RUNS / batch).is_dir() and "/" not in batch else ""); refresh = ""
         elif parts[0] == "b" and len(parts) == 2 and (RUNS / parts[1]).is_dir():
             body = page_batch(parts[1], "labels=1" in q); refresh = "<meta http-equiv=refresh content=5>"
         else:
@@ -249,6 +359,15 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    if "--check" in sys.argv:
+        bad = contract_problems(PIPE, CONDS)
+        if bad:
+            sys.exit("harness/pipeline.json disagrees with conditions/*.json:\n  " + "\n  ".join(bad))
+        print(f"pipeline.json OK: {len(PIPE['per_build'])} step contracts match the {len(STEPS)} steps in {len(CONDS)} conditions "
+              f"({' > '.join(s['id'] for s in STEPS)})")
+        sys.exit(0)
+    if "--runs" in sys.argv:
+        RUNS = Path(sys.argv[sys.argv.index("--runs") + 1]).resolve()
     port = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8768
     print(f"pipeline board on http://127.0.0.1:{port}/", flush=True)
     ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()

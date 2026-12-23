@@ -1,0 +1,74 @@
+{
+ "01-triage-pile": {
+  "role": "engineer",
+  "path": "Triage tab -> triage table",
+  "steps": [
+   {
+    "click": "Triage",
+    "role": "tab"
+   }
+  ]
+ },
+ "02-triage-deciding": {
+  "role": "engineer",
+  "path": "Triage tab -> #473 title -> Type Bug, Priority Medium, Label Booking, Owner Mina (still New, not moved on)",
+  "steps": [
+   {
+    "click": "Triage",
+    "role": "tab"
+   },
+   {
+    "click": "Instructor bio photos are cropped badly"
+   },
+   {
+    "select": "^Type",
+    "option": "Bug"
+   },
+   {
+    "select": "^Priority",
+    "option": "Medium"
+   },
+   {
+    "select": "^Label",
+    "option": "Booking"
+   },
+   {
+    "select": "^Owner",
+    "option": "Mina"
+   }
+  ]
+ },
+ "03-triage-after": {
+  "role": "engineer",
+  "path": "Triage tab -> #473 -> Type Bug, Priority Medium, Label Booking, Owner Mina -> Move to: Open (leaves triage list)",
+  "steps": [
+   {
+    "click": "Triage",
+    "role": "tab"
+   },
+   {
+    "click": "Instructor bio photos are cropped badly"
+   },
+   {
+    "select": "^Type",
+    "option": "Bug"
+   },
+   {
+    "select": "^Priority",
+    "option": "Medium"
+   },
+   {
+    "select": "^Label",
+    "option": "Booking"
+   },
+   {
+    "select": "^Owner",
+    "option": "Mina"
+   },
+   {
+    "click": "^Open$",
+    "role": "button"
+   }
+  ]
+ }
+}

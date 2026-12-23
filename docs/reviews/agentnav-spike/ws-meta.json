@@ -1,0 +1,194 @@
+{
+ "d547aaf1a1c5": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__atlassian__C1__haiku__r01"
+ },
+ "46ee1af79518": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__atlassian__C1__haiku__r02"
+ },
+ "5b57f28363c5": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__atlassian__C1__haiku__r03"
+ },
+ "ec8ac9c74d53": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__atlassian__C2__haiku__r01"
+ },
+ "ae4d92d1bb29": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__atlassian__C2__haiku__r02"
+ },
+ "bcb30faef331": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__atlassian__C2__haiku__r03"
+ },
+ "bd898a566672": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__carbon__C1__haiku__r01"
+ },
+ "4c0cedd799c1": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__carbon__C1__haiku__r02"
+ },
+ "8c2d95f499d1": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__carbon__C1__haiku__r03"
+ },
+ "1c16b2d403cc": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__carbon__C2__haiku__r01"
+ },
+ "0b60b9ac5f07": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__carbon__C2__haiku__r02"
+ },
+ "63c02377b4a9": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__carbon__C2__haiku__r03"
+ },
+ "0fa70cd1f695": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__primer-react__C1__haiku__r01"
+ },
+ "22aea7f1bc80": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__primer-react__C1__haiku__r02"
+ },
+ "1e8312006fba": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__primer-react__C1__haiku__r03"
+ },
+ "7ac2d5920e2b": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__primer-react__C2__haiku__r01"
+ },
+ "b321ed0b8a57": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__primer-react__C2__haiku__r02"
+ },
+ "d73780aaa12c": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__primer-react__C2__haiku__r03"
+ },
+ "3036464d29e7": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__shadcn__C1__haiku__r01"
+ },
+ "2882770ab730": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__shadcn__C1__haiku__r02"
+ },
+ "5908839f405a": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__shadcn__C1__haiku__r03"
+ },
+ "952da3f25574": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__shadcn__C2__haiku__r01"
+ },
+ "d275c1aab708": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__shadcn__C2__haiku__r02"
+ },
+ "5cefc2c5dff6": {
+  "batch": "2026-12-21-tri-shakedown-v3",
+  "run": "triage__shadcn__C2__haiku__r03"
+ },
+ "77af8e255fa6": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__atlassian__C1__haiku__r01"
+ },
+ "3d35e21ffd52": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__atlassian__C1__haiku__r02"
+ },
+ "bd8b7a672d6c": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__atlassian__C1__haiku__r03"
+ },
+ "4504ba44b943": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__atlassian__C2__haiku__r01"
+ },
+ "fc8d184249db": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__atlassian__C2__haiku__r02"
+ },
+ "9a8aff610f7e": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__atlassian__C2__haiku__r03"
+ },
+ "78788560f7ba": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__carbon__C1__haiku__r01"
+ },
+ "5e64d0d67248": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__carbon__C1__haiku__r02"
+ },
+ "dfe252acc994": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__carbon__C1__haiku__r03"
+ },
+ "c16803725324": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__carbon__C2__haiku__r01"
+ },
+ "27d68080b359": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__carbon__C2__haiku__r02"
+ },
+ "9ea34c212c10": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__carbon__C2__haiku__r03"
+ },
+ "f0cd4872014e": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__primer-react__C1__haiku__r01"
+ },
+ "75b46ee7d694": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__primer-react__C1__haiku__r02"
+ },
+ "8105fac209ea": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__primer-react__C1__haiku__r03"
+ },
+ "787b718984f3": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__primer-react__C2__haiku__r01"
+ },
+ "58a0844b3842": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__primer-react__C2__haiku__r02"
+ },
+ "1e979a9dd3d1": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__primer-react__C2__haiku__r03"
+ },
+ "c5488e95f8c0": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__shadcn__C1__haiku__r01"
+ },
+ "acc20c9d822d": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__shadcn__C1__haiku__r02"
+ },
+ "69eb15cf2b6d": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__shadcn__C1__haiku__r03"
+ },
+ "c797e2dbcb35": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__shadcn__C2__haiku__r01"
+ },
+ "d21266a21c63": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__shadcn__C2__haiku__r02"
+ },
+ "5b458b2b9993": {
+  "batch": "2026-12-21-tri-shakedown-v31",
+  "run": "triage__shadcn__C2__haiku__r03"
+ }
+}

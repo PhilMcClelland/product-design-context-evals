@@ -1,0 +1,20 @@
+{
+  "name": "cc-fixture",
+  "private": true,
+  "type": "module",
+  "description": "Packages for component_correctness worked examples, pinned to the versions installed in the 2026-12 build workspaces",
+  "dependencies": {
+    "@atlaskit/button": "25.8.6",
+    "@atlaskit/lozenge": "17.0.14",
+    "@atlaskit/textfield": "11.0.1",
+    "@base-ui/react": "1.9.0",
+    "@carbon/react": "1.122.1",
+    "@primer/react": "38.49.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "class-variance-authority": "0.7.1",
+    "cn": "0.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

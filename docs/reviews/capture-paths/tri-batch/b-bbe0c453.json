@@ -1,0 +1,41 @@
+{
+ "09-support-search": {
+  "role": "support",
+  "path": "Find or file: type Mindbody in search -> #460 listed",
+  "steps": [
+   {
+    "fill": "Words, #number",
+    "value": "Mindbody"
+   },
+   {
+    "wait": 500
+   }
+  ]
+ },
+ "10-support-reopen": {
+  "role": "support",
+  "path": "Find or file: search 437 -> #437 title -> Reopen… -> reason filled in Reopen #437 dialog (Reopen not pressed)",
+  "steps": [
+   {
+    "fill": "Words, #number",
+    "value": "437"
+   },
+   {
+    "wait": 500
+   },
+   {
+    "click": "Booking page shows the class as full",
+    "role": "button"
+   },
+   {
+    "click": "^Reopen",
+    "role": "button"
+   },
+   {
+    "fill": "What.s happening again",
+    "value": "The studio says it started happening again this week.",
+    "within": "dialog"
+   }
+  ]
+ }
+}

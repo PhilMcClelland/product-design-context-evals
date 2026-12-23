@@ -16,11 +16,17 @@ PLANS = {
     # (51 toward H3's 103) and C2 vs C2-flat (51 decide H3b); 5 per system for C4 vs C3 (H5) and C4 vs C2 (exploratory). 132 pairs.
     "invoicing": [("C2 vs C1", "C2", "C1", 17), ("C2 vs C2-flat", "C2", "C2-flat", 17), ("C4 vs C3", "C4", "C3", 5),
                   ("C4 vs C2", "C4", "C2", 5)],
+    # Issue triage (registered 2026-12-16 with the invoicing plan, docs/prereg.md "Issue-triage batch (registered now,
+    # built later)"): C1 and C2 at 13 per system, 52 C2-vs-C1 pairs (H3's other 52 of 103). No other contrast.
+    "triage": [("C2 vs C1", "C2", "C1", 13)],
 }
-PLAN_SYSTEMS = {"pilot": ["primer-react", "primer-tokens-html", "shadcn"], "invoicing": ["primer-react", "carbon", "shadcn"]}
+PLAN_SYSTEMS = {"pilot": ["primer-react", "primer-tokens-html", "shadcn"], "invoicing": ["primer-react", "carbon", "shadcn"],
+                "triage": ["primer-react", "atlassian", "carbon", "shadcn"]}
 # Independence: "pilot" uses each build at most once in the whole draw; from "invoicing" on, at most once per contrast
 # (each contrast's binomial test stays independent; a C2 build may appear in C2 vs C1 and in C2 vs C2-flat).
-PER_CONTRAST = {"invoicing"}
+PER_CONTRAST = {"invoicing", "triage"}
+PREREG = {"pilot": "docs/notebook/2026-12-14-pilot-pairs-prereg.md", "invoicing": "docs/prereg.md (Invoicing pair plan)",
+          "triage": "docs/prereg.md (Issue-triage batch)"}
 
 
 def main():
@@ -70,9 +76,10 @@ def main():
     for i, p in enumerate(pairs, 1):
         p["id"] = f"P{i:02d}"
     out.write_text(json.dumps({"plan": sys.argv[sys.argv.index("--plan") + 1], "seed": seed,
-                               "prereg": "docs/notebook/2026-12-14-pilot-pairs-prereg.md" if plan_name == "pilot" else "docs/prereg.md (Invoicing pair plan)",
+                               "prereg": PREREG[plan_name],
                                "shortfall": shortfall, "pairs": pairs}, indent=1) + "\n")
-    print(f"drew {len(pairs)} pairs (seed {seed}) -> {out}" + (f"; SHORTFALL {shortfall}" if shortfall else ""))
+    # counts only: a shortfall names a system and contrast, so its detail stays in pairs.json (blind batches)
+    print(f"drew {len(pairs)} pairs (seed {seed}) -> {out}" + (f"; SHORTFALL in {len(shortfall)} cells (see pairs.json)" if shortfall else ""))
 
 
 if __name__ == "__main__":

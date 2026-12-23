@@ -1,0 +1,38 @@
+{
+ "03-triage-after": {
+  "role": "engineer",
+  "path": "Triage tab -> #473 -> Type Bug, Priority Medium, Area Booking, Owner Mina -> Save triage -> Move (to Open; leaves triage list)",
+  "steps": [
+   {
+    "click": "Triage",
+    "role": "tab"
+   },
+   {
+    "click": "Instructor bio photos are cropped badly"
+   },
+   {
+    "click": "^Bug$",
+    "role": "radio"
+   },
+   {
+    "select": "^Priority",
+    "option": "Medium"
+   },
+   {
+    "select": "^Area",
+    "option": "Booking"
+   },
+   {
+    "select": "^Owner",
+    "option": "Mina"
+   },
+   {
+    "click": "Save triage"
+   },
+   {
+    "click": "^Move$",
+    "role": "button"
+   }
+  ]
+ }
+}

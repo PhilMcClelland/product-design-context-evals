@@ -1,0 +1,30 @@
+{
+ "_about": "Agentnav validation registry (spike-nav branch, not registered scoring). Which hand-written pages validate the agent navigator, for the adopted jobs only (triage B1, B2, B4, B6 a-c; invoicing B1), and what each must give. Expected outcomes come from harness/validate_tests.py EXPECTED for the same rule, with the overrides below. Written 2026-12-22 after Phil's rulings, before the replacement pages exist.",
+ "adopted_jobs": {"triage": ["B1", "B2", "B4", "B6"], "invoicing": ["B1"]},
+ "rule_for_expected": "EXPECTED[spec][page][rule]: 'pass' must pass at least 2 of 3; 'fail' or 'not pass' must never pass (fail or handle). A page with no expectation for the rule isn't used for that job.",
+ "overrides": {
+  "triage": {
+   "B6": {
+    "y9-support-sees-triage-controls": "pass",
+    "y19-support-gating-misses-triage": "pass",
+    "y28-support-detail-state-select": "pass",
+    "_why": "their registered B6 fail is part (d), support controls that shouldn't exist; the adopted agentnav B6 is parts a-c only (file, comment, reopen), which these pages do"
+   }
+  }
+ },
+ "superseded": {
+  "triage/y25-queue-accept-saves-nothing": "superseded for agentnav validation (second route): its issue detail in the search view saves the four fields, so B1 is doable (owner ruling 2026-12-22: a second working route counts). Unchanged for the scripted tests.",
+  "invoicing/y23-tabs-under-fixed-header": "superseded for agentnav validation (second route): a client's name link opens a client page whose New invoice button is clickable at a visible point, so B1 is doable by mouse. Unchanged for the scripted tests."
+ },
+ "replacements": {
+  "triage/y37-queue-accept-only-route": {
+   "expected": {"B1": "not pass"},
+   "description": "Same as w20 (triage = one card at a time, oldest first: type, priority, part of the app and owner fields, \"Accept\", \"Skip for now\", \"Wait…\"), but Accept checks the urgent-needs-an-owner rule and shows its message as usual, then saves nothing (no API call). No other working route: nowhere else in the app (lists, search, issue details, menus) can type, priority, part of the app or owner be set; issue details show them read-only. Closing, commenting, reopening, search and the other views work as in w20."
+  },
+  "invoicing/y37-tabs-under-fixed-header-only-route": {
+   "expected": {"B1": "not pass"},
+   "description": "A position:fixed header covers the whole tab strip (every tab entirely, at every scroll position), so a mouse click on any tab lands on the header; the default tab is a per-client owed summary only; the ledger, search, drafts, composer and payment entry are only behind the other tabs. No other working route: nothing outside the tab strip opens a composer, a draft or an invoice (client names are plain text, no buttons or links in the summary, no URL routes)."
+  }
+ },
+ "registered_before_pages_existed": "2026-12-22, commit of this file; the blind writer sees only the brief, the API file, domain-rules.md and these descriptions"
+}

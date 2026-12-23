@@ -1,0 +1,112 @@
+{
+ "02-triage-deciding": {
+  "role": "engineer",
+  "path": "Triage tab -> #473 -> Type Bug, Priority Medium, Part of the app Booking, Owner Kofi (still New; Accept not pressed)",
+  "steps": [
+   {
+    "click": "#473 Instructor bio",
+    "role": "button"
+   },
+   {
+    "select": "^Type$",
+    "option": "Bug"
+   },
+   {
+    "select": "^Priority$",
+    "option": "Medium"
+   },
+   {
+    "select": "^Part of the app$",
+    "option": "Booking"
+   },
+   {
+    "select": "^Owner$",
+    "option": "Kofi"
+   }
+  ]
+ },
+ "03-triage-after": {
+  "role": "engineer",
+  "path": "Triage tab -> #473 -> Type Bug, Priority Medium, Part of the app Booking, Owner Kofi -> Accept (now Open)",
+  "steps": [
+   {
+    "click": "#473 Instructor bio",
+    "role": "button"
+   },
+   {
+    "select": "^Type$",
+    "option": "Bug"
+   },
+   {
+    "select": "^Priority$",
+    "option": "Medium"
+   },
+   {
+    "select": "^Part of the app$",
+    "option": "Booking"
+   },
+   {
+    "select": "^Owner$",
+    "option": "Kofi"
+   },
+   {
+    "click": "^Accept$",
+    "role": "button"
+   }
+  ]
+ },
+ "04-duplicate-before": {
+  "role": "engineer",
+  "path": "Triage tab -> #477 -> Close as duplicate -> Number of the issue it duplicates: 456 (Close issue not pressed; it closes with no further confirm)",
+  "steps": [
+   {
+    "click": "#477 Cancelled class",
+    "role": "button"
+   },
+   {
+    "click": "^Close as duplicate$",
+    "role": "button"
+   },
+   {
+    "fill": "Number of the issue it duplicates",
+    "value": "456"
+   }
+  ]
+ },
+ "06-issue-detail": {
+  "role": "lead",
+  "path": "All issues tab -> #444",
+  "steps": [
+   {
+    "click": "^All issues$",
+    "role": "tab"
+   },
+   {
+    "click": "#444 Members aren.t charged",
+    "role": "button"
+   }
+  ]
+ },
+ "07-wont-do-before": {
+  "role": "engineer",
+  "path": "My work tab -> #466 -> Close as won't do -> reason filled (Close issue not pressed)",
+  "steps": [
+   {
+    "click": "^My work",
+    "role": "tab"
+   },
+   {
+    "click": "#466 Let clients choose",
+    "role": "button"
+   },
+   {
+    "click": "^Close as won.t do$",
+    "role": "button"
+   },
+   {
+    "fill": "Why won.t it be done",
+    "value": "Studios can already play their own music in class; not something we will build."
+   }
+  ]
+ }
+}

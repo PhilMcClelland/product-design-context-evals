@@ -155,6 +155,53 @@ try:
     check("default catch jobs", {y: ex.default_catch_jobs("invoicing", y) for _w, y in ex.DEFAULT_CATCHES["invoicing"]},
           {"y8-chase-by-invoice": ["chase"], "y10-no-days-past-due": ["chase"], "y7-viewer-can-record": ["lookup"],
            "y9-lookup-ignores-query": ["lookup"], "y2-overdue-not-separated": ["chase"]})
+
+    # issue triage (2026-12-22): its own states, the state->rule map, and its catch pairs
+    TRI = ["01-triage-pile", "02-triage-deciding", "03-triage-after", "04-duplicate-before", "05-mine", "06-issue-detail",
+           "07-wont-do-before", "08-monday-review", "09-support-search", "10-support-reopen"]
+    TRUNS = ["triage__atlassian__C2__haiku__r01", "triage__atlassian__C1__haiku__r02"]
+
+    def tpage(folder, tag, unreached=(), outcomes=None, resolved=None):
+        folder.mkdir(parents=True)
+        (folder.parent / "tests.json").write_text(json.dumps({r: {"outcome": (outcomes or {}).get(r, "pass")}
+                                                              for r in ("B1", "B2", "B3", "B4", "B5", "B6", "D2", "D5", "D7")}))
+        if resolved:
+            (folder / "resolved.json").write_text(json.dumps(resolved))
+        (folder / "screens.json").write_text(json.dumps({"states": {s: {"reached": s not in unreached, "dialogs": [], "errors": []} for s in TRI}}))
+        for s in TRI:
+            if s not in unreached:
+                (folder / f"{s}.png").write_bytes(f"{tag}:{s}".encode())
+
+    for name, kw, want in [
+            # a build that reopens at the first press has no "before confirming" screen: D7 fails, B6 can still pass
+            ("reopen missing, D7 failed", {"unreached": ["10-support-reopen"], "outcomes": {"D7": "fail"}}, "written"),
+            ("reopen missing, D7 passed though B6 handled", {"unreached": ["10-support-reopen"], "outcomes": {"B6": "handle"}}, "refused"),
+            ("detail missing, D5 handle unchecked", {"unreached": ["06-issue-detail"], "outcomes": {"D5": "handle"}}, "refused"),
+            ("detail missing, D5 handle, by eye cannot", {"unreached": ["06-issue-detail"], "outcomes": {"D5": "handle"},
+                                                         "resolved": {"06-issue-detail": {"verdict": "cannot"}}}, "written"),
+            ("review missing, D2 passed", {"unreached": ["08-monday-review"]}, "refused"),
+            ("pile missing, B1 failed", {"unreached": ["01-triage-pile", "02-triage-deciding", "03-triage-after"], "outcomes": {"B1": "fail"}}, "written")]:
+        g = tmp / ("t-" + str(abs(hash(name)) % 10**8))
+        for i, r in enumerate(TRUNS):
+            tpage(g / r / "screens", f"t{i}", **(kw if i == 0 else {}))
+        (g / "pairs.json").write_text(json.dumps({"plan": "t", "pairs": [{"spec": "triage", "left": TRUNS[0], "right": TRUNS[1], "id": "P01"}]}))
+        o = tmp / ("tout-" + g.name)
+        try:
+            run([str(g), "--out", str(o), "--set", "tri-t", "--no-catch", "--repeats", "0"])
+            got = "written"
+        except SystemExit:
+            got = "refused"
+        check(f"triage gate: {name}", got, want)
+        if got == "written" and name == "pile missing, B1 failed":
+            tm = json.loads((o / "manifest.json").read_text())
+            check("triage jobs", [(j["id"], len(j["screens"])) for j in tm["jobs"]], [("triage", 4), ("work", 3), ("monday", 1), ("support", 2)])
+            check("triage title", tm["title"], "Larkspur issues")
+            check("triage pair asks only jobs both show", tm["items"][0]["jobs"], ["work", "monday", "support"])
+        shutil.rmtree(o, ignore_errors=True)
+    check("default triage catch jobs", {y: ex.default_catch_jobs("triage", y) for _w, y in ex.DEFAULT_CATCHES["triage"]},
+          {"y27-example-search-filters-nothing": ["support"], "y36-open-and-next-moves-nothing": ["triage"],
+           "y37-quiet-lists-waiting": ["monday"], "y38-timeline-drops-priority": ["work"]})
+    check("triage catch dir", ex.DEFAULT_CATCH_DIRS["triage"].name, "tri-v1.1-catch")
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 

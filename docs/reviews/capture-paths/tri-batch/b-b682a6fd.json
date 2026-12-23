@@ -1,0 +1,15 @@
+{
+ "06-issue-detail": {
+  "role": "lead",
+  "path": "All open link -> #444 -> issue page shown",
+  "steps": [
+   {
+    "click": "All open",
+    "role": "link"
+   },
+   {
+    "click": "#444 "
+   }
+  ]
+ }
+}
