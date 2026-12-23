@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1306" width="900" height="1306" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1322" width="900" height="1322" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6e7781"/></marker></defs>
-<rect width="900" height="1306" fill="#ffffff"/>
+<rect width="900" height="1322" fill="#ffffff"/>
 <text x="20" y="32" font-size="22" font-weight="700" fill="#1f2328">How the study works, 2 of 2: a batch, scoring and rating</text>
 <rect x="20" y="50" width="22" height="15" rx="3" fill="#fff" stroke="#0969da" stroke-width="2"/><text x="50" y="62" font-size="13.5" fill="#1f2328">CODE: a script</text>
 <rect x="179.60000000000002" y="50" width="22" height="15" rx="3" fill="#fff" stroke="#8250df" stroke-width="2"/><text x="209.60000000000002" y="62" font-size="13.5" fill="#1f2328">AGENT: a model</text>
@@ -40,7 +40,7 @@
 <text x="478" y="321" font-size="13.5" fill="#59636e">screens and typecheck</text>
 <text x="478" y="338" font-size="13.5" fill="#59636e">and lint</text>
 <text x="478" y="361" font-size="13" font-style="italic" fill="#59636e">after: Sam Rose&#x27;s ds check,</text>
-<text x="478" y="377" font-size="13" font-style="italic" fill="#59636e">Kaelig&#x27;s reinforcement</text>
+<text x="478" y="377" font-size="13" font-style="italic" fill="#59636e">Fern&#x27;s checks, Kaelig&#x27;s</text>
 <text x="478" y="393" font-size="13" font-style="italic" fill="#59636e">loops; closest to: Gusto&#x27;s</text>
 <text x="478" y="409" font-size="13" font-style="italic" fill="#59636e">scorers</text>
 <rect x="692" y="212" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
@@ -53,8 +53,8 @@
 <path d="M222,240 H240" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
 <path d="M446,240 H464" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
 <path d="M670,240 H688" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
-<rect x="14" y="448" width="212" height="191" rx="11" fill="#fff8c5" stroke="#9a6700" stroke-width="2" stroke-dasharray="6,4"/>
-<rect x="20" y="454" width="200" height="179" rx="7" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
+<rect x="14" y="448" width="212" height="207" rx="11" fill="#fff8c5" stroke="#9a6700" stroke-width="2" stroke-dasharray="6,4"/>
+<rect x="20" y="454" width="200" height="195" rx="7" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
 <text x="30" y="472" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#8250df">AGENT</tspan></text>
 <text x="210" y="472" font-size="13" text-anchor="end" font-style="italic" fill="#9a6700" font-weight="700">differs</text>
 <text x="30" y="492" font-size="15.5" font-weight="700" fill="#1f2328">Review loop</text>
@@ -64,7 +64,8 @@
 <text x="30" y="563" font-size="13.5" fill="#59636e">checks; in C4, also the</text>
 <text x="30" y="580" font-size="13.5" fill="#59636e">product description</text>
 <text x="30" y="603" font-size="13" font-style="italic" fill="#59636e">closest to: Kaelig&#x27;s</text>
-<text x="30" y="619" font-size="13" font-style="italic" fill="#59636e">isolated-critic loops</text>
+<text x="30" y="619" font-size="13" font-style="italic" fill="#59636e">isolated critics; Fern&#x27;s</text>
+<text x="30" y="635" font-size="13" font-style="italic" fill="#59636e">review agent in CI</text>
 <rect x="244" y="454" width="200" height="107" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
 <text x="254" y="472" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
 <text x="254" y="492" font-size="15.5" font-weight="700" fill="#1f2328">Score</text>
@@ -73,95 +74,95 @@
 <text x="254" y="546" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the running app</text>
 <path d="M792.0,338 V440 H120.0 V450" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
 <path d="M222,482 H240" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
-<path d="M450.0,657 V677" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
-<text x="20" y="709" font-size="19" font-weight="700" fill="#1f2328">4. Is each job done?</text>
-<text x="20" y="733" font-size="13.5" fill="#59636e">The tests are the registered measure. By-eye verdicts are applied on top, and both figures are reported.</text>
-<text x="20" y="751" font-size="13.5" fill="#59636e">The navigator is exploratory.</text>
-<rect x="20" y="769" width="200" height="107" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
-<text x="30" y="787" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
-<text x="210" y="787" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">blind</text>
-<text x="30" y="807" font-size="15.5" font-weight="700" fill="#1f2328">Hidden tests</text>
-<text x="30" y="827" font-size="13.5" fill="#1f2328">click through each job</text>
-<text x="30" y="844" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the running app,</text>
-<text x="30" y="861" font-size="13.5" fill="#59636e">by role and name</text>
-<rect x="244" y="769" width="200" height="124" rx="7" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
-<text x="254" y="787" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#8250df">AGENT</tspan></text>
-<text x="434" y="787" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">blind</text>
-<text x="254" y="807" font-size="15.5" font-weight="700" fill="#1f2328">By-eye check</text>
-<text x="254" y="827" font-size="13.5" fill="#1f2328">tries each screen the</text>
-<text x="254" y="844" font-size="13.5" fill="#1f2328">tests missed</text>
-<text x="254" y="861" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the running app</text>
-<text x="254" y="878" font-size="13.5" fill="#59636e">and the screen to reach</text>
-<rect x="468" y="769" width="200" height="124" rx="7" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
-<text x="478" y="787" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#8250df">AGENT</tspan></text>
-<text x="658" y="787" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">blind</text>
-<text x="478" y="807" font-size="15.5" font-weight="700" fill="#1f2328">Agent navigator</text>
-<text x="478" y="827" font-size="13.5" fill="#1f2328">tries one job as a user</text>
-<text x="478" y="844" font-size="13.5" fill="#1f2328">would</text>
-<text x="478" y="861" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> who it is, the job</text>
-<text x="478" y="878" font-size="13.5" fill="#59636e">and the app</text>
-<path d="M222,797 H240" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
-<text x="20" y="957" font-size="19" font-weight="700" fill="#1f2328">5. Rating and tally</text>
-<rect x="20" y="981" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
-<text x="30" y="999" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
-<text x="30" y="1019" font-size="15.5" font-weight="700" fill="#1f2328">Pair draw</text>
-<text x="30" y="1039" font-size="13.5" fill="#1f2328">pairs builds at random,</text>
-<text x="30" y="1056" font-size="13.5" fill="#1f2328">within one design system</text>
-<text x="30" y="1073" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> each build&#x27;s</text>
-<text x="30" y="1090" font-size="13.5" fill="#59636e">condition</text>
-<rect x="244" y="981" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
-<text x="254" y="999" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
-<text x="434" y="999" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">blind</text>
-<text x="254" y="1019" font-size="15.5" font-weight="700" fill="#1f2328">Screen capture</text>
-<text x="254" y="1039" font-size="13.5" fill="#1f2328">screenshots each job in</text>
-<text x="254" y="1056" font-size="13.5" fill="#1f2328">both builds</text>
-<text x="254" y="1073" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the tests&#x27; steps,</text>
-<text x="254" y="1090" font-size="13.5" fill="#59636e">or a by-eye path</text>
-<rect x="468" y="981" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
-<text x="478" y="999" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
-<text x="658" y="999" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">blind</text>
-<text x="478" y="1019" font-size="15.5" font-weight="700" fill="#1f2328">Coverage gate</text>
-<text x="478" y="1039" font-size="13.5" fill="#1f2328">asks only about jobs both</text>
-<text x="478" y="1056" font-size="13.5" fill="#1f2328">builds can show</text>
-<text x="478" y="1073" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> which screens each</text>
-<text x="478" y="1090" font-size="13.5" fill="#59636e">build has</text>
-<rect x="692" y="981" width="200" height="124" rx="7" fill="#ffffff" stroke="#bf3989" stroke-width="2"/>
-<text x="702" y="999" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#bf3989">PERSON</tspan></text>
-<text x="882" y="999" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">blind</text>
-<text x="702" y="1019" font-size="15.5" font-weight="700" fill="#1f2328">Pairwise rating</text>
-<text x="702" y="1039" font-size="13.5" fill="#1f2328">picks the better build,</text>
-<text x="702" y="1056" font-size="13.5" fill="#1f2328">overall and per job</text>
-<text x="702" y="1073" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> screens of two</text>
-<text x="702" y="1090" font-size="13.5" fill="#59636e">builds, no labels</text>
-<path d="M222,1009 H240" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
-<path d="M446,1009 H464" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
-<path d="M670,1009 H688" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
-<path d="M304,895 V977" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)" stroke-dasharray="6,4"/>
-<path d="M384,895 V907 H528 V977" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)" stroke-dasharray="6,4"/>
-<text x="536" y="927" font-size="13.5" fill="#59636e">click paths and verdicts</text>
-<rect x="20" y="1135" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
-<text x="30" y="1153" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
-<text x="30" y="1173" font-size="15.5" font-weight="700" fill="#1f2328">Vetting</text>
-<text x="30" y="1193" font-size="13.5" fill="#1f2328">drops extra raters who</text>
-<text x="30" y="1210" font-size="13.5" fill="#1f2328">miss check pairs</text>
-<text x="30" y="1227" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> check pairs and</text>
-<text x="30" y="1244" font-size="13.5" fill="#59636e">repeats</text>
-<rect x="244" y="1135" width="200" height="141" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
-<text x="254" y="1153" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
-<text x="254" y="1173" font-size="15.5" font-weight="700" fill="#1f2328">Whose picks count</text>
-<text x="254" y="1193" font-size="13.5" fill="#1f2328">vetted raters if they</text>
-<text x="254" y="1210" font-size="13.5" fill="#1f2328">cover enough pairs, else</text>
-<text x="254" y="1227" font-size="13.5" fill="#1f2328">the author</text>
-<text x="254" y="1244" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> how many pairs</text>
-<text x="254" y="1261" font-size="13.5" fill="#59636e">each covered</text>
-<rect x="468" y="1135" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
-<text x="478" y="1153" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
-<text x="478" y="1173" font-size="15.5" font-weight="700" fill="#1f2328">Tally</text>
-<text x="478" y="1193" font-size="13.5" fill="#1f2328">runs the registered test</text>
-<text x="478" y="1210" font-size="13.5" fill="#1f2328">on overall picks</text>
-<text x="478" y="1227" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the picks, with</text>
-<text x="478" y="1244" font-size="13.5" fill="#59636e">conditions revealed</text>
-<path d="M792.0,1107 V1121 H120.0 V1131" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
-<path d="M222,1163 H240" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
-<path d="M446,1163 H464" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M450.0,673 V693" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="20" y="725" font-size="19" font-weight="700" fill="#1f2328">4. Is each job done?</text>
+<text x="20" y="749" font-size="13.5" fill="#59636e">The tests are the registered measure. By-eye verdicts are applied on top, and both figures are reported.</text>
+<text x="20" y="767" font-size="13.5" fill="#59636e">The navigator is exploratory.</text>
+<rect x="20" y="785" width="200" height="107" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+<text x="30" y="803" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
+<text x="210" y="803" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">blind</text>
+<text x="30" y="823" font-size="15.5" font-weight="700" fill="#1f2328">Hidden tests</text>
+<text x="30" y="843" font-size="13.5" fill="#1f2328">click through each job</text>
+<text x="30" y="860" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the running app,</text>
+<text x="30" y="877" font-size="13.5" fill="#59636e">by role and name</text>
+<rect x="244" y="785" width="200" height="124" rx="7" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
+<text x="254" y="803" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#8250df">AGENT</tspan></text>
+<text x="434" y="803" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">blind</text>
+<text x="254" y="823" font-size="15.5" font-weight="700" fill="#1f2328">By-eye check</text>
+<text x="254" y="843" font-size="13.5" fill="#1f2328">tries each screen the</text>
+<text x="254" y="860" font-size="13.5" fill="#1f2328">tests missed</text>
+<text x="254" y="877" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the running app</text>
+<text x="254" y="894" font-size="13.5" fill="#59636e">and the screen to reach</text>
+<rect x="468" y="785" width="200" height="124" rx="7" fill="#ffffff" stroke="#8250df" stroke-width="2"/>
+<text x="478" y="803" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#8250df">AGENT</tspan></text>
+<text x="658" y="803" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">blind</text>
+<text x="478" y="823" font-size="15.5" font-weight="700" fill="#1f2328">Agent navigator</text>
+<text x="478" y="843" font-size="13.5" fill="#1f2328">tries one job as a user</text>
+<text x="478" y="860" font-size="13.5" fill="#1f2328">would</text>
+<text x="478" y="877" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> who it is, the job</text>
+<text x="478" y="894" font-size="13.5" fill="#59636e">and the app</text>
+<path d="M222,813 H240" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="20" y="973" font-size="19" font-weight="700" fill="#1f2328">5. Rating and tally</text>
+<rect x="20" y="997" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+<text x="30" y="1015" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
+<text x="30" y="1035" font-size="15.5" font-weight="700" fill="#1f2328">Pair draw</text>
+<text x="30" y="1055" font-size="13.5" fill="#1f2328">pairs builds at random,</text>
+<text x="30" y="1072" font-size="13.5" fill="#1f2328">within one design system</text>
+<text x="30" y="1089" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> each build&#x27;s</text>
+<text x="30" y="1106" font-size="13.5" fill="#59636e">condition</text>
+<rect x="244" y="997" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+<text x="254" y="1015" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
+<text x="434" y="1015" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">blind</text>
+<text x="254" y="1035" font-size="15.5" font-weight="700" fill="#1f2328">Screen capture</text>
+<text x="254" y="1055" font-size="13.5" fill="#1f2328">screenshots each job in</text>
+<text x="254" y="1072" font-size="13.5" fill="#1f2328">both builds</text>
+<text x="254" y="1089" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the tests&#x27; steps,</text>
+<text x="254" y="1106" font-size="13.5" fill="#59636e">or a by-eye path</text>
+<rect x="468" y="997" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+<text x="478" y="1015" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
+<text x="658" y="1015" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">blind</text>
+<text x="478" y="1035" font-size="15.5" font-weight="700" fill="#1f2328">Coverage gate</text>
+<text x="478" y="1055" font-size="13.5" fill="#1f2328">asks only about jobs both</text>
+<text x="478" y="1072" font-size="13.5" fill="#1f2328">builds can show</text>
+<text x="478" y="1089" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> which screens each</text>
+<text x="478" y="1106" font-size="13.5" fill="#59636e">build has</text>
+<rect x="692" y="997" width="200" height="124" rx="7" fill="#ffffff" stroke="#bf3989" stroke-width="2"/>
+<text x="702" y="1015" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#bf3989">PERSON</tspan></text>
+<text x="882" y="1015" font-size="13" text-anchor="end" font-style="italic" fill="#59636e">blind</text>
+<text x="702" y="1035" font-size="15.5" font-weight="700" fill="#1f2328">Pairwise rating</text>
+<text x="702" y="1055" font-size="13.5" fill="#1f2328">picks the better build,</text>
+<text x="702" y="1072" font-size="13.5" fill="#1f2328">overall and per job</text>
+<text x="702" y="1089" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> screens of two</text>
+<text x="702" y="1106" font-size="13.5" fill="#59636e">builds, no labels</text>
+<path d="M222,1025 H240" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M446,1025 H464" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M670,1025 H688" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M304,911 V993" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)" stroke-dasharray="6,4"/>
+<path d="M384,911 V923 H528 V993" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)" stroke-dasharray="6,4"/>
+<text x="536" y="943" font-size="13.5" fill="#59636e">click paths and verdicts</text>
+<rect x="20" y="1151" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+<text x="30" y="1169" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
+<text x="30" y="1189" font-size="15.5" font-weight="700" fill="#1f2328">Vetting</text>
+<text x="30" y="1209" font-size="13.5" fill="#1f2328">drops extra raters who</text>
+<text x="30" y="1226" font-size="13.5" fill="#1f2328">miss check pairs</text>
+<text x="30" y="1243" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> check pairs and</text>
+<text x="30" y="1260" font-size="13.5" fill="#59636e">repeats</text>
+<rect x="244" y="1151" width="200" height="141" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+<text x="254" y="1169" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
+<text x="254" y="1189" font-size="15.5" font-weight="700" fill="#1f2328">Whose picks count</text>
+<text x="254" y="1209" font-size="13.5" fill="#1f2328">vetted raters if they</text>
+<text x="254" y="1226" font-size="13.5" fill="#1f2328">cover enough pairs, else</text>
+<text x="254" y="1243" font-size="13.5" fill="#1f2328">the author</text>
+<text x="254" y="1260" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> how many pairs</text>
+<text x="254" y="1277" font-size="13.5" fill="#59636e">each covered</text>
+<rect x="468" y="1151" width="200" height="124" rx="7" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+<text x="478" y="1169" font-size="13" font-weight="700" letter-spacing=".04em"><tspan fill="#0969da">CODE</tspan></text>
+<text x="478" y="1189" font-size="15.5" font-weight="700" fill="#1f2328">Tally</text>
+<text x="478" y="1209" font-size="13.5" fill="#1f2328">runs the registered test</text>
+<text x="478" y="1226" font-size="13.5" fill="#1f2328">on overall picks</text>
+<text x="478" y="1243" font-size="13.5" fill="#59636e"><tspan font-weight="700">Sees:</tspan> the picks, with</text>
+<text x="478" y="1260" font-size="13.5" fill="#59636e">conditions revealed</text>
+<path d="M792.0,1123 V1137 H120.0 V1147" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M222,1179 H240" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M446,1179 H464" stroke="#6e7781" stroke-width="2" fill="none" marker-end="url(#a)"/>
 </svg>

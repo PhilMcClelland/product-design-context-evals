@@ -177,8 +177,8 @@ CONTEXT_WORDS = {"system_kit": "design system", "usage_guidance": "its usage doc
 # Whose practice a step stands for (docs/process/methods.md, "Whose practices"; sources in docs/prior-art/README.md).
 # "after:" = ours follows theirs; "closest to:" = ours only approximates it.
 ATTRIB = {"assemble": "after: each system's own docs; the skill, by the study's author",
-          "gates": "after: Sam Rose's ds check, Kaelig's reinforcement loops; closest to: Gusto's scorers",
-          "review_loop": "closest to: Kaelig's isolated-critic loops"}
+          "gates": "after: Sam Rose's ds check, Fern's checks, Kaelig's loops; closest to: Gusto's scorers",
+          "review_loop": "closest to: Kaelig's isolated critics; Fern's review agent in CI"}
 GATE_WORDS = {"api-coverage": "API calls", "render": "blank screens", "typecheck and lint": "typecheck and lint"}
 
 

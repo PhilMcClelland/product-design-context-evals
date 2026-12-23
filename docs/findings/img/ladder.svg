@@ -26,7 +26,7 @@
 <rect x="76" y="424" width="800" height="54" rx="6" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/>
 <text x="90" y="448" font-size="17" fill="#1f2328" font-weight="700">6</text>
 <text x="116" y="448" font-size="15" fill="#1f2328">+ checks that feed back into the build</text>
-<text x="116" y="468" font-size="13" fill="#59636e" font-style="italic">closest to: Kaelig&#x27;s isolated-critic loops</text>
+<text x="116" y="468" font-size="13" fill="#59636e" font-style="italic">closest to: Kaelig&#x27;s isolated-critic loops; Fern&#x27;s design-review agent in CI</text>
 <text x="862" y="448" font-size="14" fill="#59636e" text-anchor="end">BUILT · exploratory (review loop)</text>
 <line x1="42" y1="513.0" x2="68" y2="513.0" stroke="#6e7781" stroke-width="3"/>
 <rect x="76" y="486" width="800" height="54" rx="6" fill="#ffffff" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="6,4"/>

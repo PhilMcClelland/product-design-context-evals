@@ -44,7 +44,7 @@ def text(o, x, y, s, px=15, fill=INK, weight=None, anchor=None, italic=False):
 # (rung, practice, status, note, whose practice). status: now / built / later. "after:" = ours follows theirs;
 # "closest to:" = ours only approximates it. Sources: docs/prior-art/README.md; mapping: docs/process/methods.md.
 RUNGS = [
-    (6, "+ checks that feed back into the build", "built", "exploratory (review loop)", "closest to: Kaelig's isolated-critic loops"),
+    (6, "+ checks that feed back into the build", "built", "exploratory (review loop)", "closest to: Kaelig's isolated-critic loops; Fern's design-review agent in CI"),
     (5, "+ designing in the domain model's language before building", "later", "screen, then rate", "after: the skill, by the study's author"),
     (4, "+ the product's domain model", "now", "C2, with rung 3", "after: the skill, by the study's author, drawing on Yesenia Perez-Cruz"),
     (3, "+ examples", "partial", "split out in the first later study", "after: Gusto (Jay Johnson), validated copy-ready examples"),
