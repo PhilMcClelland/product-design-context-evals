@@ -14,8 +14,9 @@ own). Each failing node's colours are attributed by analysis/contrast_sources.py
 Per build writes <out_dir>/<id>.json (classes per node) and <out_dir>/facts/<id>.json (the collected declarations), where <id>
 is the opaque blind_id when the batch has a batch-key.json (only its existence is checked; it is never opened). From the
 manifest only spec, system, workspace_id, diff_sha256 and excluded are read. Never writes under runs/.
---summary: shares per source class, over failing nodes and over builds, overall and by design system. Never by condition (the
-files don't hold it). The no-system builds are counted in the overall figures only: that system is one condition's arm.
+--summary: shares per source class, over failing nodes and over builds, over all design systems and by system. Never by
+condition (the files don't hold it). Builds with no design system are left out of every figure: that system is one
+condition's arm, and an overall figure that held them would report them by subtraction.
 """
 import json, os, shutil, signal, subprocess, sys, tempfile
 from collections import Counter
@@ -186,15 +187,20 @@ def table(recs: list, label: str) -> list:
 def summary(out: Path) -> str:
     recs = [json.loads(f.read_text()) for f in sorted(out.glob("*.json"))]
     inc = [r for r in recs if not r.get("excluded")]
+    nosys = [r for r in inc if r["system"] == "none"]
+    inc = [r for r in inc if r["system"] != "none"]
     ok = [r for r in inc if "error" not in r]
     stored = sum(r.get("failing_screens_stored", 0) for r in inc)
     rerun = sum(r["states_rerun"] for r in ok)
     repro = sum(r["states_reproduced"] for r in ok)
-    lines = [f"builds: {len(recs)} ({len(recs) - len(inc)} excluded, left out; {len(inc) - len(ok)} errors: "
-             f"{dict(Counter(r['error'] for r in inc if 'error' in r))})",
-             f"stored failing screens {stored}: by-eye path skipped {sum(r.get('by_eye_skipped', 0) for r in inc)}, re-run {rerun}, failing again {repro}"]
-    lines += table(ok, "all systems")
-    for system in sorted({r["system"] for r in ok} - {"none"}):
+    lines = [f"builds: {len(recs)} ({len(recs) - len(inc) - len(nosys)} excluded, left out)",
+             f"left out: {len(nosys)} builds with no design system (that system is one condition's arm, so even a subtraction"
+             " from an overall figure would report it)",
+             f"errors: {len(inc) - len(ok)} {dict(Counter(r['error'] for r in inc if 'error' in r))}",
+             f"stored failing screens {stored}: by-eye path skipped {sum(r.get('by_eye_skipped', 0) for r in inc)}, re-run {rerun}, failing again {repro}",
+             f"builds with a stored failing screen: {sum(r.get('failing_screens_stored', 0) > 0 for r in inc)}"]
+    lines += table(ok, "all design systems")
+    for system in sorted({r["system"] for r in ok}):
         lines += table([r for r in ok if r["system"] == system], system)
     return "\n".join(lines)
 

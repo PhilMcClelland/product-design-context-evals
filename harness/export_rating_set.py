@@ -20,7 +20,7 @@ It prints counts only (never run names), so it can be run on an unrated batch.
 Items: `pair` (one per pairs.json pair), `repeat` (a pair with A and B swapped; `--repeats`, default 10, or `all`) and
 `catch` (a correct hand-written test page against a should-fail one built on it, `correct` naming the side of the
 correct page for every job its defect touches; docs/prereg.md, rater protocol). Catch screens come from
-`--catch-dir` (default per spec: docs/reviews/test-validation/inv-v1.1-rc6 or tri-v1.1-catch), `screens-<W>/` and `screens-<Y>/`; capture the
+`--catch-dir` (default per spec: docs/reviews/test-validation/inv-v1.1-rc6 or tri-v1.1-catch-h2), `screens-<W>/` and `screens-<Y>/`; capture the
 should-fail pages first with harness/capture_catch_screens.py (validate_tests.py only captures should-pass pages).
 Each screen entry is null when that build didn't reach the state, else {"file"} plus a "note" when a browser confirm
 dialog appeared in the spec's dialog state (as critique_pairs.py shows it).
@@ -83,7 +83,8 @@ DEFAULT_CATCHES = {
                ("w30-open-and-next", "y38-timeline-drops-priority")],           # D5: no priority changes on the timeline (06)
 }
 DEFAULT_CATCH_DIRS = {"invoicing": ROOT / "docs" / "reviews" / "test-validation" / "inv-v1.1-rc6",
-                      "triage": ROOT / "docs" / "reviews" / "test-validation" / "tri-v1.1-catch"}
+                      # triage: the same pages recaptured with the overlay rule (h2, 2026-12-23), like screens-tri1b
+                      "triage": ROOT / "docs" / "reviews" / "test-validation" / "tri-v1.1-catch-h2"}
 
 
 def fail(msg):

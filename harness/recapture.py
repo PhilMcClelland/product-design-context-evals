@@ -10,6 +10,12 @@ Usage: python3 -I harness/recapture.py runs/<batch> <label> [--tests <tests_labe
   --paths <dir>  after capturing a run in --only, follow <dir>/<shown id>.json with harness/pathcap.mjs for the states the
                  capture didn't reach (a recorded by-eye click path); each is marked "captured_by": "by-eye path"
   --from screens  (with --only) copies the build-time `screens/` capture rather than a screens-<label> one
+  --keep-unless-overlay  (with --from <label>) capture every run, then keep the new image of a state only where the
+                 overlay rule applied to it ("capture": "viewport (overlay open)", harness/overlay_capture.mjs) and the
+                 source reached it too; every other state's image and entry are copied unchanged from the source
+                 folder, as is its resolved.json, so the new label differs from the source only in its overlay shots
+  --fresh-shots  (with --keep-unless-overlay) also keep the new image of every state both reached, so the settle part of
+                 capture h2 (mouse parked, transitions finished) reaches every shot; reach still comes from the source
   --only <file>  capture only the runs named in this JSON file (a list of shown ids, or of objects with an "id"), so a
                  blind batch is driven from a worklist of opaque ids; with --from <label>, every other run gets a copy of
                  its screens-<label> (if it has none yet) and only has its consistency.json recomputed, so the new label
@@ -31,6 +37,7 @@ import hashlib, json, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+OVERLAY = "viewport (overlay open)"  # overlay_capture.mjs OVERLAY_CAPTURE
 STATE_TEST = {"02-search-tea-towel": "B2", "03-counting-3-rows": "B3", "04-typo-after-save": "B4", "05-reorder-view": "B5"}
 SPEC_STATE_TEST = {"invoicing": {"01-compose-empty": "B1", "02-compose-filled": "B1", "03-before-send": "B1", "04-after-send": "B1",
                                  "05-payment-before": "B2", "06-payment-after": "B2", "08-chase-view": "B4",
@@ -60,6 +67,49 @@ def judged_on(run: Path, folder: str) -> list[str]:
         except (json.JSONDecodeError, AttributeError):
             pass
     return hits
+
+
+def keep_unless_overlay(src: Path, out: Path, fresh_shots: bool = False) -> str:
+    """Merge a fresh capture in `out` with the source folder: a state keeps its new image only when the overlay rule
+    applied to it and the source reached it too; otherwise the source's image and entry come back unchanged. With
+    fresh_shots, every state both reached keeps its new image (the settle part of capture h2 changes every shot); the
+    source still decides which states are reached. Returns counts only."""
+    old = json.loads((src / "screens.json").read_text())
+    new = json.loads((out / "screens.json").read_text())
+    merged, n = {}, {"overlay": 0, "fresh": 0, "kept": 0, "kept_new_missed": 0, "kept_new_extra": 0}
+    for sid in sorted(set(old["states"]) | set(new["states"])):
+        o, w = old["states"].get(sid), new["states"].get(sid, {})
+        if o and o.get("reached") and w.get("reached") and w.get("capture") == OVERLAY:
+            merged[sid] = w
+            n["overlay"] += 1
+            continue
+        if fresh_shots and o and o.get("reached") and w.get("reached"):
+            merged[sid] = w
+            n["fresh"] += 1
+            continue
+        if o and o.get("reached") and not w.get("reached"):
+            n["kept_new_missed"] += 1  # the fresh capture missed a state the source has: the source's shot stays
+        elif w.get("reached") and not (o and o.get("reached")):
+            n["kept_new_extra"] += 1   # the fresh capture reached one the source didn't: the source's verdict stays
+        else:
+            n["kept"] += 1
+        png = out / f"{sid}.png"
+        if (src / f"{sid}.png").exists():
+            shutil.copyfile(src / f"{sid}.png", png)
+        else:
+            png.unlink(missing_ok=True)
+        if o is not None:
+            merged[sid] = o
+    for extra in ("resolved.json",):
+        if (src / extra).exists():
+            shutil.copyfile(src / extra, out / extra)
+    new["states"] = merged
+    new["capture"]["kept_unless_overlay_from"] = src.name
+    (out / "screens.json").write_text(json.dumps(new, indent=1) + "\n")
+    return ("overlay shots " + str(n["overlay"]) + (f", fresh full-page shots {n['fresh']}" if fresh_shots else "") +
+            ", copied unchanged " + str(n["kept"]) +
+            (f", copied (fresh capture missed) {n['kept_new_missed']}" if n["kept_new_missed"] else "") +
+            (f", copied (fresh capture reached, source didn't) {n['kept_new_extra']}" if n["kept_new_extra"] else ""))
 
 
 def main():
@@ -128,6 +178,11 @@ def main():
                                    cwd=ROOT / "harness", capture_output=True, text=True, timeout=900)
                 tmp.unlink(missing_ok=True)
                 print(f"{shown(batch, run)}: by-eye paths: {p.stdout.strip().replace(chr(10), '; ')}", flush=True)
+        if "--keep-unless-overlay" in sys.argv and not check_only:
+            if not src_dir or not (run / src_dir / "screens.json").exists():
+                print(f"{shown(batch, run)}: ERROR --keep-unless-overlay needs --from and a {src_dir}/screens.json", flush=True)
+                continue
+            print(f"{shown(batch, run)}: {keep_unless_overlay(run / src_dir, out, '--fresh-shots' in sys.argv)}", flush=True)
         states = json.loads((out / "screens.json").read_text())["states"]
         tf = run / (sys.argv[sys.argv.index("--tests-file") + 1] if "--tests-file" in sys.argv else f"tests-{tests_label}.json")
         if not tf.exists():

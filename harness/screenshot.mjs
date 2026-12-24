@@ -10,6 +10,7 @@ import { spawn } from 'node:child_process'
 import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs'
 import net from 'node:net'
 import path from 'node:path'
+import { captureState, CAPTURE_VERSION as HARNESS_CAPTURE } from './overlay_capture.mjs'
 
 const args = process.argv.slice(2)
 const WALK = args.includes('--walkthrough')  // record each click on a state's path: a frame before it, control outlined
@@ -26,7 +27,9 @@ const freePort = () => new Promise((res) => { const s = net.createServer(); s.li
 const port = await freePort()
 const srv = spawn(path.join(path.resolve(repo), 'node_modules/.bin/vite'), ['preview', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: path.resolve(repo), stdio: 'ignore' })
 const base = `http://127.0.0.1:${port}`
-const report = { capture: { file: captureFile, version: CAPTURE_VERSION ?? null }, states: {} }
+// harness: the harness's own capture rule (h2: a viewport shot while an overlay is open; overlay_capture.mjs), apart
+// from the spec's state code version
+const report = { capture: { file: captureFile, version: CAPTURE_VERSION ?? null, harness: HARNESS_CAPTURE }, states: {} }
 const browser = await chromium.launch()
 
 // --walkthrough (task-based critique, 2026-12-15): wrap Playwright's click/check so that, while a state is being
@@ -79,7 +82,7 @@ try {
     const errors = []
     page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`) })
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`))
-    let reached = false, axe = null, clipped = []
+    let reached = false, axe = null, clipped = [], shot = {}
     if (WALK) {
       const dir = path.join(outDir, `${s.id}.steps`)
       mkdirSync(dir, { recursive: true })
@@ -94,7 +97,7 @@ try {
     try {
       reached = await Promise.race([s.reach(page, base), new Promise((_, rej) => setTimeout(() => rej(new Error('state timed out')), s.timeoutMs ?? 60000))])
       if (reached) {
-        await page.screenshot({ path: path.join(outDir, `${s.id}.png`), fullPage: true })
+        shot = await captureState(page, path.join(outDir, `${s.id}.png`))  // full page, or the viewport while an overlay is open
         // Judge-results review (2026-12-14): a full-page capture can't show content inside a scrolling panel. Record each
         // clipped scroll area (how much of it is hidden) so captions or a later capture can account for it; the
         // capture itself is unchanged, so it still shows the page as a person sees it.
@@ -113,7 +116,7 @@ try {
     const extra = reached && typeof reached === 'object' ? { asked: reached.asked, native: reached.native, via: reached.via } : {}
     const steps = WALK && rec ? rec.steps : undefined
     rec = null
-    report.states[s.id] = { reached: !!reached, ...extra, dialogs: page.__dialogs, axe, clipped, errors, ...(steps ? { steps } : {}) }
+    report.states[s.id] = { reached: !!reached, ...shot, ...extra, dialogs: page.__dialogs, axe, clipped, errors, ...(steps ? { steps } : {}) }
     await ctx.close()
   }
 } finally {

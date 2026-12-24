@@ -3,7 +3,7 @@
 
 Usage: python3 -I harness/agentnav/blind_vs_tests.py <runs/batch dir> <tests file name, e.g. tests.json>
 
-NOT RUN by the 2026-12-23 blind agentnav session: its brief allowed reading only each run's manifest.json. This reads,
+Run 2026-12-23 after the coordinator allowed reading the tests files for counts under the blind rules. This reads,
 per run, manifest.json (run_id -> opaque id) and the named tests file, and from that only the outcome of the rules the
 navigator was run on (triage B1, B2, B4, B6; invoicing B1). Prints a job x (navigator, tests) cross-tab and completion
 counts over those jobs. It never prints or writes an id, run name, condition or system.

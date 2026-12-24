@@ -201,7 +201,7 @@ try:
     check("default triage catch jobs", {y: ex.default_catch_jobs("triage", y) for _w, y in ex.DEFAULT_CATCHES["triage"]},
           {"y27-example-search-filters-nothing": ["support"], "y36-open-and-next-moves-nothing": ["triage"],
            "y37-quiet-lists-waiting": ["monday"], "y38-timeline-drops-priority": ["work"]})
-    check("triage catch dir", ex.DEFAULT_CATCH_DIRS["triage"].name, "tri-v1.1-catch")
+    check("triage catch dir", ex.DEFAULT_CATCH_DIRS["triage"].name, "tri-v1.1-catch-h2")
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 

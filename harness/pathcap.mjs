@@ -15,6 +15,7 @@ import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import net from 'node:net'
 import path from 'node:path'
+import { captureState, CAPTURE_VERSION as HARNESS_CAPTURE } from './overlay_capture.mjs'
 
 const [repo, outDir, planFile, spec = 'invoicing'] = process.argv.slice(2)
 const root = path.resolve(import.meta.dirname, '..')
@@ -37,6 +38,8 @@ const plan = JSON.parse(readFileSync(planFile, 'utf8'))
 mkdirSync(outDir, { recursive: true })
 const sjPath = path.join(outDir, 'screens.json')
 const report = existsSync(sjPath) ? JSON.parse(readFileSync(sjPath, 'utf8')) : { capture: { file: 'pathcap.mjs' }, states: {} }
+// path captures follow the same overlay rule as screenshot.mjs (h2); recorded alongside, so a merged screens.json says so
+report.capture.pathcap = HARNESS_CAPTURE
 
 const freePort = () => new Promise((res) => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)) }) })
 const port = await freePort()
@@ -49,6 +52,11 @@ const rx = (s) => new RegExp(s, 'i')
 async function visibleFirst(locs) { for (const l of await locs.all()) if (await l.isVisible().catch(() => false)) return l; return null }
 // the smallest visible element naming `within` that holds a form field (a row or card of fields)
 async function rowScope(page, within) {
+  if (within === 'dialog') {  // the last open dialog, as control() reads `within: "dialog"` (a confirm on top of a panel)
+    const d = page.locator('dialog[open], [role="dialog"], [role="alertdialog"]')
+    for (let i = (await d.count()) - 1; i >= 0; i--) if (await d.nth(i).isVisible().catch(() => false)) return d.nth(i)
+    return null
+  }
   const sel = await page.evaluate((within) => {
     document.querySelectorAll('[data-pc-fields]').forEach((e) => e.removeAttribute('data-pc-fields'))
     const c = [...document.querySelectorAll('body *')].filter((e) => e.getClientRects().length && (e.innerText || '').includes(within) && e.querySelector('select, input, textarea, [role="combobox"]'))
@@ -156,7 +164,7 @@ try {
     const dialogs = [], errors = []
     page.on('dialog', async (d) => { dialogs.push(d.message()); await (st.dismissNative ? d.dismiss() : d.accept()).catch(() => {}) })
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`))
-    let reached = false, axe = null, clipped = [], failed = null
+    let reached = false, axe = null, clipped = [], failed = null, shot = {}
     try {
       await open(page, base, spec === 'triage' ? st.role : (st.query ?? ''))
       for (const [n, s] of st.steps.entries()) { try { await step(page, s) } catch (e) { failed = `step ${n + 1}: ${e.message.split('\n')[0]}`; break } }
@@ -178,14 +186,14 @@ try {
       }
       if (!failed) {
         await quiet(page)
-        await page.screenshot({ path: path.join(outDir, `${id}.png`), fullPage: true })
+        shot = await captureState(page, path.join(outDir, `${id}.png`))  // full page, or the viewport while an overlay is open
         reached = true
         clipped = await page.evaluate(() => [...document.querySelectorAll('*')].filter((e) => { const cs = getComputedStyle(e); return /(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 4 && e.clientHeight > 50 && e.offsetParent !== null }).map((e) => ({ tag: e.tagName.toLowerCase(), visible_px: e.clientHeight, content_px: e.scrollHeight })))
         const r = await new AxeBuilder({ page }).analyze()
         axe = r.violations.reduce((acc, v) => { acc[v.impact || 'unknown'] = (acc[v.impact || 'unknown'] || 0) + v.nodes.length; return acc }, {}); axe.rules = r.violations.map((v) => v.id)
       }
     } catch (e) { failed = e.message.split('\n')[0] }
-    if (reached) report.states[id] = { reached: true, captured_by: 'by-eye path', path: st.path, ...(st.asked !== undefined ? { asked: st.asked } : {}), dialogs, axe, clipped, errors }
+    if (reached) report.states[id] = { reached: true, ...shot, captured_by: 'by-eye path', path: st.path, ...(st.asked !== undefined ? { asked: st.asked } : {}), dialogs, axe, clipped, errors }
     console.log(`${id}: ${reached ? 'reached by path' : `NOT REACHED (${failed})`}`)
     await ctx.close()
   }
