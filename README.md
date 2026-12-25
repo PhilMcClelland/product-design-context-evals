@@ -73,6 +73,7 @@ Correctness, docs versus package, and run-to-run spread come from the hidden tes
 ## Limits
 
 - **One builder model.** Every build is Claude Haiku, so results speak for that model, not for coding agents in general.
+- **Our framing.** Product semantics is the hypothesis this study chose to test. An independent designer given only the goal framed it around design-system conformance, where instructions live, and existing product code instead. Later studies add those angles.
 - **Public design systems only.** Primer, Carbon, shadcn and Atlassian are all in the models' training data. A private system isn't, which is where usage guidance should matter most ([Gusto's eval-driven design systems posts](docs/prior-art/README.md)), so the difference between components alone and components with usage guidance may understate it.
 - **Hidden tests miss some working steps.** On builds they weren't developed on, they score steps a person can complete as unfinished. Completion is always reported two ways: as the tests score it, and with blind by-eye verdicts applied.
 

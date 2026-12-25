@@ -1,8 +1,6 @@
-# design-memory-evals
+# product-design-context-evals
 
 A controlled eval of agent-built UI. Read docs/prereg.md (the pre-registration; README.md is the public front page) and docs/outputs.md first.
-
-**Picking up the work? Read the internal handoff notes first** (state of play, next steps with commands, Phil's standing instructions). Update it at the end of every session.
 
 ## Rules that protect the result
 - **Never delete or overwrite a run.** Mark it excluded in `manifest.json` and list it in `results/exclusions.md` with the reason.
