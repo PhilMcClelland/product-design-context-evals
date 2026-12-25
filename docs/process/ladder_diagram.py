@@ -4,11 +4,11 @@
 Usage: python3 -I docs/process/ladder_diagram.py           writes docs/findings/img/ladder.svg
        python3 -I docs/process/ladder_diagram.py --check   CI: the committed SVG is what this would write now
 
-What's tested when follows docs/prereg.md, "Amendment 2026-12-23c" (H3, C2 vs C1, is the only confirmatory test; the
+What's tested when follows docs/prereg.md, "Amendment 2026-12-23c" (H3, C2 vs C1, is the only confirmatory test; item 5: rung 3 is the system's own examples, C2 is rung 4; the
 other built conditions are reported as exploratory; later rungs are screened on unrated measures first, and a rung's
 authoring is compared only once it shows value) and "Framing, 2026-12-18" (the ladder). The count of other conditions
 comes from conditions/*.json, so adding one makes CI fail until this is regenerated. Every rung's status is a word
-(THIS ROUND, IN C2, BUILT, LATER), so colour is never the only cue. PNG: render the SVG at deviceScaleFactor 2.
+(THIS ROUND, BUILT, LATER), so colour is never the only cue. PNG: render the SVG at deviceScaleFactor 2.
 """
 import html, sys
 from pathlib import Path
@@ -46,13 +46,13 @@ def text(o, x, y, s, px=15, fill=INK, weight=None, anchor=None, italic=False):
 RUNGS = [
     (6, "+ checks that feed back into the build", "built", "exploratory (review loop)", "closest to: Kaelig's isolated-critic loops; Fern's design-review agent in CI"),
     (5, "+ designing in the domain model's language before building", "later", "screen, then rate", "after: the skill, by the study's author"),
-    (4, "+ the product's domain model", "now", "C2, with rung 3", "after: the skill, by the study's author, drawing on Yesenia Perez-Cruz"),
-    (3, "+ examples", "partial", "split out in the first later study", "after: Gusto (Jay Johnson), validated copy-ready examples"),
+    (4, "+ the product: domain model plus product examples", "now", "C2", "after: the skill, by the study's author, drawing on Yesenia Perez-Cruz"),
+    (3, "+ the design system's own examples", "later", "next study", "after: Gusto (Jay Johnson), validated copy-ready examples"),
     (2, "+ rationale behind the guidance", "later", "screen, then rate", "closest to: Yesenia Perez-Cruz, \u201cthe reasoning that led to it\u201d"),
     (1, "+ the design system's usage guidance", "now", "C1", "after: each system's published docs; Sam Rose found docs gave most of the gain"),
     (0, "Components only", "built", "exploratory", ""),
 ]
-STATUS_WORD = {"now": "THIS ROUND", "partial": "IN C2", "built": "BUILT", "later": "LATER"}
+STATUS_WORD = {"now": "THIS ROUND", "built": "BUILT", "later": "LATER"}
 
 
 def svg() -> str:
@@ -71,7 +71,7 @@ def svg() -> str:
     # the two conditions compared
     cw, gap = (W - 2 * LEFT - 44) / 2, 44
     cards = [("C1", "rung 1", "The design system and its usage docs."),
-             ("C2", "rungs 3 and 4", "The same, plus a description of the product: its objects, jobs and rules, with reasons, and example code for it.")]
+             ("C2", "rung 4", "The same, plus a description of the product: its objects, jobs and rules, with reasons, and example code for the product.")]
     top, ch = y, 0
     for i, (cid, rung, body) in enumerate(cards):
         lines = wrap(body, 44)
@@ -104,7 +104,6 @@ def svg() -> str:
         pos[n] = y
         o.append(f'<line x1="{rail}" y1="{y + rh / 2}" x2="{rx0 - 8}" y2="{y + rh / 2}" stroke="{LINE}" stroke-width="3"/>')
         fill, stroke, dash, sw = {"now": (NOW_FILL, NOW, "", 2.5), "built": (BUILT_FILL, LINE, "", 1.5),
-                                  "partial": ("#ffffff", NOW, ' stroke-dasharray="6,4"', 2.5),
                                   "later": ("#ffffff", LINE, ' stroke-dasharray="6,4"', 1.5)}[status]
         o.append(f'<rect x="{rx0}" y="{y}" width="{W - LEFT - rx0}" height="{rh}" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{dash}/>')
         ty = y + (24 if whose else 33)
@@ -113,12 +112,13 @@ def svg() -> str:
         if whose:
             text(o, rx0 + 40, y + 44, whose, 13, MUTED, italic=True)
         right = f"{STATUS_WORD[status]} · {note}"
-        text(o, W - LEFT - 14, ty, right, 14, NOW if status in ("now", "partial") else MUTED, 700 if status == "now" else None, "end",
+        text(o, W - LEFT - 14, ty, right, 14, NOW if status == "now" else MUTED, 700 if status == "now" else None, "end",
              italic=status == "later")
         y += rh + rgap
     y += 24
-    note = ("This round C2 gives the product's domain model plus example code for the product, so C2 vs C1 tests rungs 3 "
-            "and 4 together. Separating them is the first later study.")
+    note = ("Rung 4 includes the product's own example code. Rung 3 is the examples any team gets from its design system "
+            "(shadcn blocks, Carbon patterns, Primer and Atlassian pattern pages): the next study, C1 against C1 plus them, "
+            "with C2 alongside.")
     for ln in wrap(note, 100):
         text(o, LEFT, y, ln, 14, INK); y += 20
     y += 14

@@ -38,7 +38,7 @@ const plan = JSON.parse(readFileSync(planFile, 'utf8'))
 mkdirSync(outDir, { recursive: true })
 const sjPath = path.join(outDir, 'screens.json')
 const report = existsSync(sjPath) ? JSON.parse(readFileSync(sjPath, 'utf8')) : { capture: { file: 'pathcap.mjs' }, states: {} }
-// path captures follow the same overlay rule as screenshot.mjs (h2); recorded alongside, so a merged screens.json says so
+// path captures follow the same overlay rule as screenshot.mjs (h3); recorded alongside, so a merged screens.json says so
 report.capture.pathcap = HARNESS_CAPTURE
 
 const freePort = () => new Promise((res) => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)) }) })

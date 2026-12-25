@@ -1,7 +1,7 @@
 // Worked examples for the overlay capture rule (harness/overlay_capture.mjs). Run: node harness/test_overlay_capture.mjs
 // Each case is a literal page 2000 px tall at the harness's 1280x800 viewport, and the literal capture it must get:
 // a viewport shot (800 px tall, "capture": "viewport (overlay open)") while an overlay is open, else a full-page shot
-// (2000 px tall, no "capture" field). Then the settle cases (SETTLE below). Fast: no build, no server. Exit 1 on any failure.
+// (2000 px tall, no "capture" field). Then the settle cases (SETTLE below) and the scroll cases (SCROLL, capture h3). Fast: no build, no server. Exit 1 on any failure.
 import { chromium } from 'playwright'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import os from 'node:os'
@@ -62,6 +62,24 @@ const SETTLE = [
     prep: async (page) => { await page.evaluate(() => { document.body.offsetHeight; document.getElementById('b').classList.add('on') }) }, at: [60, 90], want: [0, 0, 255] },
 ]
 
+// Scrolling (capture h3): the path may leave the page scrolled. A full-page shot must start from the top, so a fixed
+// header sits at the top of the image and nowhere else; an overlay's viewport shot keeps the scroll, overlay in view.
+// Each case scrolls the 2000 px page to y=900, captures, then checks literal pixels in the shot (and the scroll after).
+const HEADER = '<header style="position:fixed;top:0;left:0;right:0;height:56px;background:rgb(34,34,34);color:#fff">Studio</header>'
+const DARK = [34, 34, 34], WHITE = [255, 255, 255]
+const SCROLL = [
+  { name: 'page scrolled to 900 px with a fixed dark header: full-page shot, header at the top only',
+    html: `${HEADER}${PAGE}`, want: FULL,
+    pixels: [[[1270, 20], DARK], [[1270, 920], WHITE]] },
+  { name: 'same, with scroll-behavior: smooth on the page: still scrolled fully to the top',
+    html: `<style>html{scroll-behavior:smooth}</style>${HEADER}${PAGE}`, want: FULL,
+    pixels: [[[1270, 20], DARK], [[1270, 920], WHITE]] },
+  { name: 'page scrolled to 900 px with a dimmed backdrop and a white box open: viewport shot of the overlay, scroll kept',
+    html: `${HEADER}${PAGE}<div style="position:fixed;inset:0;background:rgba(0,0,0,.5)"><div style="margin:200px auto;width:400px;height:200px;background:rgb(255,255,255)">Close as duplicate</div></div>`,
+    want: VIEW, scrollY: 900,
+    pixels: [[[640, 380], WHITE], [[1270, 700], [128, 128, 128]]] },
+]
+
 const pngHeight = (f) => readFileSync(f).readUInt32BE(20)  // IHDR: width at byte 16, height at 20
 const dir = mkdtempSync(path.join(os.tmpdir(), 'overlay-cap-'))
 const browser = await chromium.launch()
@@ -100,6 +118,27 @@ try {
     const ok = got.every((v, k) => Math.abs(v - c.want[k]) <= 2)
     if (!ok) failed++
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${c.name}${ok ? '' : `: got rgb(${got}), want rgb(${c.want})`}`)
+    await page.close()
+  }
+  for (const [i, c] of SCROLL.entries()) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
+    await page.setContent(`<!doctype html><body style="margin:0;font:14px sans-serif">${c.html}</body>`)
+    await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }))
+    const file = path.join(dir, `r${i}.png`)
+    const fields = await captureState(page, file)
+    const problems = []
+    const got = { height: pngHeight(file), capture: fields.capture }
+    if (got.height !== c.want.height || got.capture !== c.want.capture) problems.push(`got ${JSON.stringify(got)}, want ${JSON.stringify(c.want)}`)
+    for (const [at, want] of c.pixels) {
+      const rgb = await pixel(file, at)
+      if (!rgb.every((v, k) => Math.abs(v - want[k]) <= 2)) problems.push(`(${at}) rgb(${rgb}), want rgb(${want})`)
+    }
+    if (c.scrollY !== undefined) {
+      const y = await page.evaluate(() => window.scrollY)
+      if (y !== c.scrollY) problems.push(`scrollY ${y}, want ${c.scrollY}`)
+    }
+    if (problems.length) failed++
+    console.log(`${problems.length ? 'FAIL' : 'ok  '} ${c.name}${problems.length ? `: ${problems.join('; ')}` : ''}`)
     await page.close()
   }
 } finally {

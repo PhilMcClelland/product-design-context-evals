@@ -17,7 +17,12 @@
 //     a toast). A fixed app shell holding the page isn't one (the content is inside it, not under it), nor a fixed nav
 //     beside the content (nothing is under it), nor a transparent click-catcher (it paints nothing).
 // No spec, system or class names: only the DOM's own modality and what the page paints where.
-export const CAPTURE_VERSION = 'h2'
+//
+// h3 (2026-12-23) adds one step before a full-page shot only: scroll the window and the document's scrolling element
+// to the top, then settle again. Why: if the path left the page scrolled, Chromium's full-page capture draws a
+// `position: fixed` header where it sat in the scrolled viewport, partway down the image. A viewport shot (overlay
+// open) keeps the scroll as it stands, since that is what a person sees.
+export const CAPTURE_VERSION = 'h3'
 export const OVERLAY_CAPTURE = 'viewport (overlay open)'
 
 // Runs in the page. Returns null when no overlay is open, else { reason } (modal-dialog | aria-modal | fixed-layer).
@@ -108,11 +113,24 @@ export async function settle(page) {
   await page.evaluate(settleAnimations, 2000).catch(() => {})
 }
 
-// Photograph the page: settle it, then a full-page shot, or the viewport while an overlay is open. Returns the
-// screens.json fields to add for this state ({} for a full-page shot, so every other state's entry is unchanged).
+// Runs in the page. Scroll the window and the document's scrolling element to the top, at once (behavior 'instant'
+// overrides a page's `scroll-behavior: smooth`, which would otherwise still be moving at the shot). Part of capture h3.
+export function scrollToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  const se = document.scrollingElement
+  if (se) se.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+}
+
+// Photograph the page: settle it, then a full-page shot (scrolled to the top and settled again, h3), or the viewport
+// while an overlay is open. Returns the screens.json fields to add for this state ({} for a full-page shot, so every
+// other state's entry is unchanged).
 export async function captureState(page, file) {
   await settle(page)
   const ov = await page.evaluate(detectOverlay).catch(() => null)
+  if (!ov) {
+    await page.evaluate(scrollToTop).catch(() => {})
+    await settle(page)  // the scroll can move :hover under the parked mouse or start transitions
+  }
   await page.screenshot({ path: file, fullPage: !ov })
   return ov ? { capture: OVERLAY_CAPTURE, overlay: ov.reason } : {}
 }

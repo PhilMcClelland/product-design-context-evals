@@ -27,7 +27,7 @@ const freePort = () => new Promise((res) => { const s = net.createServer(); s.li
 const port = await freePort()
 const srv = spawn(path.join(path.resolve(repo), 'node_modules/.bin/vite'), ['preview', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: path.resolve(repo), stdio: 'ignore' })
 const base = `http://127.0.0.1:${port}`
-// harness: the harness's own capture rule (h2: a viewport shot while an overlay is open; overlay_capture.mjs), apart
+// harness: the harness's own capture rule (h3: a viewport shot while an overlay is open, else a full-page shot from the top; overlay_capture.mjs), apart
 // from the spec's state code version
 const report = { capture: { file: captureFile, version: CAPTURE_VERSION ?? null, harness: HARNESS_CAPTURE }, states: {} }
 const browser = await chromium.launch()
