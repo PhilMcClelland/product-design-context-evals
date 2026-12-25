@@ -12,7 +12,7 @@ Each condition is a config file in [`conditions/`](../../conditions/). A CI chec
 | C2 | C1, plus the product description (objects, jobs, rules and surfaces, with the reason for each rule) and example code for the product | **Compared (H3)**, rung 4 |
 | C0 | The brief alone, no design system | Exploratory |
 | C1-api | C1 without the usage guidance | Exploratory |
-| C2-flat | C1, plus the same rules as C2 as a flat list, and the example code | Deferred (authoring) |
+| C2-flat | C1, plus the same rules as C2 as a flat list, and the example code | **Compared (H3b)**, against C2 |
 | C2-struct | C1, plus C2's structure without its reasons, and the example code | Deferred (authoring) |
 | C3 | C1, then a review loop whose reviewer has no product description | Deferred (authoring) |
 | C4 | C2, then a review loop whose reviewer has the product description | Deferred (authoring) |
@@ -49,23 +49,26 @@ Two figures. Each box says who runs it, what it does, and what it's told or sees
 - **Review loop** (C3 and C4 only). A fresh reviewer sees the one-line user goal, the diff, screenshots, check output and an AI-tells list, plus the product description in C4. The builder fixes what it marks blocking, for up to three rounds.
 - **Is each job done?** The hidden tests are the registered measure. A blind agent checks, by clicking through the running app, only the screens the tests failed or couldn't reach; its verdicts are applied on top, and completion is reported both ways. An agent navigator, told who it is and the job, tries each job it was validated on (triage B1, B2, B4 and B6 a to c; invoicing B1). It's exploratory and decides nothing registered.
 - **Rating.** Pairs are drawn at random within one design system before anyone looks. A rating set is checked by code first: a job is asked only if both builds can show it, and a set with any gap our pipeline caused is refused. Raters see the screens of two builds side by side, with no labels. Job picks are optional; one overall pick per pair, on a five-point A/B scale, is required, and only its direction counts. Catch pairs and repeats are mixed in.
-- **Whose picks count.** Additional raters are vetted: two thirds of their catch pairs right and every repeat consistent. If vetted raters cover at least 90% of the H3 pairs with 3 ratings each, their majority pick per pair is confirmatory. Otherwise the author's picks are, labelled as the author's.
-- **Tally.** The registered test on overall picks, ties dropped. It's also split before and after the overall-pick recap went live.
+- **Second question on triage.** After the overall pick, the triage set also asks "Which is more specific to this product?" on the same scale. It's exploratory, and the overall question is unchanged, so H3 still pools both sets.
+- **Whose picks count.** The author's. This round rests on the author's blind overall picks, labelled as the author's, with his catch-pair and repeat results shown beside them ([amendment 2026-12-23e](../prereg.md)). Other raters, if recruited, rate the same pairs later as a separate replication with its own registration. That can strengthen or weaken the author's result, and never replaces it after the fact: switching measures once a tally is seen would let the result pick its own test.
+- **Tally.** Two registered tests on the author's overall picks, ties dropped: H3 (C2 vs C1) and H3b (C2 vs C2-flat), each an exact binomial at α 0.05 with no correction across them. Each needs every one of its pairs picked before it's reported. Both are also split before and after the overall-pick recap went live.
+- **Do the cheap measures agree with people?** After the tally, each measure that needs no rating (completion three ways, D-rules, contrast, inline placement, the navigator, build effort) is checked against the author's picks on the same pairs. On each pair, does the measure's better build match the pick? A measure passes if it separates at least 20 pairs, the share that match has a 95% interval above one half, and κ is at least 0.2, with both sides coded by arm so a measure that just favours C2 can't pass. The rule was written before the tally ([`analysis/validate_measures.py`](../../analysis/validate_measures.py)).
 
 ## Why the steps are there
 
 - **Tests are tested first** because they decide correctness. A test that fails a working page would count against whichever condition builds that shape more often.
 - **Shakedown misses fix the pipeline for every condition alike.** A failure only the withheld context could fix is a result. A failure better plumbing could fix is our bug.
 - **Completion is reported two ways** because the tests miss some steps a person can do. Neither figure is picked after seeing results.
-- **The author wrote the semantics**, so the author's blind picks are labelled as the author's unless vetted raters cover 90% of the H3 pairs.
+- **The author wrote the semantics**, so the author's blind picks are labelled as the author's. More raters come after, as a replication.
+- **Cheap measures are checked against people first**, because a screen nobody validated could route rating time away from the rung that actually helps.
 - **A model judge** is reported only where it agrees with the human raters (κ ≥ 0.4 on the same pairs), and never decides anything ([`docs/judge/`](../judge/)).
 
 ## Presence first, then authoring
 
 Each rung is asked two questions, in order ([prereg amendment 2026-12-23c](../prereg.md)):
 
-1. **Does it help?** This round that's only H3: C2 (rung 4, the product's domain model plus example code for the product) against C1 (rung 1). The next study is rung 3, the design system's own published examples and patterns: C1 against C1 plus those examples, with C2 alongside ([amendment 2026-12-23c](../prereg.md), item 5). Later rungs (rationale, examples, designing in the domain model's language) are screened one at a time on measures that need no rating: completion three ways, contrast, inline placement and the navigator. Rating is spent only on comparisons a screen moves.
-2. **How best to write it?** Only once a rung shows value. C2-flat, C2-struct and the review-loop contrasts are this kind of question, and so is splitting the product examples from the domain model inside rung 4; so they wait for a later authoring study. Their builds are kept, their pairs stay in the queue after H3's, and any picks are reported as exploratory.
+1. **Does it help?** This round that's H3: C2 (rung 4, the product's domain model plus example code for the product) against C1 (rung 1). The next study is rung 3, the design system's own published examples and patterns: C1 against C1 plus those examples, with C2 alongside ([amendment 2026-12-23c](../prereg.md), item 5). Later rungs (rationale, designing in the domain model's language) are screened one at a time on measures that need no rating, but only on measures that agreed with this round's blind picks. Without one, a later rung gets a small rated sample, about 40 pairs. Rating is spent only on comparisons a screen moves.
+2. **How best to write it?** Only once a rung shows value. One exception runs this round: H3b, C2 against C2-flat. It asks whether the description's structure adds anything beyond the same statements as a flat list, which decides whether the skill is a design tool or a requirements tool, and its 51 pairs were already in the queue ([amendment 2026-12-24](../prereg.md)). C2-struct, the review-loop contrasts and splitting the product examples from the domain model wait for a later authoring study. Their builds are kept, and any picks are reported as exploratory.
 
 Rating time is the binding cost, and comparing ways to write a rung means little until the rung is known to help.
 

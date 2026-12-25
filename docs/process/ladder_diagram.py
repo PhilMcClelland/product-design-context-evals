@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""The README's one figure: this round's question, the two conditions it compares, and where they sit on the ladder.
+"""The README's one figure: this round's two questions, the three conditions they compare, and where they sit on the ladder.
 
 Usage: python3 -I docs/process/ladder_diagram.py           writes docs/findings/img/ladder.svg
        python3 -I docs/process/ladder_diagram.py --check   CI: the committed SVG is what this would write now
 
-What's tested when follows docs/prereg.md, "Amendment 2026-12-23c" (H3, C2 vs C1, is the only confirmatory test; item 5: rung 3 is the system's own examples, C2 is rung 4; the
-other built conditions are reported as exploratory; later rungs are screened on unrated measures first, and a rung's
-authoring is compared only once it shows value) and "Framing, 2026-12-18" (the ladder). The count of other conditions
+What's tested when follows docs/prereg.md, "Amendment 2026-12-23c" (item 5: rung 3 is the system's own examples, C2 is
+rung 4; the other built conditions are reported as exploratory; later rungs are screened on unrated measures first,
+and a rung's authoring is compared only once it shows value), "Amendment 2026-12-24" (H3, C2 vs C1, and H3b, C2 vs
+C2-flat, are this round's confirmatory tests; a cheap measure screens only once it agrees with the human picks) and
+"Framing, 2026-12-18" (the ladder). The count of other conditions
 comes from conditions/*.json, so adding one makes CI fail until this is regenerated. Every rung's status is a word
 (THIS ROUND, BUILT, LATER), so colour is never the only cue. PNG: render the SVG at deviceScaleFactor 2.
 """
@@ -22,7 +24,7 @@ INK, MUTED, LINE = "#1f2328", "#59636e", "#6e7781"
 NOW, NOW_FILL = "#0969da", "#ddf4ff"  # 5.2:1 on white; text on the fill 4.6:1 or more
 BUILT_FILL = "#f6f8fa"
 W, LEFT = 900, 24
-COMPARED = ("C1", "C2")
+COMPARED = ("C1", "C2", "C2-flat")
 e = html.escape
 
 
@@ -46,7 +48,7 @@ def text(o, x, y, s, px=15, fill=INK, weight=None, anchor=None, italic=False):
 RUNGS = [
     (6, "+ checks that feed back into the build", "built", "exploratory (review loop)", "closest to: Kaelig's isolated-critic loops; Fern's design-review agent in CI"),
     (5, "+ designing in the domain model's language before building", "later", "screen, then rate", "after: the skill, by the study's author"),
-    (4, "+ the product: domain model plus product examples", "now", "C2", "after: the skill, by the study's author, drawing on Yesenia Perez-Cruz"),
+    (4, "+ the product: domain model plus product examples", "now", "C2 and C2-flat", "after: the skill, by the study's author, drawing on Yesenia Perez-Cruz"),
     (3, "+ the design system's own examples", "later", "next study", "after: Gusto (Jay Johnson), validated copy-ready examples"),
     (2, "+ rationale behind the guidance", "later", "screen, then rate", "closest to: Yesenia Perez-Cruz, \u201cthe reasoning that led to it\u201d"),
     (1, "+ the design system's usage guidance", "now", "C1", "after: each system's published docs; Sam Rose found docs gave most of the gain"),
@@ -61,32 +63,40 @@ def svg() -> str:
         sys.exit(f"conditions {missing} not in conditions/*.json")
     others = len(pv.CONDS) - len(COMPARED)
     o, y = [], 34
-    text(o, LEFT, y, "THE QUESTION THIS ROUND", 13, MUTED, 700); y += 30
-    q = ("Does telling a coding agent about the product (its objects, jobs and rules) make the UI it builds better "
-         "than the design system's own guidance alone?")
-    for ln in wrap(q, 66):
-        text(o, LEFT, y, ln, 21, INK, 700); y += 28
-    text(o, LEFT, y + 2, "Pre-registered as H3, the only confirmatory test this round. Later rounds take the other rungs one at a time.", 14, MUTED); y += 34
+    text(o, LEFT, y, "THE QUESTIONS THIS ROUND", 13, MUTED, 700); y += 30
+    qs = [("H3", "Does telling a coding agent about the product (its objects, jobs and rules) make the UI it builds "
+                 "better than the design system's own guidance alone?"),
+          ("H3b", "Does the way that description is written matter, or would the same statements as a flat list do as well?")]
+    for tag, q in qs:
+        text(o, LEFT, y, tag, 17, NOW, 700)
+        for ln in wrap(q, 64):
+            text(o, LEFT + 52, y, ln, 19, INK, 700); y += 26
+        y += 6
+    text(o, LEFT, y + 2, "Both pre-registered, the confirmatory tests this round. Later rounds take the other rungs one at a time.", 14, MUTED); y += 34
 
-    # the two conditions compared
-    cw, gap = (W - 2 * LEFT - 44) / 2, 44
+    # the three conditions compared: C1 vs C2 (H3), C2 vs C2-flat (H3b)
+    gap = 56
+    cw = (W - 2 * LEFT - 2 * gap) / 3
     cards = [("C1", "rung 1", "The design system and its usage docs."),
-             ("C2", "rung 4", "The same, plus a description of the product: its objects, jobs and rules, with reasons, and example code for the product.")]
+             ("C2", "rung 4", "C1, plus a description of the product: its objects, jobs and rules, with reasons, and example code for the product."),
+             ("C2-flat", "rung 4", "C1, plus the same statements as a flat list, and the same example code. No reasons, no structure.")]
     top, ch = y, 0
-    for i, (cid, rung, body) in enumerate(cards):
-        lines = wrap(body, 44)
-        ch = max(ch, 46 + 20 * len(lines) + 8)
+    for cid, rung, body in cards:
+        ch = max(ch, 46 + 20 * len(wrap(body, 29)) + 8)
     for i, (cid, rung, body) in enumerate(cards):
         x = LEFT + i * (cw + gap)
         o.append(f'<rect x="{x}" y="{top}" width="{cw}" height="{ch}" rx="8" fill="{NOW_FILL}" stroke="{NOW}" stroke-width="2"/>')
-        text(o, x + 14, top + 26, f"{cid}: the builder gets", 16, INK, 700)
+        text(o, x + 14, top + 26, cid, 16, INK, 700)
         text(o, x + cw - 14, top + 26, rung, 14, NOW, 700, "end")
-        for j, ln in enumerate(wrap(body, 44)):
+        for j, ln in enumerate(wrap(body, 29)):
             text(o, x + 14, top + 52 + j * 20, ln, 15, INK)
-    text(o, W / 2, top + ch / 2 + 6, "vs", 16, MUTED, 700, "middle")
+    for i, tag in enumerate(("H3", "H3b")):
+        cx = LEFT + (i + 1) * cw + i * gap + gap / 2
+        text(o, cx, top + ch / 2 - 4, "vs", 16, MUTED, 700, "middle")
+        text(o, cx, top + ch / 2 + 16, tag, 14, NOW, 700, "middle")
     y = top + ch + 26
-    rest = (f"{others} more conditions were built for later studies: no design system, components without usage docs, two "
-            "other ways of writing the product description, and a review loop with and without it.")
+    rest = (f"{others} more conditions were built for later studies: no design system, components without usage docs, the "
+            "structure without its reasons, and a review loop with and without the product description.")
     for ln in wrap(rest, 100):
         text(o, LEFT, y, ln, 14, MUTED); y += 19
     y += 26
@@ -124,7 +134,8 @@ def svg() -> str:
     y += 14
     text(o, LEFT, y, "Order for every later rung:", 15, INK, 700); y += 24
     steps = ["1. Does it help? Screen it on measures that need no rating (completion, contrast, an agent trying each job);",
-             "   rate only the comparisons a screen moves.",
+             "   rate only the comparisons a screen moves. A measure screens only once it agrees with this round's",
+             "   blind picks; otherwise a small rated sample instead.",
              "2. Only once it helps: how best to write it (for example, which form of domain model works)."]
     for s in steps:
         text(o, LEFT, y, s, 15, INK); y += 22

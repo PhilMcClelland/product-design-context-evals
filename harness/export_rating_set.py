@@ -5,6 +5,8 @@ Usage: python3 -I harness/export_rating_set.py runs/<batch> --out <dir> --set <s
   --tests: which test results the coverage gate reads (default tests.json; e.g. tests-v1.4.json after a re-score).
            [--question "Overall, which build serves Juniper & Rye's team better?"]
            [--repeats N|all] [--screens <folder>] [--tests <file>] [--catch W:Y:JOB[,JOB] ...] [--catch-dir <dir>] [--no-catch] [--no-gate]
+           [--extra-question ID:TEXT ...]  a question asked after the overall pick, on the same five-point A/B scale
+           (manifest "questions"; prereg amendment 2026-12-24 item 4: "specific:Which is more specific to this product?")
 
 Writes <dir>/manifest.json and <dir>/img/<24 hex>.png. The site must never learn run names, conditions, systems or
 which side was the treatment, so this script:
@@ -101,7 +103,7 @@ def default_catch_jobs(spec, y):
 
 
 def parse_args(argv):
-    a = {"repeats": "10", "screens": "screens", "tests": "tests.json", "catch": [], "catch_dir": None, "no_catch": False, "question": None}
+    a = {"repeats": "10", "screens": "screens", "tests": "tests.json", "catch": [], "catch_dir": None, "no_catch": False, "question": None, "extra_question": []}
     pos, i = [], 0
     while i < len(argv):
         k = argv[i]
@@ -110,8 +112,10 @@ def parse_args(argv):
                 fail(f"{k} needs a value")
             a[k[2:].replace("-", "_")] = argv[i + 1]
             i += 2
-        elif k == "--catch":
-            a["catch"].append(argv[i + 1])
+        elif k in ("--catch", "--extra-question"):
+            if i + 1 >= len(argv):
+                fail(f"{k} needs a value")
+            a[k[2:].replace("-", "_")].append(argv[i + 1])
             i += 2
         elif k == "--no-catch":
             a["no_catch"] = True
@@ -251,6 +255,29 @@ def check_blind(manifest, run_names, systems):
             fail(f"manifest contains {what}; nothing written")  # never echo the match: it may be a run name
 
 
+QUESTION_ID_RE = re.compile(r"^[a-z][a-z0-9-]{0,30}$")
+
+
+def extra_questions(specs, job_ids):
+    """--extra-question ID:TEXT values -> manifest "questions" ([{"id", "text"}]), refusing what the site would refuse:
+    an id that isn't a job-like id, "overall", a job id or a repeat; text empty or over 200 characters."""
+    out, seen = [], set()
+    for q in specs:
+        qid, sep, text = q.partition(":")
+        text = text.strip()
+        if not sep or not QUESTION_ID_RE.match(qid):
+            fail("--extra-question takes ID:TEXT, ID matching ^[a-z][a-z0-9-]{0,30}$")
+        if qid == "overall" or qid in job_ids:
+            fail(f"--extra-question id {qid} is taken (overall or a job id)")
+        if qid in seen:
+            fail(f"--extra-question id {qid} given twice")
+        if not 1 <= len(text) <= 200:
+            fail("--extra-question text: 1-200 characters")
+        seen.add(qid)
+        out.append({"id": qid, "text": text})
+    return out
+
+
 def build(a):
     batch = Path(a["batch"]).resolve()
     out = Path(a["out"]).resolve()
@@ -274,6 +301,7 @@ def build(a):
     dialog_state = cfg.get("dialog_state")
     run_names = sorted({p["left"] for p in pairs} | {p["right"] for p in pairs})
     systems = sorted(d.name for d in (ROOT / "systems").iterdir() if d.is_dir() and not d.name.startswith("_"))
+    questions = extra_questions(a.get("extra_question", []), {j["id"] for j in jobs})
 
     # catch pairs: validate everything before writing anything
     catches = []
@@ -352,6 +380,8 @@ def build(a):
                     "title": re.sub(r"^Design critique:\s*", "", cfg["title"])}
         if a["question"]:
             manifest["question"] = a["question"]
+        if questions:
+            manifest["questions"] = questions  # absent when none: a set without them is byte-for-byte as before
         manifest["jobs"] = jobs
         manifest["items"] = items
         check_blind(manifest, run_names, systems)
@@ -364,7 +394,8 @@ def build(a):
         raise
     kinds = {k: sum(1 for i in items if i["kind"] == k) for k in ("pair", "repeat", "catch")}
     print(f"wrote {out}: {kinds['pair']} pairs, {kinds['repeat']} repeats, {kinds['catch']} catch pairs, "
-          f"{wr.count} images, {missing} screens not reached, {dropped} pairs with no job showable on both sides (not rated)")
+          f"{wr.count} images, {missing} screens not reached, {dropped} pairs with no job showable on both sides (not rated)"
+          + (f", {len(questions)} extra question{'s' if len(questions) != 1 else ''} after the overall pick" if questions else ""))
     return out
 
 

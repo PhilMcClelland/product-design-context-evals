@@ -1,73 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1052" width="900" height="1052" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
-<rect width="900" height="1052" fill="#ffffff"/>
-<text x="24" y="34" font-size="13" fill="#59636e" font-weight="700">THE QUESTION THIS ROUND</text>
-<text x="24" y="64" font-size="21" fill="#1f2328" font-weight="700">Does telling a coding agent about the product (its objects, jobs</text>
-<text x="24" y="92" font-size="21" fill="#1f2328" font-weight="700">and rules) make the UI it builds better than the design system&#x27;s</text>
-<text x="24" y="120" font-size="21" fill="#1f2328" font-weight="700">own guidance alone?</text>
-<text x="24" y="150" font-size="14" fill="#59636e">Pre-registered as H3, the only confirmatory test this round. Later rounds take the other rungs one at a time.</text>
-<rect x="24.0" y="182" width="404.0" height="114" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
-<text x="38.0" y="208" font-size="16" fill="#1f2328" font-weight="700">C1: the builder gets</text>
-<text x="414.0" y="208" font-size="14" fill="#0969da" font-weight="700" text-anchor="end">rung 1</text>
-<text x="38.0" y="234" font-size="15" fill="#1f2328">The design system and its usage docs.</text>
-<rect x="472.0" y="182" width="404.0" height="114" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
-<text x="486.0" y="208" font-size="16" fill="#1f2328" font-weight="700">C2: the builder gets</text>
-<text x="862.0" y="208" font-size="14" fill="#0969da" font-weight="700" text-anchor="end">rung 4</text>
-<text x="486.0" y="234" font-size="15" fill="#1f2328">The same, plus a description of the product:</text>
-<text x="486.0" y="254" font-size="15" fill="#1f2328">its objects, jobs and rules, with reasons,</text>
-<text x="486.0" y="274" font-size="15" fill="#1f2328">and example code for the product.</text>
-<text x="450.0" y="245.0" font-size="16" fill="#59636e" font-weight="700" text-anchor="middle">vs</text>
-<text x="24" y="322" font-size="14" fill="#59636e">6 more conditions were built for later studies: no design system, components without usage docs, two</text>
-<text x="24" y="341" font-size="14" fill="#59636e">other ways of writing the product description, and a review loop with and without it.</text>
-<text x="24" y="386" font-size="13" fill="#59636e" font-weight="700">THE LADDER: EACH RUNG ADDS ONE PRACTICE TO THE ONE BELOW</text>
-<text x="24" y="408" font-size="13" fill="#59636e"><tspan font-style="italic">after:</tspan> whose practice a rung follows; <tspan font-style="italic">closest to:</tspan> ours only approximates it</text>
-<line x1="42" y1="424" x2="42" y2="850" stroke="#6e7781" stroke-width="3"/>
-<line x1="68" y1="424" x2="68" y2="850" stroke="#6e7781" stroke-width="3"/>
-<line x1="42" y1="451.0" x2="68" y2="451.0" stroke="#6e7781" stroke-width="3"/>
-<rect x="76" y="424" width="800" height="54" rx="6" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/>
-<text x="90" y="448" font-size="17" fill="#1f2328" font-weight="700">6</text>
-<text x="116" y="448" font-size="15" fill="#1f2328">+ checks that feed back into the build</text>
-<text x="116" y="468" font-size="13" fill="#59636e" font-style="italic">closest to: Kaelig&#x27;s isolated-critic loops; Fern&#x27;s design-review agent in CI</text>
-<text x="862" y="448" font-size="14" fill="#59636e" text-anchor="end">BUILT · exploratory (review loop)</text>
-<line x1="42" y1="513.0" x2="68" y2="513.0" stroke="#6e7781" stroke-width="3"/>
-<rect x="76" y="486" width="800" height="54" rx="6" fill="#ffffff" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="6,4"/>
-<text x="90" y="510" font-size="17" fill="#1f2328" font-weight="700">5</text>
-<text x="116" y="510" font-size="15" fill="#1f2328">+ designing in the domain model&#x27;s language before building</text>
-<text x="116" y="530" font-size="13" fill="#59636e" font-style="italic">after: the skill, by the study&#x27;s author</text>
-<text x="862" y="510" font-size="14" fill="#59636e" text-anchor="end" font-style="italic">LATER · screen, then rate</text>
-<line x1="42" y1="575.0" x2="68" y2="575.0" stroke="#6e7781" stroke-width="3"/>
-<rect x="76" y="548" width="800" height="54" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="2.5"/>
-<text x="90" y="572" font-size="17" fill="#0969da" font-weight="700">4</text>
-<text x="116" y="572" font-size="15" fill="#1f2328" font-weight="700">+ the product: domain model plus product examples</text>
-<text x="116" y="592" font-size="13" fill="#59636e" font-style="italic">after: the skill, by the study&#x27;s author, drawing on Yesenia Perez-Cruz</text>
-<text x="862" y="572" font-size="14" fill="#0969da" font-weight="700" text-anchor="end">THIS ROUND · C2</text>
-<line x1="42" y1="637.0" x2="68" y2="637.0" stroke="#6e7781" stroke-width="3"/>
-<rect x="76" y="610" width="800" height="54" rx="6" fill="#ffffff" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="6,4"/>
-<text x="90" y="634" font-size="17" fill="#1f2328" font-weight="700">3</text>
-<text x="116" y="634" font-size="15" fill="#1f2328">+ the design system&#x27;s own examples</text>
-<text x="116" y="654" font-size="13" fill="#59636e" font-style="italic">after: Gusto (Jay Johnson), validated copy-ready examples</text>
-<text x="862" y="634" font-size="14" fill="#59636e" text-anchor="end" font-style="italic">LATER · next study</text>
-<line x1="42" y1="699.0" x2="68" y2="699.0" stroke="#6e7781" stroke-width="3"/>
-<rect x="76" y="672" width="800" height="54" rx="6" fill="#ffffff" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="6,4"/>
-<text x="90" y="696" font-size="17" fill="#1f2328" font-weight="700">2</text>
-<text x="116" y="696" font-size="15" fill="#1f2328">+ rationale behind the guidance</text>
-<text x="116" y="716" font-size="13" fill="#59636e" font-style="italic">closest to: Yesenia Perez-Cruz, “the reasoning that led to it”</text>
-<text x="862" y="696" font-size="14" fill="#59636e" text-anchor="end" font-style="italic">LATER · screen, then rate</text>
-<line x1="42" y1="761.0" x2="68" y2="761.0" stroke="#6e7781" stroke-width="3"/>
-<rect x="76" y="734" width="800" height="54" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="2.5"/>
-<text x="90" y="758" font-size="17" fill="#0969da" font-weight="700">1</text>
-<text x="116" y="758" font-size="15" fill="#1f2328" font-weight="700">+ the design system&#x27;s usage guidance</text>
-<text x="116" y="778" font-size="13" fill="#59636e" font-style="italic">after: each system&#x27;s published docs; Sam Rose found docs gave most of the gain</text>
-<text x="862" y="758" font-size="14" fill="#0969da" font-weight="700" text-anchor="end">THIS ROUND · C1</text>
-<line x1="42" y1="823.0" x2="68" y2="823.0" stroke="#6e7781" stroke-width="3"/>
-<rect x="76" y="796" width="800" height="54" rx="6" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/>
-<text x="90" y="829" font-size="17" fill="#1f2328" font-weight="700">0</text>
-<text x="116" y="829" font-size="15" fill="#1f2328">Components only</text>
-<text x="862" y="829" font-size="14" fill="#59636e" text-anchor="end">BUILT · exploratory</text>
-<text x="24" y="882" font-size="14" fill="#1f2328">Rung 4 includes the product&#x27;s own example code. Rung 3 is the examples any team gets from its design</text>
-<text x="24" y="902" font-size="14" fill="#1f2328">system (shadcn blocks, Carbon patterns, Primer and Atlassian pattern pages): the next study, C1</text>
-<text x="24" y="922" font-size="14" fill="#1f2328">against C1 plus them, with C2 alongside.</text>
-<text x="24" y="956" font-size="15" fill="#1f2328" font-weight="700">Order for every later rung:</text>
-<text x="24" y="980" font-size="15" fill="#1f2328">1. Does it help? Screen it on measures that need no rating (completion, contrast, an agent trying each job);</text>
-<text x="24" y="1002" font-size="15" fill="#1f2328">   rate only the comparisons a screen moves.</text>
-<text x="24" y="1024" font-size="15" fill="#1f2328">2. Only once it helps: how best to write it (for example, which form of domain model works).</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1152" width="900" height="1152" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="900" height="1152" fill="#ffffff"/>
+<text x="24" y="34" font-size="13" fill="#59636e" font-weight="700">THE QUESTIONS THIS ROUND</text>
+<text x="24" y="64" font-size="17" fill="#0969da" font-weight="700">H3</text>
+<text x="76" y="64" font-size="19" fill="#1f2328" font-weight="700">Does telling a coding agent about the product (its objects, jobs</text>
+<text x="76" y="90" font-size="19" fill="#1f2328" font-weight="700">and rules) make the UI it builds better than the design system&#x27;s</text>
+<text x="76" y="116" font-size="19" fill="#1f2328" font-weight="700">own guidance alone?</text>
+<text x="24" y="148" font-size="17" fill="#0969da" font-weight="700">H3b</text>
+<text x="76" y="148" font-size="19" fill="#1f2328" font-weight="700">Does the way that description is written matter, or would the</text>
+<text x="76" y="174" font-size="19" fill="#1f2328" font-weight="700">same statements as a flat list do as well?</text>
+<text x="24" y="208" font-size="14" fill="#59636e">Both pre-registered, the confirmatory tests this round. Later rounds take the other rungs one at a time.</text>
+<rect x="24.0" y="240" width="246.66666666666666" height="134" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="38.0" y="266" font-size="16" fill="#1f2328" font-weight="700">C1</text>
+<text x="256.66666666666663" y="266" font-size="14" fill="#0969da" font-weight="700" text-anchor="end">rung 1</text>
+<text x="38.0" y="292" font-size="15" fill="#1f2328">The design system and its</text>
+<text x="38.0" y="312" font-size="15" fill="#1f2328">usage docs.</text>
+<rect x="326.66666666666663" y="240" width="246.66666666666666" height="134" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="340.66666666666663" y="266" font-size="16" fill="#1f2328" font-weight="700">C2</text>
+<text x="559.3333333333333" y="266" font-size="14" fill="#0969da" font-weight="700" text-anchor="end">rung 4</text>
+<text x="340.66666666666663" y="292" font-size="15" fill="#1f2328">C1, plus a description of the</text>
+<text x="340.66666666666663" y="312" font-size="15" fill="#1f2328">product: its objects, jobs</text>
+<text x="340.66666666666663" y="332" font-size="15" fill="#1f2328">and rules, with reasons, and</text>
+<text x="340.66666666666663" y="352" font-size="15" fill="#1f2328">example code for the product.</text>
+<rect x="629.3333333333333" y="240" width="246.66666666666666" height="134" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="643.3333333333333" y="266" font-size="16" fill="#1f2328" font-weight="700">C2-flat</text>
+<text x="861.9999999999999" y="266" font-size="14" fill="#0969da" font-weight="700" text-anchor="end">rung 4</text>
+<text x="643.3333333333333" y="292" font-size="15" fill="#1f2328">C1, plus the same statements</text>
+<text x="643.3333333333333" y="312" font-size="15" fill="#1f2328">as a flat list, and the same</text>
+<text x="643.3333333333333" y="332" font-size="15" fill="#1f2328">example code. No reasons, no</text>
+<text x="643.3333333333333" y="352" font-size="15" fill="#1f2328">structure.</text>
+<text x="298.66666666666663" y="303.0" font-size="16" fill="#59636e" font-weight="700" text-anchor="middle">vs</text>
+<text x="298.66666666666663" y="323.0" font-size="14" fill="#0969da" font-weight="700" text-anchor="middle">H3</text>
+<text x="601.3333333333333" y="303.0" font-size="16" fill="#59636e" font-weight="700" text-anchor="middle">vs</text>
+<text x="601.3333333333333" y="323.0" font-size="14" fill="#0969da" font-weight="700" text-anchor="middle">H3b</text>
+<text x="24" y="400" font-size="14" fill="#59636e">5 more conditions were built for later studies: no design system, components without usage docs, the</text>
+<text x="24" y="419" font-size="14" fill="#59636e">structure without its reasons, and a review loop with and without the product description.</text>
+<text x="24" y="464" font-size="13" fill="#59636e" font-weight="700">THE LADDER: EACH RUNG ADDS ONE PRACTICE TO THE ONE BELOW</text>
+<text x="24" y="486" font-size="13" fill="#59636e"><tspan font-style="italic">after:</tspan> whose practice a rung follows; <tspan font-style="italic">closest to:</tspan> ours only approximates it</text>
+<line x1="42" y1="502" x2="42" y2="928" stroke="#6e7781" stroke-width="3"/>
+<line x1="68" y1="502" x2="68" y2="928" stroke="#6e7781" stroke-width="3"/>
+<line x1="42" y1="529.0" x2="68" y2="529.0" stroke="#6e7781" stroke-width="3"/>
+<rect x="76" y="502" width="800" height="54" rx="6" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/>
+<text x="90" y="526" font-size="17" fill="#1f2328" font-weight="700">6</text>
+<text x="116" y="526" font-size="15" fill="#1f2328">+ checks that feed back into the build</text>
+<text x="116" y="546" font-size="13" fill="#59636e" font-style="italic">closest to: Kaelig&#x27;s isolated-critic loops; Fern&#x27;s design-review agent in CI</text>
+<text x="862" y="526" font-size="14" fill="#59636e" text-anchor="end">BUILT · exploratory (review loop)</text>
+<line x1="42" y1="591.0" x2="68" y2="591.0" stroke="#6e7781" stroke-width="3"/>
+<rect x="76" y="564" width="800" height="54" rx="6" fill="#ffffff" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="90" y="588" font-size="17" fill="#1f2328" font-weight="700">5</text>
+<text x="116" y="588" font-size="15" fill="#1f2328">+ designing in the domain model&#x27;s language before building</text>
+<text x="116" y="608" font-size="13" fill="#59636e" font-style="italic">after: the skill, by the study&#x27;s author</text>
+<text x="862" y="588" font-size="14" fill="#59636e" text-anchor="end" font-style="italic">LATER · screen, then rate</text>
+<line x1="42" y1="653.0" x2="68" y2="653.0" stroke="#6e7781" stroke-width="3"/>
+<rect x="76" y="626" width="800" height="54" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="2.5"/>
+<text x="90" y="650" font-size="17" fill="#0969da" font-weight="700">4</text>
+<text x="116" y="650" font-size="15" fill="#1f2328" font-weight="700">+ the product: domain model plus product examples</text>
+<text x="116" y="670" font-size="13" fill="#59636e" font-style="italic">after: the skill, by the study&#x27;s author, drawing on Yesenia Perez-Cruz</text>
+<text x="862" y="650" font-size="14" fill="#0969da" font-weight="700" text-anchor="end">THIS ROUND · C2 and C2-flat</text>
+<line x1="42" y1="715.0" x2="68" y2="715.0" stroke="#6e7781" stroke-width="3"/>
+<rect x="76" y="688" width="800" height="54" rx="6" fill="#ffffff" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="90" y="712" font-size="17" fill="#1f2328" font-weight="700">3</text>
+<text x="116" y="712" font-size="15" fill="#1f2328">+ the design system&#x27;s own examples</text>
+<text x="116" y="732" font-size="13" fill="#59636e" font-style="italic">after: Gusto (Jay Johnson), validated copy-ready examples</text>
+<text x="862" y="712" font-size="14" fill="#59636e" text-anchor="end" font-style="italic">LATER · next study</text>
+<line x1="42" y1="777.0" x2="68" y2="777.0" stroke="#6e7781" stroke-width="3"/>
+<rect x="76" y="750" width="800" height="54" rx="6" fill="#ffffff" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="90" y="774" font-size="17" fill="#1f2328" font-weight="700">2</text>
+<text x="116" y="774" font-size="15" fill="#1f2328">+ rationale behind the guidance</text>
+<text x="116" y="794" font-size="13" fill="#59636e" font-style="italic">closest to: Yesenia Perez-Cruz, “the reasoning that led to it”</text>
+<text x="862" y="774" font-size="14" fill="#59636e" text-anchor="end" font-style="italic">LATER · screen, then rate</text>
+<line x1="42" y1="839.0" x2="68" y2="839.0" stroke="#6e7781" stroke-width="3"/>
+<rect x="76" y="812" width="800" height="54" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="2.5"/>
+<text x="90" y="836" font-size="17" fill="#0969da" font-weight="700">1</text>
+<text x="116" y="836" font-size="15" fill="#1f2328" font-weight="700">+ the design system&#x27;s usage guidance</text>
+<text x="116" y="856" font-size="13" fill="#59636e" font-style="italic">after: each system&#x27;s published docs; Sam Rose found docs gave most of the gain</text>
+<text x="862" y="836" font-size="14" fill="#0969da" font-weight="700" text-anchor="end">THIS ROUND · C1</text>
+<line x1="42" y1="901.0" x2="68" y2="901.0" stroke="#6e7781" stroke-width="3"/>
+<rect x="76" y="874" width="800" height="54" rx="6" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/>
+<text x="90" y="907" font-size="17" fill="#1f2328" font-weight="700">0</text>
+<text x="116" y="907" font-size="15" fill="#1f2328">Components only</text>
+<text x="862" y="907" font-size="14" fill="#59636e" text-anchor="end">BUILT · exploratory</text>
+<text x="24" y="960" font-size="14" fill="#1f2328">Rung 4 includes the product&#x27;s own example code. Rung 3 is the examples any team gets from its design</text>
+<text x="24" y="980" font-size="14" fill="#1f2328">system (shadcn blocks, Carbon patterns, Primer and Atlassian pattern pages): the next study, C1</text>
+<text x="24" y="1000" font-size="14" fill="#1f2328">against C1 plus them, with C2 alongside.</text>
+<text x="24" y="1034" font-size="15" fill="#1f2328" font-weight="700">Order for every later rung:</text>
+<text x="24" y="1058" font-size="15" fill="#1f2328">1. Does it help? Screen it on measures that need no rating (completion, contrast, an agent trying each job);</text>
+<text x="24" y="1080" font-size="15" fill="#1f2328">   rate only the comparisons a screen moves. A measure screens only once it agrees with this round&#x27;s</text>
+<text x="24" y="1102" font-size="15" fill="#1f2328">   blind picks; otherwise a small rated sample instead.</text>
+<text x="24" y="1124" font-size="15" fill="#1f2328">2. Only once it helps: how best to write it (for example, which form of domain model works).</text>
 </svg>

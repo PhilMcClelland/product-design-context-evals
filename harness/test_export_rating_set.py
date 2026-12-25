@@ -101,6 +101,35 @@ try:
     raw = (out / "manifest.json").read_text()
     check("no run-like string", [s for s in ["__", "haiku", "C2", "C1", "shadcn", "carbon", "treatment", "left\": \"inv"] if s in raw], [])
     check("ids opaque", all(re.fullmatch(r"i[0-9a-f]{8}", it["id"]) for it in m["items"]), True)
+    check("no questions key without --extra-question", "questions" in m, False)
+    check("key order without --extra-question", list(m), ["format", "set", "title", "question", "jobs", "items"])
+
+    # --extra-question (prereg amendment 2026-12-24 item 4): written as manifest "questions", after "question"
+    outq = tmp / "setq"
+    text = run([str(batch), "--out", str(outq), "--set", "inv-q", "--repeats", "0", "--no-catch",
+                "--extra-question", "specific:Which is more specific to this product?"])
+    check("stdout names the extra question", text.splitlines()[-1].split(": ", 1)[1].strip(),
+          "2 pairs, 0 repeats, 0 catch pairs, 39 images, 1 screens not reached, 0 pairs with no job showable on both sides (not rated), 1 extra question after the overall pick")
+    mq = json.loads((outq / "manifest.json").read_text())
+    check("questions", mq["questions"], [{"id": "specific", "text": "Which is more specific to this product?"}])
+    check("key order with --extra-question", list(mq), ["format", "set", "title", "questions", "jobs", "items"])
+    shutil.rmtree(outq)
+    for name, qs in [("question id overall", ["overall:Which?"]),
+                     ("question id is a job", ["chase:Which?"]),
+                     ("question id bad shape", ["Specific:Which?"]),
+                     ("question without text", ["specific:"]),
+                     ("question without colon", ["specific"]),
+                     ("question text too long", ["specific:" + "x" * 201]),
+                     ("question twice", ["specific:Which?", "specific:Which again?"]),
+                     ("question text run-like", ["specific:Which shadcn build is more specific?"])]:
+        argv = [str(batch), "--out", str(tmp / "oq"), "--set", "inv-q", "--repeats", "0", "--no-catch"]
+        for q in qs:
+            argv += ["--extra-question", q]
+        try:
+            run(argv)
+            bad.append((name, "written", "refused"))
+        except SystemExit:
+            pass
 
     # refusals: no output left behind
     for name, argv in [("out inside runs/", [str(batch), "--out", str(ex.ROOT / "runs" / "x"), "--set", "abc"]),
